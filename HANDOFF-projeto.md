@@ -6023,11 +6023,86 @@ restante, DPC restante, Civil e DH/Info das linhas do recesso), `gera_roteiros.j
 
 ---
 
-# Retomada — estado em 2026-12-01, v56 publicada, v57 pronta (ler primeiro depois de compactar a conversa)
+# Adendo 53 — 2026-12-02 (Direitos Humanos: alínea "d" do art. 46.1 da Convenção Americana, v58)
+
+**Pedido do usuário (02/12):** "Pode corrigir a informação no material de Direitos Humanos. Não precisa mexer na segunda parte
+(sobre os links do QConcursos)". As duas ofertas do relatório da v57 ficam assim: (a) a alínea que faltava no tópico
+`dh-interamericano`, feita nesta v58; (b) os links do QConcursos fora do roteiro (P4, R14, cartões), **decidido não mexer**.
+
+**Antes da v58:** a v57 foi publicada pelo PR #53 (`aeaaa30`; commit `4f5ddc5`, 02/12). A pasta principal está em ff, e
+`bak_2210/index_v57.html` e `sw_v57.js` foram guardados (`cmp` igual ao worktree e ao ensaio testado). O Planalto foi
+conferido em 02/12 e está igual a 01/12: emendas até a 141, leis até a 15.561, MPs até a 1.403 e LCs até a 239.
+
+**Scratchpad apagado pela 11ª vez (18 de 443 entradas) e, dois minutos depois de restaurado, pela 12ª.**
+- **Causa achada:** sobram só os arquivos com data de alteração dos últimos 7 dias. É a limpeza de temporários do Windows, e o
+  disco está com 95% de uso.
+- O robocopy preserva a data antiga, então o arquivo restaurado é apagado de novo na passada seguinte.
+- **Restaurar agora assim:** primeiro `robocopy F N /E /XO /XN /XC`. Depois, pôr a data de hoje nos arquivos com mais de 5 dias:
+  `Get-ChildItem $N -Recurse -File | ? { $_.LastWriteTime -lt (Get-Date).AddDays(-5) -and $_.FullName -notmatch 'perfil-headless' } | % { $_.LastWriteTime = Get-Date }`.
+  - No PowerShell, `$n` e `$N` são a mesma variável: um contador `$n` apaga o caminho.
+  - O arquivo `nul` recusa a troca de data, sem efeito.
+  - Com as datas novas, o primeiro robocopy de ida copia tudo de novo, uma vez só.
+
+## O que mudou (só o item e o aviso)
+- **Tópico `dh-interamericano`, item "Admissão da petição (art. 46)":** depois dos três requisitos que já estavam (as alíneas
+  "a", "b" e "c" do art. 46.1), entrou o quarto: "; e, na petição de pessoa, grupo ou entidade (art. 44), **a identificação e
+  a assinatura**: ela deve conter “o nome, a nacionalidade, a profissão, o domicílio e a assinatura da pessoa ou pessoas ou do
+  representante legal da entidade que submeter a petição” (art. 46.1, “d”)".
+  - O trecho entre aspas foi copiado do Decreto 678/1992 no Planalto, pelo navegador, em 02/12. O art. 46 inteiro está em
+    `v58/planalto_art46.txt`, com SHA-256 `f7465b5f…` igual ao tirado da página.
+  - O item continua começando igual, para não mudar o lugar dos grifos.
+- **A pergunta-chave sobre isso** (roteiro `s16-dh`, 7ª das 11 de hoje) já trazia os quatro requisitos e não mudou.
+- **Aviso no 03.1** (02/12/2026, "Direitos Humanos: o quarto requisito da petição à Comissão Interamericana"). Ele diz para
+  quem já estudou o tópico reler só esse item. O da v57 virou o primeiro dos 47 anteriores.
+- **Não mudou:** grade, roteiros e perguntas-chave (iguais aos da v57), questões, cartões, quadros (o pipeline da lei seca saiu
+  igual) e as chaves `trt4:`.
+
+## Conferência
+- `v58/final.sh`: `conferir_tudo.sh` com os 38 conferidores em exit 0 (os 37 da v57, com o aviso trocado, e o
+  `dh_v58`).
+- `v58/conferir_dh.js` (13 afirmações), que lê o ensaio sem usar os textos de `dh.js`:
+  - o hash do texto do Planalto;
+  - um item só, com as quatro alíneas;
+  - o trecho entre aspas letra por letra na alínea "d";
+  - item e pergunta-chave dizendo o mesmo;
+  - `diff` linha a linha com a v57: só saiu o item antigo e só entraram o item novo, o aviso e a linha da versão.
+  - 4 estragos acusados: palavra trocada nas aspas, texto do Planalto alterado, item sem a alínea e outra mudança no tópico.
+- `v58/conferir_aviso.js` (14 afirmações): cada frase do aviso conferida contra o arquivo, inclusive onde fica o item (logo
+  abaixo da tabela "Comissão × Corte") e em que roteiro está a pergunta-chave.
+- `teste_v58.js`, 16 de 16:
+  - na v57, grifo feito pelo caminho da aluna em "recursos internos esgotados", no item que muda; v57 → v58 com as chaves
+    `trt4:` idênticas (grifo e cronograma);
+  - roteiros e perguntas-chave iguais; o item com a alínea "d" literal, logo abaixo da tabela, e o grifo no lugar;
+  - contraste de pelo menos 4,5:1 no item e no aviso; o item cabe na coluna em 820, 375 e 1280 px;
+  - só o aviso novo aberto e 47 anteriores fechados; nada gravado; console limpo.
+- Estragos de tela, 5 de 5 acusados: item sem a alínea, 46 anteriores, item sem quebra de linha, texto grifado mudado
+  (o grifo se perde) e anteriores abertos.
+- Regressões: rolagem 17 de 17, busca e atualização certas; marca-texto com nenhuma errada com posição em 286.216
+  palavras. Testes antigos: v57 30 de 32 e v56 18 de 20; as falhas são as esperadas (versão e aviso aberto).
+- As fotos foram olhadas: o item em 820 e 375 px, com o grifo antigo no lugar, e o aviso no alto do 03.1.
+
+## Não feito (a oferecer ao usuário)
+- O art. 46.2 (exceções ao esgotamento dos recursos internos e ao prazo de seis meses) não está no tópico.
+- O tópico `const-judiciario` diz "com idade entre 35 e 70 anos" para os ministros do TST; a CF (art. 111-A) diz "mais de
+  trinta e cinco e menos de setenta". A pergunta-chave da v57 já usa o texto da CF.
+
+## Lição
+- O `marcar()` dos testes antigos (v46) espera uma barra flutuante só com "Marcar". Desde a v52 ela tem também "Parei aqui", e o
+  grifo do teste falhava sem dizer por quê. Para grifar em teste novo, usar o `grifar()` de `v58/_teste_corpo.js`, que procura
+  o botão pelo nome.
+
+## Ferramentas (scratchpad/v58)
+- `dh.js` (antes, acréscimo, depois), `planalto_art46.txt`, `aviso.js`, `aplicar_v58.js` (uma troca e o aviso, com a prova
+  inversa contra a v57).
+- `conferir_dh.js` (`--estragar 1..4`), `conferir_aviso.js`, `montar.sh`, `conferir_tudo.sh`.
+- `_gera_teste.js` + `_teste_corpo.js` → `teste_v58.js`, `neg_tela.js` (1..5), `final.sh`, `_handoff.js`, `_memoria.js`.
+
+# Retomada — estado em 2026-12-02, v57 publicada, v58 pronta (ler primeiro depois de compactar a conversa)
 
 ## COMO RETOMAR (fazer nesta ordem)
 
-1. Ler esta seção inteira, o **Adendo 52** (v57, roteiro dos blocos de revisão das semanas 15 e 16, P18 e
+1. Ler esta seção inteira, o **Adendo 53** (v58, alínea "d" do art. 46.1 da Convenção Americana no tópico
+   `dh-interamericano`; a causa das limpezas do scratchpad e como restaurar), o **Adendo 52** (v57, roteiro dos blocos de revisão das semanas 15 e 16, P18 e
    perguntas-chave; a 2ª entrega, semanas 17 a 22, é antes de 21/12), o **Adendo 51** (v56, seção 6 do 03.1: caixa "Estudado" ligada ao Cronograma e blocos
    de hoje em laranja-claro, pelo mapa `PAREI.grade()`), o **Adendo 50** (v55, botões "Desfazer" e "Parei aqui" visíveis: estilo e contraste medido
    nos pixels), o **Adendo 49** (v54, R14 com o botão "Refazer meus erros no QConcursos" desde 01/12:
@@ -6051,9 +6126,10 @@ restante, DPC restante, Civil e DH/Info das linhas do recesso), `gera_roteiros.j
    cabem), o **Adendo 30** (v35, marca-texto), o **Adendo 29** (v34, semana
    12) e o **Adendo 26** (edital de 2026). Se o scratchpad tiver perdido
    arquivos (aconteceu de novo entre 11 e 12/11; o app também troca o caminho do
-   scratchpad entre sessões; e de novo entre 16 e 17/11, a 5ª vez; em 25/11 a 7ª, em 26–27/11 a 8ª e em 01/12 a 9ª e a 10ª), restaurar antes (`robocopy
-   <ferramentas-scratchpad> <scratchpad> /E /XO`) e provar com `bash
-   v57/montar.sh` + `cmp v57/ensaio.html <worktree>/index.html` (a v57 parte de `bak_2210/index_v56.html`; `notas_stf.js`
+   scratchpad entre sessões; e de novo entre 16 e 17/11, a 5ª vez; em 25/11 a 7ª, em 26–27/11 a 8ª, em 01/12 a 9ª e a 10ª, em 02/12 a 11ª e a 12ª — ela apaga o que tem data de mais de ~7 dias,
+   ver o Adendo 53), restaurar antes (`robocopy
+   <ferramentas-scratchpad> <scratchpad> /E /XO` **e depois pôr a data de hoje nos arquivos**, Adendo 53) e provar com `bash
+   v58/montar.sh` + `cmp v58/ensaio.html <worktree>/index.html` (a v58 parte de `bak_2210/index_v57.html`; `notas_stf.js`
    já tem os avisos da v53 — para remontar a v52, voltar `v53/notas_stf_v52.js`; `v49/gerar_cartoes.js` já tem o "Como"
    da v54 — o de antes está em `v54/bak_v49/`). O plano
    aprovado em 22/10 estava em
@@ -6061,25 +6137,25 @@ restante, DPC restante, Civil e DH/Info das linhas do recesso), `gera_roteiros.j
    (desde 26/11 ele guarda o plano da v56); o do edital está resumido no Adendo 26.
 2. Conferir o estado real antes de mexer em qualquer coisa:
    - `git status --short` e `git log --oneline -3` no worktree (em 16/11:
-     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v57 pronta, esperando o commit do usuário; último commit `5061a90` (Adendo 51 = v56), publicado pelo PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
+     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v58 pronta, esperando o commit do usuário; último commit `4f5ddc5` (Adendo 52 = v57), publicado pelo PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
      pelo PR #51, `d4828cf`; antes, `0a5eb66` (Adendo 49 = v54), PR #50, `9c91db0`; antes, `2834d33` (Adendo 48 = v53), PR #49, `e92580a`; antes, `543e186` (Adendo 47 = v52), PR #48, `b8e876f`; antes, `ce0053c` (Adendo 46 = v51), PR #47, `3726087`; antes, `b3d1463` (Adendo 45 = v50), PR #46, `8055fd8`; antes, `48c42ef` (a v48 e a v49 juntas), PR #45, `cd842c4`; antes,
      `cd67ddd`, Adendo 42 = v47, publicada pelo PR #44, `b0a1958`);
    - `git fetch origin` e `git log --oneline -3 origin/main` (em 24/11 o
-     `main` estava no PR #52, `631bb20`, e a pasta principal também, em ff desde 01/12). **O
+     `main` estava no PR #53, `aeaaa30`, e a pasta principal também, em ff desde 02/12). **O
      `--ff-only` do usuário só anda depois de um `git fetch`:** os worktrees
      dividem as referências com a pasta principal, e sem o fetch o
      `origin/main` local ainda aponta para o PR anterior. Fazer o fetch antes
      (ou indicar `git -C <raiz> pull --ff-only origin main`);
    - site publicado: `curl -sS https://thalessoffiatti-art.github.io/AppEstudos/sw.js | grep "const CACHE"`
-     (em 01/12: `autos-do-estudo-v56`, publicada pelo PR #52);
+     (em 02/12: `autos-do-estudo-v57`, publicada pelo PR #53);
    - `node versao.js INDEX SW` no scratchpad (meta `versao-app` = `CACHE`).
 3. Ver se o usuário já respondeu às decisões pendentes (abaixo e no Adendo
    32). Não aplicar nenhuma delas sem a resposta.
-4. **Próximo passo: esperar o commit e o PR da v57** (Adendo 52, roteiros dos blocos de revisão das semanas 15 e 16). A v57
-   está no worktree (`index.html` = `v57/ensaio.html`, `sw.js` = `v57/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no
-   `index.html` antes do commit.** Depois do commit e do PR: `git fetch` e `--ff-only` na pasta principal, guardar
-   `bak_2210/index_v57.html` (cópia do worktree, CRLF) e `sw_v57.js`. Em seguida, **a 2ª entrega (semanas 17 a 22, antes de
-   21/12)**: `scratchpad/v57/PLANO.md` e Adendo 52.
+4. **Próximo passo: esperar o commit e o PR da v58** (Adendo 53, alínea "d" do art. 46.1 no tópico `dh-interamericano`). A
+   v58 está no worktree (`index.html` = `v58/ensaio.html`, `sw.js` = `v58/ensaio_sw.js`, conferidos com `cmp`). **Não mexer
+   no `index.html` antes do commit.** Depois do commit e do PR: `git fetch` e `--ff-only` na pasta principal, guardar
+   `bak_2210/index_v58.html` (cópia do worktree, CRLF) e `sw_v58.js`. Em seguida, **a 2ª entrega dos roteiros (semanas 17 a
+   22, antes de 21/12)**: `scratchpad/v57/PLANO.md` e Adendo 52; ela parte da v58.
    **Onde paramos (pedido do usuário em 25/11: "Guarde onde parou para voltarmos mais tarde"):** antes da v55, a v54 tinha
    sido publicada e não havia promessa de conteúdo pendente. Para voltar, perguntar ao usuário qual destas quer, sem
    prioridade: a leitura item a item das outras disciplinas (Civil, Processo do Trabalho e Processo Civil já foram — o
@@ -6160,7 +6236,7 @@ restante, DPC restante, Civil e DH/Info das linhas do recesso), `gera_roteiros.j
      `patch_matriz_v3X.js`, DONO no `gerar_lei_seca.js` quando a linha ligar
      dois tópicos, `aplicar_v3X.js A|B`, `montar.sh`, `aviso.js` com
      `conferir_aviso.js`; o aviso aberto esperado passa a ser o de
-     "01/12/2026 — roteiro dos blocos de revisão, a partir de 07/12", com "Avisos anteriores" em 46;
+     "02/12/2026 — Direitos Humanos: o quarto requisito da petição à Comissão Interamericana", com "Avisos anteriores" em 47;
    - **núcleo (regra da v38, Adendo 33):** refazer o levantamento sobre o
      ensaio (`node v36/gerar_aud_nucleo.js` e `node v36/aud_nucleo.js ENSAIO
      --json v3X/aud_nucleo.json`); em `nucleo_v3X.js` (cópia de
@@ -6201,7 +6277,18 @@ restante, DPC restante, Civil e DH/Info das linhas do recesso), `gera_roteiros.j
 
 ## TRABALHO EM ANDAMENTO (atualizar ao fim de cada etapa)
 
-### v57 — roteiro dos blocos de revisão (semanas 15 e 16) — PRONTA em 01/12/2026, esperando o commit (Adendo 52)
+### v58 — Direitos Humanos: alínea "d" do art. 46.1 da Convenção Americana — PRONTA em 02/12/2026, esperando o commit (Adendo 53)
+
+- **Estado:** `index.html` e `sw.js` do worktree = `v58/ensaio.html` e `v58/ensaio_sw.js` (`cmp`); cache
+  `autos-do-estudo-v58`. Entrada: `bak_2210/index_v57.html` (a v57 publicada).
+- **Ferramentas:** `v58/dh.js`, `planalto_art46.txt`, `aviso.js`, `aplicar_v58.js`, `conferir_dh.js` (`--estragar 1..4`),
+  `conferir_aviso.js`, `montar.sh`, `conferir_tudo.sh`, `_gera_teste.js` + `_teste_corpo.js` → `teste_v58.js` (com o
+  `grifar()` que acha o botão "Marcar" pelo nome), `neg_tela.js` (1..5), `final.sh`.
+- **Ordem para remontar:** `bash v58/montar.sh`; `bash v58/final.sh`.
+- **A oferecer ao usuário, sem fazer por conta:** o art. 46.2 (exceções ao esgotamento e ao prazo) não está no tópico; o tópico
+  `const-judiciario` diz "entre 35 e 70 anos" para os ministros do TST (a CF: "mais de trinta e cinco e menos de setenta").
+
+### v57 — roteiro dos blocos de revisão (semanas 15 e 16) — PUBLICADA em 02/12/2026 pelo PR #53 (`aeaaa30`; commit `4f5ddc5`) (Adendo 52)
 
 - **Estado:** `index.html` e `sw.js` do worktree = `v57/ensaio.html` e `v57/ensaio_sw.js` (`cmp`); cache
   `autos-do-estudo-v57`. Entrada: `bak_2210/index_v56.html` (a v56 publicada).
@@ -6213,9 +6300,9 @@ restante, DPC restante, Civil e DH/Info das linhas do recesso), `gera_roteiros.j
 - **Ordem para remontar:** `bash v57/montar.sh`; `bash v57/final.sh`.
 - **2ª entrega (semanas 17 a 22, antes de 21/12):** ~70 linhas; ver o Adendo 52 e `v57/PLANO.md`. Partir do gerador com a regra
   da carga (`gera_roteiros.js`) e dos conferidores novos, que medem carga, ordem, fonte e dia com leitura.
-- **A oferecer ao usuário, sem fazer por conta:** (a) o tópico `dh-interamericano` omite a alínea "d" do art. 46.1 da
-  Convenção Americana; (b) os outros links do QConcursos (P4, R14, cartões) também mostram questões de provas que ainda serão
-  simuladas, sem a regra de pular que o roteiro tem.
+- **Ofertas do relatório (respondidas em 02/12):** (a) a alínea "d" do art. 46.1 no tópico `dh-interamericano` — feita na v58;
+  (b) os outros links do QConcursos (P4, R14, cartões), que também mostram questões de provas que ainda serão simuladas —
+  o usuário disse que não precisa mexer.
 
 ### v56 — seção 6 do 03.1: caixa "Estudado" e blocos de hoje em destaque — PUBLICADA em 27/11/2026 pelo PR #52 (`631bb20`; commit `5061a90`) (Adendo 51)
 
