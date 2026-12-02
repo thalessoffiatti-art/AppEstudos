@@ -5921,11 +5921,114 @@ memória com a v55 publicada (`v56/_memoria_inicio.js`).
 
 ---
 
-# Retomada — estado em 2026-11-27, v55 publicada, v56 pronta (ler primeiro depois de compactar a conversa)
+# Adendo 52 — 2026-12-01 (roteiro dos blocos de revisão das semanas 15 e 16, P18, v57)
+
+**Origem.** O usuário publicou a v56 (PR #52, `631bb20`; commit `5061a90`) e pediu: "Revise os blocos de disciplinas do Manual
+Operacional. Onde diz 'revisão por questões' indique, com base nas melhores práticas de estudos, o que deve ser feito.
+Lembre-se que este programa é pensado para um aluno com autismo, então as instruções devem ser claras e o material o mais
+denso possível para abranger tudo o que é necessário para que consiga ser aprovado nas primeiras colocações".
+**Decisões (AskUserQuestion, 01/12):** (1) tudo, em duas entregas: primeiro as semanas 14 a 16, depois as 17 a 22, antes de
+21/12; (2) vigência segunda, 07/12 (semana 15); a semana 14, em curso, não muda (nem os dois blocos de sexta, 04/12). Por
+isso a 1ª entrega = semanas 15 e 16. Entrada: `bak_2210/index_v56.html`. Plano: `v57/PLANO.md`.
+
+**Antes da v57:** v56 fechada (raiz em ff no PR #52, `bak_2210/index_v56.html` e `sw_v56.js`); scratchpad limpo pela 9ª
+vez (126 de 440 entradas), restaurado; foi limpo pela 10ª vez no meio do trabalho (18 entradas), restaurado sem perda. Checagem do Planalto: nada novo desde 24/11 que toque o material (a LC 239, de
+24/11, é de regras fiscais; leis 15.554 a 15.561 e MPs 1.401 a 1.403 sem relação; emendas: a última é a 141). **O portal do
+Planalto mudou:** `portaldalegislacao.presidencia.gov.br/pages/anos/leis-ordinarias-2026.html`, `…/pages/leis-complementares.html` e
+`…/ccivil_03/mpv/quadro/_quadro2023-2026.htm`; o `www4` redireciona para lá, e o quadro de emendas continua em
+`www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/quadro_emc.htm`.
+
+## Diagnóstico
+As linhas de revisão diziam o quê (título, caminho, edital e o link da disciplina), e não o como: sem passo a passo, sem
+quantidade, sem ordem, sem o que fazer com o erro. A seção 3 dividia em "teoria P2" e "questões P4", que não vale para elas.
+São 21 blocos nas semanas 15 e 16 (18 de revisão e 3 "— questões").
+
+## O que entrou
+- **P18 — Revisão por questões** (seção 4, depois do P17; `v57/textos.js`): recuperação sem consulta (perguntas-chave) →
+  um assunto por vez, em ordem de peso, com a letra e C/D/X antes de marcar → correção imediata por causa de erro →
+  fechamento (acertos por assunto, "fraco" abaixo de 80%). Blocos de norma (sem assunto no QConcursos): letra só dos artigos
+  errados, e depois as questões do aplicativo.
+  Regra de parada pelo "Anotar onde parei". Notas na seção 1 (P1 a P18), índice, seção 3 (semanas 15 e 16) e seção 6.
+- **"Roteiro deste bloco (P18)"** (`v57/roteiro_app.js`): em cada uma das 21 linhas, um `<details>` fechado, numa linha própria
+  da tabela (`tr.op-rot-tr`, a coluna do meio tem só ~260 px), com o passo a passo em horas (`tl`), o alternativo para o dia
+  em que há leitura reservada (`tlr`, pelo "Tempo reservado" do próprio cartão), as perguntas-chave com a resposta
+  escondida, como fazer cada questão, os assuntos com o peso nas provas, os links do QConcursos (só FCC) e o banco do
+  aplicativo, as provas a pular (as de SIM_REAL com sábado >= hoje) e o que fazer se sobrar ou faltar tempo. O corpo é
+  montado só na primeira abertura, e `PAREI.grade()` é lida antes: as linhas da seção 6 e o "Parei aqui" não mudam. Nada
+  gravado. As perguntas vêm em rodízio pelos assuntos (a 1ª de cada um, depois a 2ª…), numeradas: as de hoje (`k`) à vista,
+  as outras num `<details>` "Perguntas guardadas"; no dia com leitura, "responda só da 1 à `kr`", e cada assunto diz também
+  a quantidade desse dia (`nr`).
+- **315 perguntas-chave** (`v57/perg/*.js`, 39 assuntos, 586 provas): uma resposta para cada uma, com a fonte; **278 cabem
+  no tempo do dia** (55 palavras/min + 10 s por resposta, contados em cada pergunta) e 37 ficam guardadas. Os horários são
+  contas sobre os minutos (`v57/blocos.js` + `gera_roteiros.js` → `roteiros.json`): 242 questões planejadas. São escolhas
+  minhas, não medidas no aluno: 20% do tempo para as perguntas, 3 min por questão, 7% para o fecho e a meta de 80%. Os 55
+  palavras/min vêm do relato do usuário de 08/10. Nenhuma fonte de método de estudo foi consultada nesta sessão. Pesos: provas do TRT4 (Raio-X) e das 16 provas recentes da FCC (`v57/topicos.json`).
+- Aviso no 03.1 (01/12); o da v56 é o primeiro dos 46 anteriores.
+
+## Quatro defeitos que a bateria inteira não pegou (achados depois dela, em 01/12)
+Com os 37 conferidores em exit 0, o teste de tela em 30/30 e 14 estragos acusados, a v57 tinha:
+1. **Carga que não cabia.** A "letra da norma" pedia 104 e 121 min de leitura em 25 (s15-leg, s16-leg), e as perguntas-chave
+   não cabiam nos minutos delas em 11 dos 21 blocos. Nenhum conferidor media a leitura. Correção: gerador com a regra da
+   carga; o bloco de norma lê só o artigo errado.
+2. **Fonte mostrada sem prova.** 170 das 315 respostas estavam provadas só no texto do próprio app. O confronto com o artigo
+   citado (`v57/confronto.js`) achou um erro de conteúdo — os requisitos da petição à Comissão Interamericana sem a alínea
+   "d" do art. 46.1 da Convenção — e oito fontes erradas ou incompletas. A alínea também falta **no tópico
+   `dh-interamericano` do material, que NÃO foi mexido** (oferecer ao usuário).
+3. **"O que mais cai vem primeiro" era falso** em 3 blocos (a ordem era a minha, não a do peso).
+4. **No dia com leitura, a lista de assuntos contradizia o passo a passo** em 5 blocos.
+Visto só na foto: um passo de 1 min depois da micropausa (s15-dpt), agora proibido pelo conferidor. Eu tinha dito ao usuário
+que um "segundo leitor independente" conferiria as respostas; não houve, e eu corrigi na conversa.
+
+**Segunda entrega (antes de 21/12):** as ~70 linhas das semanas 17 a 22 ("segunda passada", "— questões", "revisão final",
+blocos da manhã do recesso). Reusar `perg/*.js` (a maioria dos assuntos já tem perguntas; faltam os de Civil, DT, DPT
+restante, DPC restante, Civil e DH/Info das linhas do recesso), `gera_roteiros.js` e `conferir_*`.
+
+**Verificação (01/12)**
+- `bash v57/montar.sh`: pipeline da lei seca igual; `aplicar_v57.js`: tirados os acréscimos e o aviso, o arquivo é idêntico
+  ao da v56.
+- `v57/conferir_perg.js`: cada resposta tem prova literal em `leis/*.json`, no próprio tópico do app (`mat:`) ou no JURIS; todo
+  número da resposta aparece nas provas; nada de prova, banca ou simulado no texto. Das 315: 155 com prova na lei, súmula ou
+  tese; 64 só no app que batem com o artigo citado (80% das palavras e todos os números); 26 só no app lidas por mim contra o
+  artigo; 11 lidas no Planalto (Convenção Americana, Decreto 4.463/2002, Leis 9.494, 9.637 e 9.790, em 01/12); 59 sem lei
+  (doutrina, jurisprudência sem texto na base, Informática, Português, RLM), só o material. As lidas ficam em `lidas.json`
+  pela impressão digital: mudou uma letra, tem que ser relida. Corrigida também a idade dos ministros do TST ("mais de 35 e
+  menos de 70", e não "entre 35 e 70"). 4 estragos acusados. Além disso, as 93
+  respostas com palavra absoluta (só, nunca, não…) foram relidas contra o texto em volta da prova (`v57/_risco.js`) — a
+  releitura foi do próprio autor, não de um segundo leitor.
+- `v57/conferir_roteiros.js`: 21 blocos = exatamente os de revisão das semanas 15 e 16 do CRONOGRAMA; os horários de cada
+  passo contínuos e dentro do cartão; as fases somam os minutos líquidos; o "Tempo reservado" e a leitura do ponto novo iguais
+  aos do cartão; perguntas e links conferidos; a carga (as `k` cabem, a `k+1` não), a ordem por peso, o rodízio, as
+  quantidades dos dois dias e nenhum passo de 1 ou 2 min ao lado da micropausa. 10 estragos acusados.
+- `v57/final.sh`, refeita inteira **depois** das correções: `conferir_tudo.sh` com os 37 conferidores em exit 0 (aviso: 12 de 12
+  afirmações).
+- `teste_v57.js`: 32 de 32 (chaves idênticas de v56 para v57; 21 roteiros; 25 perguntas de hoje à vista e 3 guardadas em
+  s15-dpt; os 21 iguais aos dados, com e sem leitura; botões, volta, provas a pular; pior contraste 4,93:1; 820, 375 e 1280 px
+  sem vazar e com alvos de 44 px; impressão; console limpo).
+- Estragos: 10 nos roteiros, 4 nas perguntas e 9 na tela, todos acusados.
+- Regressões: rolagem 17 de 17, busca e atualização certas; marca-texto com nenhuma errada com posição em 286.198
+  palavras. Testes antigos: v52 46 de 49, v54 16 de 18 e v56 18 de 20; as falhas são as esperadas (versão, aviso aberto e, no
+  da v52, o selo "hoje" da v56 no começo da célula).
+- As fotos foram olhadas uma a uma (P18, aviso, semana 15 em 07/12, três roteiros em 820 e 375 px). EC 141/2026 e EC 138/2025
+  relidas no Planalto em 01/12: batem com as respostas que as citam.
+- `index.html` e `sw.js` do worktree = `v57/ensaio.html` e `v57/ensaio_sw.js` (`cmp`); cache `autos-do-estudo-v57`.
+
+**Lições**
+- **A bateria só cobre o que foi construído para cobrir.** Antes de entregar, medir o que a aluna vai sentir (minutos de
+  leitura contra minutos do bloco), abrir a fonte que a tela mostra e conferir cada afirmação do aviso contra os dados.
+- Texto que entra na célula do meio da tabela da seção 6 fica com ~260 px: roteiro longo pede linha própria
+  (`tr` com `colspan`, e `PAREI.grade()` lida antes).
+- `getClientRects()` de conteúdo de `<details>` fechado não é vazio no Edge: medir com `checkVisibility()`.
+- Captura de elemento muito abaixo na página: `setDeviceMetricsOverride` com altura grande e coordenadas do documento.
+- Heredoc do shell come barras invertidas (de novo): regex e escapes vão por Write ou Edit, não por python no bash.
+
+---
+
+# Retomada — estado em 2026-12-01, v56 publicada, v57 pronta (ler primeiro depois de compactar a conversa)
 
 ## COMO RETOMAR (fazer nesta ordem)
 
-1. Ler esta seção inteira, o **Adendo 51** (v56, seção 6 do 03.1: caixa "Estudado" ligada ao Cronograma e blocos
+1. Ler esta seção inteira, o **Adendo 52** (v57, roteiro dos blocos de revisão das semanas 15 e 16, P18 e
+   perguntas-chave; a 2ª entrega, semanas 17 a 22, é antes de 21/12), o **Adendo 51** (v56, seção 6 do 03.1: caixa "Estudado" ligada ao Cronograma e blocos
    de hoje em laranja-claro, pelo mapa `PAREI.grade()`), o **Adendo 50** (v55, botões "Desfazer" e "Parei aqui" visíveis: estilo e contraste medido
    nos pixels), o **Adendo 49** (v54, R14 com o botão "Refazer meus erros no QConcursos" desde 01/12:
    filtro `my_questions=wrong`, código `injetarQcNaR14`, "Como" pelo gerador v49), o **Adendo 48** (v53, 67 correções no texto de Processo do Trabalho, Processo Civil e
@@ -5948,9 +6051,9 @@ memória com a v55 publicada (`v56/_memoria_inicio.js`).
    cabem), o **Adendo 30** (v35, marca-texto), o **Adendo 29** (v34, semana
    12) e o **Adendo 26** (edital de 2026). Se o scratchpad tiver perdido
    arquivos (aconteceu de novo entre 11 e 12/11; o app também troca o caminho do
-   scratchpad entre sessões; e de novo entre 16 e 17/11, a 5ª vez; em 25/11 a 7ª e em 26–27/11 a 8ª), restaurar antes (`robocopy
+   scratchpad entre sessões; e de novo entre 16 e 17/11, a 5ª vez; em 25/11 a 7ª, em 26–27/11 a 8ª e em 01/12 a 9ª e a 10ª), restaurar antes (`robocopy
    <ferramentas-scratchpad> <scratchpad> /E /XO`) e provar com `bash
-   v56/montar.sh` + `cmp v56/ensaio.html <worktree>/index.html` (a v56 parte de `bak_2210/index_v55.html`; `notas_stf.js`
+   v57/montar.sh` + `cmp v57/ensaio.html <worktree>/index.html` (a v57 parte de `bak_2210/index_v56.html`; `notas_stf.js`
    já tem os avisos da v53 — para remontar a v52, voltar `v53/notas_stf_v52.js`; `v49/gerar_cartoes.js` já tem o "Como"
    da v54 — o de antes está em `v54/bak_v49/`). O plano
    aprovado em 22/10 estava em
@@ -5958,25 +6061,25 @@ memória com a v55 publicada (`v56/_memoria_inicio.js`).
    (desde 26/11 ele guarda o plano da v56); o do edital está resumido no Adendo 26.
 2. Conferir o estado real antes de mexer em qualquer coisa:
    - `git status --short` e `git log --oneline -3` no worktree (em 16/11:
-     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v56 pronta, esperando o commit do usuário; último commit `60781ef` (Adendo 50 = v55), publicado
+     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v57 pronta, esperando o commit do usuário; último commit `5061a90` (Adendo 51 = v56), publicado pelo PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
      pelo PR #51, `d4828cf`; antes, `0a5eb66` (Adendo 49 = v54), PR #50, `9c91db0`; antes, `2834d33` (Adendo 48 = v53), PR #49, `e92580a`; antes, `543e186` (Adendo 47 = v52), PR #48, `b8e876f`; antes, `ce0053c` (Adendo 46 = v51), PR #47, `3726087`; antes, `b3d1463` (Adendo 45 = v50), PR #46, `8055fd8`; antes, `48c42ef` (a v48 e a v49 juntas), PR #45, `cd842c4`; antes,
      `cd67ddd`, Adendo 42 = v47, publicada pelo PR #44, `b0a1958`);
    - `git fetch origin` e `git log --oneline -3 origin/main` (em 24/11 o
-     `main` estava no PR #51, `d4828cf`, e a pasta principal também, em ff desde 27/11). **O
+     `main` estava no PR #52, `631bb20`, e a pasta principal também, em ff desde 01/12). **O
      `--ff-only` do usuário só anda depois de um `git fetch`:** os worktrees
      dividem as referências com a pasta principal, e sem o fetch o
      `origin/main` local ainda aponta para o PR anterior. Fazer o fetch antes
      (ou indicar `git -C <raiz> pull --ff-only origin main`);
    - site publicado: `curl -sS https://thalessoffiatti-art.github.io/AppEstudos/sw.js | grep "const CACHE"`
-     (em 27/11: `autos-do-estudo-v55`, publicada pelo PR #51);
+     (em 01/12: `autos-do-estudo-v56`, publicada pelo PR #52);
    - `node versao.js INDEX SW` no scratchpad (meta `versao-app` = `CACHE`).
 3. Ver se o usuário já respondeu às decisões pendentes (abaixo e no Adendo
    32). Não aplicar nenhuma delas sem a resposta.
-4. **Próximo passo: esperar o commit e o PR da v56** (Adendo 51, seção 6 do 03.1: caixa "Estudado" e blocos de hoje em
-   destaque). A v56 está no worktree (`index.html` = `v56/ensaio.html`, `sw.js` = `v56/ensaio_sw.js`, conferidos com
-   `cmp`). **Não mexer no `index.html` antes do commit.** Depois do commit e do PR: `git fetch` e `--ff-only` na pasta
-   principal, guardar `bak_2210/index_v56.html` (cópia do worktree, CRLF) e `sw_v56.js`. A v55 já foi fechada: publicada
-   pelo PR #51 (`d4828cf`), raiz em ff, `bak_2210/index_v55.html` e `sw_v55.js` guardados em 27/11.
+4. **Próximo passo: esperar o commit e o PR da v57** (Adendo 52, roteiros dos blocos de revisão das semanas 15 e 16). A v57
+   está no worktree (`index.html` = `v57/ensaio.html`, `sw.js` = `v57/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no
+   `index.html` antes do commit.** Depois do commit e do PR: `git fetch` e `--ff-only` na pasta principal, guardar
+   `bak_2210/index_v57.html` (cópia do worktree, CRLF) e `sw_v57.js`. Em seguida, **a 2ª entrega (semanas 17 a 22, antes de
+   21/12)**: `scratchpad/v57/PLANO.md` e Adendo 52.
    **Onde paramos (pedido do usuário em 25/11: "Guarde onde parou para voltarmos mais tarde"):** antes da v55, a v54 tinha
    sido publicada e não havia promessa de conteúdo pendente. Para voltar, perguntar ao usuário qual destas quer, sem
    prioridade: a leitura item a item das outras disciplinas (Civil, Processo do Trabalho e Processo Civil já foram — o
@@ -6057,7 +6160,7 @@ memória com a v55 publicada (`v56/_memoria_inicio.js`).
      `patch_matriz_v3X.js`, DONO no `gerar_lei_seca.js` quando a linha ligar
      dois tópicos, `aplicar_v3X.js A|B`, `montar.sh`, `aviso.js` com
      `conferir_aviso.js`; o aviso aberto esperado passa a ser o de
-     "27/11/2026 — na seção 6, a caixa “Estudado” e os blocos de hoje em destaque", com "Avisos anteriores" em 45;
+     "01/12/2026 — roteiro dos blocos de revisão, a partir de 07/12", com "Avisos anteriores" em 46;
    - **núcleo (regra da v38, Adendo 33):** refazer o levantamento sobre o
      ensaio (`node v36/gerar_aud_nucleo.js` e `node v36/aud_nucleo.js ENSAIO
      --json v3X/aud_nucleo.json`); em `nucleo_v3X.js` (cópia de
@@ -6098,7 +6201,23 @@ memória com a v55 publicada (`v56/_memoria_inicio.js`).
 
 ## TRABALHO EM ANDAMENTO (atualizar ao fim de cada etapa)
 
-### v56 — seção 6 do 03.1: caixa "Estudado" e blocos de hoje em destaque — PRONTA em 27/11/2026, esperando o commit (Adendo 51)
+### v57 — roteiro dos blocos de revisão (semanas 15 e 16) — PRONTA em 01/12/2026, esperando o commit (Adendo 52)
+
+- **Estado:** `index.html` e `sw.js` do worktree = `v57/ensaio.html` e `v57/ensaio_sw.js` (`cmp`); cache
+  `autos-do-estudo-v57`. Entrada: `bak_2210/index_v56.html` (a v56 publicada).
+- **Ferramentas:** `v57/blocos.js` (os 21 blocos), `perg/*.js` (perguntas-chave), `gera_roteiros.js`, `fontes.js`,
+  `conferir_perg.js`, `conferir_roteiros.js`, `conferir_aviso.js`, `roteiro_app.js` e `roteiro.css`, `textos.js` (P18 e notas),
+  `aplicar_v57.js`, `montar.sh`, `conferir_tudo.sh`, `_sonda.js` (fotos), `_gera_teste.js` + `_teste_corpo.js` →
+  `teste_v57.js`, `neg_tela.js` (1..9), `confronto.js` + `lidas.json` (`_lidas.js --grava` só depois de ler a lista), `_medir.js`, `_risco.js`, `final.sh`, `_lei.js`, `_texto_topicos.js` (leitura), `_topicos.js`,
+  `_qc_links.js`.
+- **Ordem para remontar:** `bash v57/montar.sh`; `bash v57/final.sh`.
+- **2ª entrega (semanas 17 a 22, antes de 21/12):** ~70 linhas; ver o Adendo 52 e `v57/PLANO.md`. Partir do gerador com a regra
+  da carga (`gera_roteiros.js`) e dos conferidores novos, que medem carga, ordem, fonte e dia com leitura.
+- **A oferecer ao usuário, sem fazer por conta:** (a) o tópico `dh-interamericano` omite a alínea "d" do art. 46.1 da
+  Convenção Americana; (b) os outros links do QConcursos (P4, R14, cartões) também mostram questões de provas que ainda serão
+  simuladas, sem a regra de pular que o roteiro tem.
+
+### v56 — seção 6 do 03.1: caixa "Estudado" e blocos de hoje em destaque — PUBLICADA em 27/11/2026 pelo PR #52 (`631bb20`; commit `5061a90`) (Adendo 51)
 
 - **Estado:** `index.html` e `sw.js` do worktree = `v56/ensaio.html` e `v56/ensaio_sw.js` (`cmp`); cache
   `autos-do-estudo-v56`. Entrada: `bak_2210/index_v55.html` (a v55 publicada). O que mudou e a verificação: **Adendo 51**.
