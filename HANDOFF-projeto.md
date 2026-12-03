@@ -6097,11 +6097,112 @@ conferido em 02/12 e está igual a 01/12: emendas até a 141, leis até a 15.561
 - `conferir_dh.js` (`--estragar 1..4`), `conferir_aviso.js`, `montar.sh`, `conferir_tudo.sh`.
 - `_gera_teste.js` + `_teste_corpo.js` → `teste_v58.js`, `neg_tela.js` (1..5), `final.sh`, `_handoff.js`, `_memoria.js`.
 
-# Retomada — estado em 2026-12-02, v57 publicada, v58 pronta (ler primeiro depois de compactar a conversa)
+# Adendo 54 — 2026-12-02 (exceções do art. 46.2 da Convenção Americana e idade dos ministros do TST, v59)
+
+## Pedido do usuário (02/12)
+"Corrija ambos", resposta às duas ofertas do relatório da v58:
+- as exceções do art. 46.2, que faltavam no tópico `dh-interamericano`;
+- a idade dos ministros do TST, que o tópico `const-judiciario` dava como "entre 35 e 70 anos".
+
+## Como a v59 nasceu
+- Comecei pondo as duas correções na própria v58, que eu supunha ainda sem commit. A checagem de antes de instalar viu que o
+  usuário tinha commitado e publicado a v58 nesse meio-tempo: PR #54, `f280d2d`, commit `9035f37`, às 11h24, antes do pedido.
+- O aplicativo instalado só se atualiza quando muda o número da versão (o cache do service worker). Por isso as correções
+  viraram a v59, montada sobre a v58 publicada.
+- A pasta principal está em ff no PR #54, e `bak_2210/index_v58.html` e `sw_v58.js` foram guardados (`cmp` igual à primeira
+  montagem da v58).
+- Os scripts de `scratchpad/v58` foram devolvidos ao estado da publicação, a partir de `ferramentas-scratchpad` (cópia das
+  11h21). A tentativa com as três correções ficou em `v58/tres/`.
+- `bash v58/montar.sh` volta a dar `bak_2210/index_v58.html`: remontada depois da restauração, `v58/ensaio.html` e `ensaio_sw.js` são iguais byte a byte aos guardados, e o
+  `conferir_dh.js` (13 de 13) e o `conferir_aviso.js` (14 de 14) da v58 passam sobre ela.
+
+## O que mudou (dois trechos e o aviso)
+- **`dh-interamericano`, item novo logo abaixo de "Admissão da petição", "Exceções ao esgotamento e ao prazo (art. 46.2)":** o
+  esgotamento e o prazo (alíneas “a” e “b”) não se exigem nas três hipóteses do art. 46.2, cada uma entre aspas e inteira.
+  - Os trechos foram copiados do Decreto 678/1992 no Planalto, pelo navegador, em 02/12. O art. 46 inteiro está em
+    `v59/planalto_art46.txt`, com SHA-256 `f7465b5f…` igual ao tirado da página.
+- **`const-judiciario`, nota da caixa "Estrutura da Justiça do Trabalho":** onde dizia "com idade entre 35 e 70 anos", agora diz
+  "escolhidos dentre brasileiros “com mais de trinta e cinco e menos de setenta anos de idade”".
+  - O texto vem da base da CF (`leis/cf.json`, art. 111-A, redação da EC 122/2022).
+  - Só essa nota tinha idade escrita como intervalo; o resto do material foi varrido.
+- **Grifos:** o item novo entra numa linha própria, e o começo da nota não mudou. O teste grifou na v58, no item de cima e na
+  nota depois do trecho que muda, e os dois grifos continuaram no lugar.
+- **A pergunta-chave do TST** (roteiro `s16-const`, 8ª das 11 de hoje) já usava o texto da CF e não mudou.
+- **Aviso no 03.1** (02/12/2026, "a segunda do dia — mais duas correções no material (Direitos Humanos e Poder Judiciário)").
+  - Ele não pede releitura. Diz onde os trechos voltam: a idade, na pergunta 8 do roteiro de Direito Constitucional da
+    semana 16; as exceções, no alvo "Comissão × Corte" da R30 de 30/12. Assim não entra leitura extra fora dos horários.
+  - O aviso da v58 virou o primeiro dos 48 anteriores.
+- **Não mudou:** grade, roteiros e perguntas-chave (iguais aos da v58), questões, cartões, quadros (o pipeline da lei seca saiu
+  igual) e as chaves `trt4:`.
+
+## Conferência
+- `v59/final.sh`: `conferir_tudo.sh` com os 38 conferidores em exit 0 (os da v58, com o aviso trocado, e o `v59` no lugar do
+  `dh_v58`).
+- `v59/conferir_v59.js` (21 afirmações), gerado de um conferidor da v58 por `_faz_conferidor.js`, lê o ensaio sem usar os textos
+  de `dh.js`:
+  - o hash do texto do Planalto;
+  - as quatro alíneas do art. 46.1 (a "d" é da v58);
+  - o item das exceções logo depois, com as três hipóteses inteiras, letra por letra e na ordem;
+  - a idade do TST letra por letra no art. 111-A da base, e "entre 35 e 70" fora do arquivo (só o aviso cita o texto antigo);
+  - itens e perguntas-chave dizendo o mesmo;
+  - `diff` com a v58: só saiu a nota antiga e só entraram o item, a nota nova, o aviso e a linha da versão.
+  - 8 estragos acusados: palavra trocada nas aspas da "d", texto do Planalto alterado, item sem a "d", outra mudança no
+    tópico, palavra trocada numa exceção, exceções fora do lugar, idade errada nas aspas e nota antiga de volta.
+- `v59/conferir_aviso.js` (19 afirmações) confere cada frase do aviso contra o arquivo:
+  - os nomes dos tópicos e da caixa;
+  - o texto antigo citado;
+  - que é mesmo a segunda atualização do dia;
+  - a pergunta 8 do único roteiro com o tópico do TST;
+  - o alvo de 30/12, que aponta para a seção onde está o item das exceções.
+- `teste_v59.js`, 29 de 29:
+  - na v58, dois grifos feitos pelo caminho da aluna: um no item de cima e um na nota do TST, depois do trecho que muda;
+    v58 → v59 com as chaves `trt4:` idênticas;
+  - roteiros e perguntas-chave iguais; os três trechos na tela, no lugar que o aviso diz, com os dois grifos no lugar;
+  - contraste de pelo menos 4,5:1 nos dois itens e no aviso; na nota do TST, o mesmo da v58 (o cinza anterior, abaixo);
+  - os três trechos cabem na coluna em 820, 375 e 1280 px;
+  - só o aviso novo aberto e 48 anteriores fechados; nada gravado; console limpo.
+- Estragos de tela, 8 de 8 acusados: item sem a "d", 47 anteriores, item sem quebra de linha, texto grifado mudado no item,
+  anteriores abertos, exceções sumidas, nota antiga do TST e texto grifado mudado na nota.
+- Regressões: rolagem 17 de 17, busca e atualização certas; marca-texto com nenhuma errada com posição em 286.266
+  palavras. Testes antigos: v58 14 de 16 e v57 30 de 32; as falhas são as esperadas (versão e aviso aberto).
+- As fotos foram olhadas: o item das exceções em 375 px, a nota do TST em 820 px com o grifo no lugar e o aviso no alto do 03.1.
+
+## Achado e não feito (a oferecer ao usuário)
+- **O cinza das notas das caixas de lei (`.lei-nota`, `--tinta-3` `#7B8992`) tem 3,47:1 sobre o fundo da caixa**, abaixo de
+  4,5:1, nas 149 notas; com grifo, 2,76:1. É anterior a esta versão: o teste prova só que a nota do TST não piorou. A correção
+  seria uma linha de estilo (por exemplo `--tinta-2`).
+
+## Lições
+- **Conferir o commit antes de começar a mexer**, não só antes de instalar. **Nunca reaproveitar um número de versão já
+  publicado:** o aplicativo instalado não se atualizaria.
+- **Ao reescrever as ferramentas de uma versão** que pode ter sido publicada, fazer isso numa pasta nova. Aqui as da v58 foram
+  reescritas e tiveram de voltar da cópia de segurança.
+- O `marcar()` dos testes antigos (v46) espera uma barra flutuante só com "Marcar". Desde a v52 ela tem também "Parei aqui".
+  Para grifar em teste novo, usar o `grifar()` do `_teste_corpo.js` da v58 ou da v59, que procura o botão pelo nome.
+- Estrago que troca um texto citado também no aviso pega a primeira ocorrência, que é a do aviso. A âncora tem de ser única
+  no trecho que se quer estragar.
+- **As rodadas dos estragos sobrescreviam as fotos.** O teste tira fotos em toda rodada, e o `final.sh` roda os estragos depois
+  da rodada boa: as fotos que ficavam na pasta eram as do último estrago. A foto da nota do TST da v59 mostrou o texto do
+  estrago 8. As fotos da v58 enviadas ao usuário vieram do estrago 5, que só abria os avisos anteriores, fora do quadro, e
+  por isso estavam certas. Agora o teste da v59 só fotografa quando roda sobre `ensaio.html`, e as fotos foram refeitas na
+  rodada boa.
+- Script com expressão regular se escreve com a ferramenta de escrita, nunca com `sed`. O `neg_tela.js` da v59 saiu quebrado
+  por `sed` e foi reescrito.
+
+## Ferramentas (scratchpad/v59)
+- `dh.js` (`TROCAS`: tópico, antes, depois), `planalto_art46.txt`, `aviso.js`.
+- `aplicar_v59.js` (as trocas e o aviso, com a prova inversa contra a v58).
+- `_faz_conferidor.js` → `conferir_v59.js` (`--estragar 1..8`), `conferir_aviso.js`, `montar.sh`, `conferir_tudo.sh`.
+- `_faz_teste.js` → `_teste_corpo.js`; `_gera_teste.js` → `teste_v59.js`; `neg_tela.js` (1..8), `final.sh`.
+- `_handoff.js`, `_memoria.js`.
+- Os conferidores e o teste das três correções que servem de base estão em `v58/tres/`.
+
+# Retomada — estado em 2026-12-02, v58 publicada, v59 pronta (ler primeiro depois de compactar a conversa)
 
 ## COMO RETOMAR (fazer nesta ordem)
 
-1. Ler esta seção inteira, o **Adendo 53** (v58, alínea "d" do art. 46.1 da Convenção Americana no tópico
+1. Ler esta seção inteira, o **Adendo 54** (v59, exceções do art. 46.2 da Convenção Americana e idade dos
+   ministros do TST; como a v59 nasceu de uma v58 já publicada), o **Adendo 53** (v58, alínea "d" do art. 46.1 da Convenção Americana no tópico
    `dh-interamericano`; a causa das limpezas do scratchpad e como restaurar), o **Adendo 52** (v57, roteiro dos blocos de revisão das semanas 15 e 16, P18 e
    perguntas-chave; a 2ª entrega, semanas 17 a 22, é antes de 21/12), o **Adendo 51** (v56, seção 6 do 03.1: caixa "Estudado" ligada ao Cronograma e blocos
    de hoje em laranja-claro, pelo mapa `PAREI.grade()`), o **Adendo 50** (v55, botões "Desfazer" e "Parei aqui" visíveis: estilo e contraste medido
@@ -6129,7 +6230,7 @@ conferido em 02/12 e está igual a 01/12: emendas até a 141, leis até a 15.561
    scratchpad entre sessões; e de novo entre 16 e 17/11, a 5ª vez; em 25/11 a 7ª, em 26–27/11 a 8ª, em 01/12 a 9ª e a 10ª, em 02/12 a 11ª e a 12ª — ela apaga o que tem data de mais de ~7 dias,
    ver o Adendo 53), restaurar antes (`robocopy
    <ferramentas-scratchpad> <scratchpad> /E /XO` **e depois pôr a data de hoje nos arquivos**, Adendo 53) e provar com `bash
-   v58/montar.sh` + `cmp v58/ensaio.html <worktree>/index.html` (a v58 parte de `bak_2210/index_v57.html`; `notas_stf.js`
+   v59/montar.sh` + `cmp v59/ensaio.html <worktree>/index.html` (a v59 parte de `bak_2210/index_v58.html`; `notas_stf.js`
    já tem os avisos da v53 — para remontar a v52, voltar `v53/notas_stf_v52.js`; `v49/gerar_cartoes.js` já tem o "Como"
    da v54 — o de antes está em `v54/bak_v49/`). O plano
    aprovado em 22/10 estava em
@@ -6137,25 +6238,26 @@ conferido em 02/12 e está igual a 01/12: emendas até a 141, leis até a 15.561
    (desde 26/11 ele guarda o plano da v56); o do edital está resumido no Adendo 26.
 2. Conferir o estado real antes de mexer em qualquer coisa:
    - `git status --short` e `git log --oneline -3` no worktree (em 16/11:
-     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v58 pronta, esperando o commit do usuário; último commit `4f5ddc5` (Adendo 52 = v57), publicado pelo PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
+     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v59 pronta, esperando o commit do usuário; último commit `9035f37` (Adendo 53 = v58), publicado pelo PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
      pelo PR #51, `d4828cf`; antes, `0a5eb66` (Adendo 49 = v54), PR #50, `9c91db0`; antes, `2834d33` (Adendo 48 = v53), PR #49, `e92580a`; antes, `543e186` (Adendo 47 = v52), PR #48, `b8e876f`; antes, `ce0053c` (Adendo 46 = v51), PR #47, `3726087`; antes, `b3d1463` (Adendo 45 = v50), PR #46, `8055fd8`; antes, `48c42ef` (a v48 e a v49 juntas), PR #45, `cd842c4`; antes,
      `cd67ddd`, Adendo 42 = v47, publicada pelo PR #44, `b0a1958`);
    - `git fetch origin` e `git log --oneline -3 origin/main` (em 24/11 o
-     `main` estava no PR #53, `aeaaa30`, e a pasta principal também, em ff desde 02/12). **O
+     `main` estava no PR #54, `f280d2d`, e a pasta principal também, em ff desde 02/12). **O
      `--ff-only` do usuário só anda depois de um `git fetch`:** os worktrees
      dividem as referências com a pasta principal, e sem o fetch o
      `origin/main` local ainda aponta para o PR anterior. Fazer o fetch antes
      (ou indicar `git -C <raiz> pull --ff-only origin main`);
    - site publicado: `curl -sS https://thalessoffiatti-art.github.io/AppEstudos/sw.js | grep "const CACHE"`
-     (em 02/12: `autos-do-estudo-v57`, publicada pelo PR #53);
+     (em 02/12: `autos-do-estudo-v58`, publicada pelo PR #54);
    - `node versao.js INDEX SW` no scratchpad (meta `versao-app` = `CACHE`).
 3. Ver se o usuário já respondeu às decisões pendentes (abaixo e no Adendo
    32). Não aplicar nenhuma delas sem a resposta.
-4. **Próximo passo: esperar o commit e o PR da v58** (Adendo 53, alínea "d" do art. 46.1 no tópico `dh-interamericano`). A
-   v58 está no worktree (`index.html` = `v58/ensaio.html`, `sw.js` = `v58/ensaio_sw.js`, conferidos com `cmp`). **Não mexer
-   no `index.html` antes do commit.** Depois do commit e do PR: `git fetch` e `--ff-only` na pasta principal, guardar
-   `bak_2210/index_v58.html` (cópia do worktree, CRLF) e `sw_v58.js`. Em seguida, **a 2ª entrega dos roteiros (semanas 17 a
-   22, antes de 21/12)**: `scratchpad/v57/PLANO.md` e Adendo 52; ela parte da v58.
+4. **Próximo passo: esperar o commit e o PR da v59** (Adendo 54, exceções do art. 46.2 e idade dos ministros do TST). A
+   v59 está no worktree (`index.html` = `v59/ensaio.html`, `sw.js` = `v59/ensaio_sw.js`, conferidos com `cmp`). **Não mexer
+   no `index.html` antes do commit, e conferir o commit (`git log`) antes de começar qualquer versão nova** — a v58 foi
+   publicada enquanto eu a refazia (Adendo 54). Depois do commit e do PR: `git fetch` e `--ff-only` na pasta principal,
+   guardar `bak_2210/index_v59.html` (cópia do worktree, CRLF) e `sw_v59.js`. Em seguida, **a 2ª entrega dos roteiros
+   (semanas 17 a 22, antes de 21/12)**: `scratchpad/v57/PLANO.md` e Adendo 52; ela parte da v59.
    **Onde paramos (pedido do usuário em 25/11: "Guarde onde parou para voltarmos mais tarde"):** antes da v55, a v54 tinha
    sido publicada e não havia promessa de conteúdo pendente. Para voltar, perguntar ao usuário qual destas quer, sem
    prioridade: a leitura item a item das outras disciplinas (Civil, Processo do Trabalho e Processo Civil já foram — o
@@ -6236,7 +6338,8 @@ conferido em 02/12 e está igual a 01/12: emendas até a 141, leis até a 15.561
      `patch_matriz_v3X.js`, DONO no `gerar_lei_seca.js` quando a linha ligar
      dois tópicos, `aplicar_v3X.js A|B`, `montar.sh`, `aviso.js` com
      `conferir_aviso.js`; o aviso aberto esperado passa a ser o de
-     "02/12/2026 — Direitos Humanos: o quarto requisito da petição à Comissão Interamericana", com "Avisos anteriores" em 47;
+     "02/12/2026, a segunda do dia — mais duas correções no material (Direitos Humanos e Poder Judiciário)", com "Avisos
+     anteriores" em 48;
    - **núcleo (regra da v38, Adendo 33):** refazer o levantamento sobre o
      ensaio (`node v36/gerar_aud_nucleo.js` e `node v36/aud_nucleo.js ENSAIO
      --json v3X/aud_nucleo.json`); em `nucleo_v3X.js` (cópia de
@@ -6277,7 +6380,18 @@ conferido em 02/12 e está igual a 01/12: emendas até a 141, leis até a 15.561
 
 ## TRABALHO EM ANDAMENTO (atualizar ao fim de cada etapa)
 
-### v58 — Direitos Humanos: alínea "d" do art. 46.1 da Convenção Americana — PRONTA em 02/12/2026, esperando o commit (Adendo 53)
+### v59 — exceções do art. 46.2 da Convenção Americana e idade dos ministros do TST — PRONTA em 02/12/2026, esperando o commit (Adendo 54)
+
+- **Estado:** `index.html` e `sw.js` do worktree = `v59/ensaio.html` e `v59/ensaio_sw.js` (`cmp`); cache
+  `autos-do-estudo-v59`. Entrada: `bak_2210/index_v58.html` (a v58 publicada).
+- **Ferramentas:** `v59/dh.js`, `planalto_art46.txt`, `aviso.js`, `aplicar_v59.js`, `_faz_conferidor.js` → `conferir_v59.js`
+  (`--estragar 1..8`), `conferir_aviso.js`, `montar.sh`, `conferir_tudo.sh`, `_faz_teste.js` → `_teste_corpo.js`,
+  `_gera_teste.js` → `teste_v59.js`, `neg_tela.js` (1..8), `final.sh`. As bases das três correções ficam em `v58/tres/`.
+- **Ordem para remontar:** `bash v59/montar.sh`; `bash v59/final.sh`.
+- **A oferecer ao usuário, sem fazer por conta:** o cinza das 149 notas de caixa de lei (`.lei-nota`, `--tinta-3`) tem 3,47:1,
+  abaixo de 4,5:1 (2,76:1 com grifo); é anterior à v59.
+
+### v58 — Direitos Humanos: alínea "d" do art. 46.1 da Convenção Americana — PUBLICADA em 02/12/2026 pelo PR #54 (`f280d2d`; commit `9035f37`) (Adendo 53)
 
 - **Estado:** `index.html` e `sw.js` do worktree = `v58/ensaio.html` e `v58/ensaio_sw.js` (`cmp`); cache
   `autos-do-estudo-v58`. Entrada: `bak_2210/index_v57.html` (a v57 publicada).
@@ -6285,8 +6399,8 @@ conferido em 02/12 e está igual a 01/12: emendas até a 141, leis até a 15.561
   `conferir_aviso.js`, `montar.sh`, `conferir_tudo.sh`, `_gera_teste.js` + `_teste_corpo.js` → `teste_v58.js` (com o
   `grifar()` que acha o botão "Marcar" pelo nome), `neg_tela.js` (1..5), `final.sh`.
 - **Ordem para remontar:** `bash v58/montar.sh`; `bash v58/final.sh`.
-- **A oferecer ao usuário, sem fazer por conta:** o art. 46.2 (exceções ao esgotamento e ao prazo) não está no tópico; o tópico
-  `const-judiciario` diz "entre 35 e 70 anos" para os ministros do TST (a CF: "mais de trinta e cinco e menos de setenta").
+- **Ofertas respondidas em 02/12 ("Corrija ambos"):** o art. 46.2 e a idade dos ministros do TST, feitos na v59. Os scripts desta
+  pasta voltaram ao estado da publicação (da cópia de 11h21); a tentativa com as três correções está em `v58/tres/`.
 
 ### v57 — roteiro dos blocos de revisão (semanas 15 e 16) — PUBLICADA em 02/12/2026 pelo PR #53 (`aeaaa30`; commit `4f5ddc5`) (Adendo 52)
 
