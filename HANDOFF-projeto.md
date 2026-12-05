@@ -6447,11 +6447,125 @@ filtro compatível com o título do assunto."
 - Levantamentos: `_lista.js`, `_topicos.js`, `_r14.js`.
 - No scratchpad, `cdp.js` (ajustado).
 
-# Retomada — estado em 2026-12-04, v60 publicada, v61 pronta (ler primeiro depois de compactar a conversa)
+# Adendo 57 — 2026-12-05 (links do QConcursos de Processo Civil com os assuntos do título, v62)
+
+## Pedido do usuário (05/12)
+"Pode prosseguir", em resposta ao relatório da v61: seguir com as outras disciplinas, uma por vez.
+
+## Antes da v62
+- A v61 foi publicada pelo PR #57 (`0ad219e`; commit `36ff358`).
+- A pasta principal está em ff, e `bak_2210/index_v61.html` e `sw_v61.js` foram guardados (`cmp` igual ao ensaio testado e à
+  raiz). O site publicado está em `autos-do-estudo-v61`.
+- Disco: 14 GB livres.
+
+## As árvores conferidas por hash
+- **Processo Civil (disciplina 560, 181 assuntos)** veio do endereço do menu, em `v62/_dpc_arvore.txt`. De Processo Penal
+  (disciplina 10), só o assunto 6423, dos Juizados Especiais Criminais.
+- **As árvores copiadas à mão foram conferidas no navegador**, pelo SHA-256 do texto "número<TAB>id<TAB>nome" na ordem do site:
+  - Processo Civil e Direito do Trabalho (publicada na v61) bateram letra por letra;
+  - a de Processo do Trabalho (v60) tinha o mesmo conteúdo, mas eu tinha posto "7 Tutela Provisória" antes do 8, e o site o
+    devolve por último. Nenhum link usa esse assunto, e nenhum valor publicado muda. Na v62 a ordem é a do site, e o hash bate.
+- O `_faz_arvore.js` e o `conferir_qc.js` exigem os três hashes.
+
+## O defeito que só o teste de tela pegou
+- **A tabela de disciplinas do app (`QC_DISCIPLINA_ID`, da v60) não tinha Processo Penal.** Com ela, `urlQcDe` devolvia vazio para
+  os Juizados (s13-dpc e s19-dpc) na página 03, nos tópicos e na R14. As linhas do manual tinham o link porque são montadas fora
+  do app.
+- O `conferir_qc.js` passava porque montava os endereços com os números da árvore, e não com a tabela do app.
+- **Correção:** `dpp:10` na tabela do app (troca de código no aplicador).
+- **E o conferidor agora monta os endereços com a tabela lida do próprio app** e confere que ela tem todas as disciplinas usadas.
+  Sobre o ensaio sem a correção, ele acusa 4 falhas; o estrago 8 tira o `dpp` e é acusado.
+
+## O que mudou
+- **`v62/mapa_dpc.js`:** os 23 blocos de Processo Civil, parte por parte do título.
+  - **Procedimento comum (s7-dpc):** Formação do Processo e Petição Inicial, Resposta do Réu e Revelia, Saneamento, Julgamento
+    Conforme o Estado do Processo e Audiência de Instrução e Julgamento. Antes, só o julgamento conforme o estado do processo.
+  - **Juizados (s13-dpc):** Juizado Especial Cível + o assunto dos Juizados Criminais de Processo Penal. No site: 116 questões
+    da FCC, os dois assuntos marcados.
+  - **Sem assunto no site (declarado):** cooperação e exceção de pré-executividade.
+  - **Revisão final (s21-dpc e s22-dpc):** "errei".
+- **`QC_TOPICO`:** 12 tópicos de Processo Civil. O de Juizados, da v37, fica como está.
+- **Seção 6:** as 23 linhas. Na semana 22, a linha de Processo Civil, cujo título se repete com Civil e Administrativo, se casa
+  pelo `data-ir`.
+- **Roteiros:** os 4 assuntos de Processo Civil das semanas 15 e 16.
+- **R14:** os alvos de procedimentos especiais (semana 16, dois links com o nome do site) e de intervenção de terceiros (semana 17).
+- **Código:** `dpp:10` em `QC_DISCIPLINA_ID`.
+- **Aviso no 03.1** (05/12/2026, "links do QConcursos de Processo Civil").
+- **Não mudou:** Processo do Trabalho e Direito do Trabalho (iguais aos da v61), as outras disciplinas, questões, cartões,
+  quadros (o pipeline da lei seca saiu igual) e as chaves `trt4:`.
+
+## Conferência
+- `v62/final.sh`: `conferir_tudo.sh` com os 38 conferidores em exit 0 (o `qc_v62` e o `aviso_v62` no lugar dos da v61).
+- `v62/conferir_qc.js` (1173 afirmações), sem `qc.js`, sobre as três disciplinas:
+  - os hashes das árvores;
+  - partes do título e assuntos;
+  - todo bloco que tinha link de Processo Civil na v61 está num mapa;
+  - `QC_BLOCO` e `QC_TOPICO` iguais aos mapas, e os outros iguais aos da v61;
+  - as 287 linhas (80 dos mapas);
+  - os roteiros (15 assuntos);
+  - a tabela de disciplinas do app;
+  - o formato dos endereços.
+  - 8 estragos acusados, cada um pela conferência certa: número errado no procedimento comum, rótulo trocado, link velho na
+    linha, link velho no roteiro, parte que não está no título, assunto fora da árvore, árvore alterada e Processo Penal fora
+    da tabela do app.
+- `v62/conferir_aviso.js` (14 afirmações) confere cada frase contra os dados:
+  - o "só Julgamento Conforme o Estado do Processo" da v61 e os assuntos novos;
+  - os Juizados com as duas disciplinas;
+  - a lista das partes sem assunto, inteira;
+  - os roteiros das semanas 15 e 16;
+  - os alvos de Processo Civil na R14, com um de dois links;
+  - Juizados sem mudança;
+  - "errei" nas semanas 21 e 22.
+- `teste_v62.js`, 20 de 20:
+  - v61 → v62 com as chaves `trt4:` idênticas; `urlQcDe` do app = montador nos 85 blocos e 35 tópicos (na primeira rodada, com
+    os Juizados vazios, falhou aqui);
+  - página 03 (procedimento comum; Juizados com Processo Civil e Processo Penal; "suas erradas");
+  - seção 6: na semana 22, só a linha de Processo Civil mudou, e a de Civil, de mesmo título, ficou;
+  - Material (procedimento, provas com dois links, Juizados como estava);
+  - roteiros das semanas 15 e 16, em 375 e 820 px;
+  - R14: todos os links com FCC e "Errei"; os 5 alvos dos mapas com os links do tópico, e o de procedimentos especiais com
+    o nome dos dois assuntos;
+  - aviso, nada gravado, console limpo.
+- Estragos de tela, 6 de 6 acusados: Processo Penal fora da tabela, rótulo trocado, link velho na linha, texto de
+  "erradas" tirado na semana 22, link velho no roteiro e 50 anteriores.
+- Regressões: rolagem 17 de 17, busca e atualização certas; marca-texto com nenhuma errada com posição em 286.266 palavras.
+  Testes antigos, com as falhas esperadas:
+  - v61 17 de 19: versão e aviso;
+  - v57 28 de 32: o formato antigo nas expressões e os links novos;
+  - v54 14 de 18: o formato antigo e os alvos da R14 que agora usam a lista do tópico (s15, s16 e s17).
+  No fim da bateria sobraram 3 perfis do Edge: os conferidores antigos v52, v53 e v56, dentro do `conferir_tudo`, registraram
+  "perfil não apagado" (o Edge ainda segurava os arquivos ao fechar; na bateria da v61, nada sobrou). Apaguei-os depois, sem
+  Edge de teste aberto. A pasta `scoped_dir` que aparece é de 16h55 do dia anterior, de antes da bateria, e não é do Edge dos
+  testes.
+- As fotos foram olhadas na v62: os assuntos do roteiro da semana 15 em 375 px, com os nomes do site.
+
+## A fazer
+- **As outras disciplinas, no modelo da v62:** Constitucional, Administrativo, Civil, Direitos Humanos, Informática, Português,
+  Raciocínio Lógico e Legislação. Para cada uma: `mapa_<disc>.js`, a árvore com hash no `_faz_arvore.js`, e no `qc.js` a lista
+  `MAPAS`, o `ORDEM_DISC` e o `DISC_SLUG`. **Conferir se o `QC_DISCIPLINA_ID` do app tem a disciplina**: ele tem todas as do
+  edital mais `penal`, `jt`, `emp`, `redof` e agora `dpp`.
+- **A 2ª entrega dos roteiros (semanas 17 a 22, antes de 21/12):** `v57/_qc_links.js` tem de ler o índice publicado mais novo.
+
+## Lições
+- **O conferidor tem de usar as mesmas peças que o app usa.** Montar o endereço com os números da árvore escondeu a falta de
+  uma disciplina na tabela do app. Agora ele lê a tabela do app.
+- **Árvore copiada à mão se confere por hash contra o site**, como os textos de lei. A da v60 estava fora da ordem, e só o hash
+  mostrou.
+
+## Ferramentas (scratchpad/v62)
+- `_dpc_arvore.txt`, `_faz_arvore.js` (com os três hashes), `arvore_qc.json`.
+- `mapa_dpt.js`, `mapa_dt.js` (cópias), `mapa_dpc.js`, `qc.js`, `aviso.js`.
+- `_faz_aplicar.js` → `aplicar_v62.js` (com o `dpp` na tabela e a prova inversa contra a v61), `montar.sh`.
+- `conferir_qc.js` (`--estragar 1..8`), `conferir_aviso.js`, `conferir_tudo.sh`.
+- `_gera_teste.js` + `_teste_corpo.js` → `teste_v62.js`, `neg_tela.js` (1..6), `final.sh`.
+- `_lista.js` e `_topicos.js`.
+
+# Retomada — estado em 2026-12-05, v61 publicada, v62 pronta (ler primeiro depois de compactar a conversa)
 
 ## COMO RETOMAR (fazer nesta ordem)
 
-1. Ler esta seção inteira, o **Adendo 56** (v61, links do QConcursos de Direito do Trabalho; as pastas scoped_dir do Edge
+1. Ler esta seção inteira, o **Adendo 57** (v62, links do QConcursos de Processo Civil; árvores conferidas por hash; a
+   tabela de disciplinas do app), o **Adendo 56** (v61, links do QConcursos de Direito do Trabalho; as pastas scoped_dir do Edge
    dos testes e o cdp.js ajustado), o **Adendo 55** (v60, links do QConcursos de Processo do Trabalho com os assuntos do
    título: mapa por parte do título, árvore lida do site, formato com vários assuntos; as outras disciplinas vêm depois), o **Adendo 54** (v59, exceções do art. 46.2 da Convenção Americana e idade dos
    ministros do TST; como a v59 nasceu de uma v58 já publicada), o **Adendo 53** (v58, alínea "d" do art. 46.1 da Convenção Americana no tópico
@@ -6482,7 +6596,7 @@ filtro compatível com o título do assunto."
    scratchpad entre sessões; e de novo entre 16 e 17/11, a 5ª vez; em 25/11 a 7ª, em 26–27/11 a 8ª, em 01/12 a 9ª e a 10ª, em 02/12 a 11ª e a 12ª — ela apaga o que tem data de mais de ~7 dias,
    ver o Adendo 53), restaurar antes (`robocopy
    <ferramentas-scratchpad> <scratchpad> /E /XO` **e depois pôr a data de hoje nos arquivos**, Adendo 53) e provar com `bash
-   v61/montar.sh` + `cmp v61/ensaio.html <worktree>/index.html` (a v61 parte de `bak_2210/index_v60.html`; `notas_stf.js`
+   v62/montar.sh` + `cmp v62/ensaio.html <worktree>/index.html` (a v62 parte de `bak_2210/index_v61.html`; `notas_stf.js`
    já tem os avisos da v53 — para remontar a v52, voltar `v53/notas_stf_v52.js`; `v49/gerar_cartoes.js` já tem o "Como"
    da v54 — o de antes está em `v54/bak_v49/`). O plano
    aprovado em 22/10 estava em
@@ -6490,26 +6604,26 @@ filtro compatível com o título do assunto."
    (desde 26/11 ele guarda o plano da v56); o do edital está resumido no Adendo 26.
 2. Conferir o estado real antes de mexer em qualquer coisa:
    - `git status --short` e `git log --oneline -3` no worktree (em 16/11:
-     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v61 pronta, esperando o commit do usuário; último commit `539a633` (Adendo 55 = v60), publicado pelo PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
+     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v62 pronta, esperando o commit do usuário; último commit `36ff358` (Adendo 56 = v61), publicado pelo PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
      pelo PR #51, `d4828cf`; antes, `0a5eb66` (Adendo 49 = v54), PR #50, `9c91db0`; antes, `2834d33` (Adendo 48 = v53), PR #49, `e92580a`; antes, `543e186` (Adendo 47 = v52), PR #48, `b8e876f`; antes, `ce0053c` (Adendo 46 = v51), PR #47, `3726087`; antes, `b3d1463` (Adendo 45 = v50), PR #46, `8055fd8`; antes, `48c42ef` (a v48 e a v49 juntas), PR #45, `cd842c4`; antes,
      `cd67ddd`, Adendo 42 = v47, publicada pelo PR #44, `b0a1958`);
    - `git fetch origin` e `git log --oneline -3 origin/main` (em 24/11 o
-     `main` estava no PR #56, `efe25b3`, e a pasta principal também, em ff desde 04/12). **O
+     `main` estava no PR #57, `0ad219e`, e a pasta principal também, em ff desde 05/12). **O
      `--ff-only` do usuário só anda depois de um `git fetch`:** os worktrees
      dividem as referências com a pasta principal, e sem o fetch o
      `origin/main` local ainda aponta para o PR anterior. Fazer o fetch antes
      (ou indicar `git -C <raiz> pull --ff-only origin main`);
    - site publicado: `curl -sS https://thalessoffiatti-art.github.io/AppEstudos/sw.js | grep "const CACHE"`
-     (em 04/12: `autos-do-estudo-v60`, publicada pelo PR #56);
+     (em 05/12: `autos-do-estudo-v61`, publicada pelo PR #57);
    - `node versao.js INDEX SW` no scratchpad (meta `versao-app` = `CACHE`).
 3. Ver se o usuário já respondeu às decisões pendentes (abaixo e no Adendo
    32). Não aplicar nenhuma delas sem a resposta.
-4. **Próximo passo: esperar o commit e o PR da v61** (Adendo 56, links do QConcursos de Direito do Trabalho). A v61 está
-   no worktree (`index.html` = `v61/ensaio.html`, `sw.js` = `v61/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no
+4. **Próximo passo: esperar o commit e o PR da v62** (Adendo 57, links do QConcursos de Processo Civil). A v62 está
+   no worktree (`index.html` = `v62/ensaio.html`, `sw.js` = `v62/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no
    `index.html` antes do commit, e conferir `git log` antes de começar qualquer versão nova.** Depois do commit e do PR:
-   `git fetch` e `--ff-only` na pasta principal, guardar `bak_2210/index_v61.html` (cópia do worktree, CRLF) e `sw_v61.js`.
-   Em seguida, **as outras disciplinas dos links do QConcursos**, uma por vez, no modelo da v61 (`mapa_<disc>.js`, árvore no
-   `arvore_qc.json`, `qc.js` com a lista `MAPAS`): Processo Civil, Constitucional, Administrativo, Civil, Direitos Humanos,
+   `git fetch` e `--ff-only` na pasta principal, guardar `bak_2210/index_v62.html` (cópia do worktree, CRLF) e `sw_v62.js`.
+   Em seguida, **as outras disciplinas dos links do QConcursos**, uma por vez, no modelo da v62 (`mapa_<disc>.js`, árvore com hash
+   no `_faz_arvore.js`, `qc.js` com a lista `MAPAS`; conferir o `QC_DISCIPLINA_ID` do app): Constitucional, Administrativo, Civil, Direitos Humanos,
    Informática, Português, Raciocínio Lógico e Legislação. E **a 2ª entrega dos roteiros (semanas 17 a 22, antes de 21/12)**,
    com `v57/_qc_links.js` lendo o índice publicado mais novo: `scratchpad/v57/PLANO.md` e Adendo 52.
    **Onde paramos (pedido do usuário em 25/11: "Guarde onde parou para voltarmos mais tarde"):** antes da v55, a v54 tinha
@@ -6592,7 +6706,7 @@ filtro compatível com o título do assunto."
      `patch_matriz_v3X.js`, DONO no `gerar_lei_seca.js` quando a linha ligar
      dois tópicos, `aplicar_v3X.js A|B`, `montar.sh`, `aviso.js` com
      `conferir_aviso.js`; o aviso aberto esperado passa a ser o de
-     "04/12/2026 — links do QConcursos de Direito do Trabalho", com "Avisos anteriores" em 50;
+     "05/12/2026 — links do QConcursos de Processo Civil", com "Avisos anteriores" em 51;
    - **núcleo (regra da v38, Adendo 33):** refazer o levantamento sobre o
      ensaio (`node v36/gerar_aud_nucleo.js` e `node v36/aud_nucleo.js ENSAIO
      --json v3X/aud_nucleo.json`); em `nucleo_v3X.js` (cópia de
@@ -6633,7 +6747,18 @@ filtro compatível com o título do assunto."
 
 ## TRABALHO EM ANDAMENTO (atualizar ao fim de cada etapa)
 
-### v61 — links do QConcursos de Direito do Trabalho com os assuntos do título — PRONTA em 04/12/2026, esperando o commit (Adendo 56)
+### v62 — links do QConcursos de Processo Civil com os assuntos do título — PRONTA em 05/12/2026, esperando o commit (Adendo 57)
+
+- **Estado:** `index.html` e `sw.js` do worktree = `v62/ensaio.html` e `v62/ensaio_sw.js` (`cmp`); cache
+  `autos-do-estudo-v62`. Entrada: `bak_2210/index_v61.html` (a v61 publicada).
+- **Ferramentas:** `v62/_dpc_arvore.txt`, `_faz_arvore.js` (hashes de dpt, dt e dpc), `arvore_qc.json`, `mapa_dpt.js`,
+  `mapa_dt.js`, `mapa_dpc.js`, `qc.js`, `_faz_aplicar.js` → `aplicar_v62.js` (com `dpp:10` no `QC_DISCIPLINA_ID`),
+  `conferir_qc.js` (`--estragar 1..8`; endereços com a tabela do app), `conferir_aviso.js`, `montar.sh`, `conferir_tudo.sh`,
+  `_gera_teste.js` + `_teste_corpo.js` → `teste_v62.js`, `neg_tela.js` (1..6), `final.sh`.
+- **Ordem para remontar:** `bash v62/montar.sh`; `bash v62/final.sh`.
+- **A oferecer ao usuário, sem fazer por conta:** o cinza das 149 notas de caixa de lei (`.lei-nota`, `--tinta-3`) tem 3,47:1.
+
+### v61 — links do QConcursos de Direito do Trabalho com os assuntos do título — PUBLICADA em 04/12/2026 pelo PR #57 (`0ad219e`; commit `36ff358`) (Adendo 56)
 
 - **Estado:** `index.html` e `sw.js` do worktree = `v61/ensaio.html` e `v61/ensaio_sw.js` (`cmp`); cache
   `autos-do-estudo-v61`. Entrada: `bak_2210/index_v60.html` (a v60 publicada).
