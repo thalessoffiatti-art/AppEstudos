@@ -6690,11 +6690,187 @@ Os 22 blocos de Constitucional, parte por parte do título:
 - `_gera_teste.js` + `_teste_corpo.js` → `teste_v63.js`, `neg_tela.js` (1..6), `final.sh`.
 - `_lista.js`, `_topicos.js`, `_alvo.js` e `_rot_nomes.js` (nome do assunto de cada roteiro × título do tópico).
 
-# Retomada — estado em 2026-12-05, v62 publicada, v63 pronta (ler primeiro depois de compactar a conversa)
+# Adendo 59 — 2026-12-07 (links do QConcursos de Direito Administrativo com os assuntos do título, v64)
+
+## Pedido do usuário (07/12)
+"Pode prosseguir.", em resposta ao relatório da v63. Sigo com as outras disciplinas, uma por vez.
+
+## Antes da v64
+- **A v63 foi publicada** pelo PR #59 (`83afa0b`; commit `f52ea1a`). A pasta principal está em ff.
+- `bak_2210/index_v63.html` e `sw_v63.js` foram guardados (`cmp` igual ao ensaio testado e à raiz). O site publicado está em
+  `autos-do-estudo-v63`.
+- **O scratchpad foi limpo de novo durante o trabalho** (a 14ª vez, em 07/12): sumiram 249 arquivos antigos, das ferramentas
+  das versões 33 a 56.
+  - Percebi pelo robocopy de antes da bateria, que mostrou 249 arquivos a mais na cópia do que no scratchpad.
+  - Parei a bateria, restaurei da cópia (`robocopy /XO /XN /XC`, 249 arquivos) e pus a data de hoje em 163 arquivos antigos.
+  - Fica de fora um arquivo `nul` de 7,6 MB, sobra de um comando antigo, que o Windows não deixa mexer.
+- Disco: 20 GB livres.
+
+## As árvores conferidas por hash
+- **Direito Administrativo (disciplina 2, 118 assuntos)** veio do endereço do menu, em `v64/_da_arvore.txt`, com o SHA-256
+  `71fa4f4f…`.
+- **Das outras disciplinas, só os assuntos usados**, em `v64/_outras_arvores.txt`, também com o SHA-256 das linhas tirado no
+  navegador:
+  - Direito Civil: LINDB (393);
+  - Direito Penal: abuso de autoridade (17461);
+  - Legislação Federal: Lei 13.019 (19831), LAI (22750), LGPD (23792) e a Lei 11.419 da v60 (21168);
+  - Direito Digital: LGPD (28004);
+  - **disciplina 558, "Legislação dos TRFs, STJ, STF e CNJ"**: Lei 11.416 (19273);
+  - Processo Penal: o assunto 6423 da v62, que agora também tem hash.
+- O conferidor exige um hash para cada disciplina da árvore.
+- **O número do site.** O `n` da árvore é o campo `sort` do site. Na tela, o site renumera os assuntos em sequência.
+  Administrativo tem dois assuntos com `sort` 11 (Licitação nas Empresas Estatais, repetido), então a tela mostra uma casa a mais
+  depois do 11: Parcerias público-privadas aparece como 14.5, e na árvore é 13.5. A ordem é a mesma, e nenhum filtro muda.
+
+## Conferido no site (3 páginas)
+- **O link com seis disciplinas e oito assuntos** (o da segunda passada da semana 20): o site aplicou as 6 disciplinas e os 8
+  assuntos e achou 615 questões da FCC.
+- **O assunto "Inquérito Administrativo - PAD" tem só 7 questões da FCC.** As questões de PAD, sindicância e processo sumário da
+  Lei 8.112 ficam no assunto da lei (9). Por isso os blocos de PAD levam os dois assuntos.
+
+## O que mudou
+### Blocos (`v64/mapa_da.js`)
+Os 32 blocos de Administrativo, parte por parte do título:
+- **Disciplina inteira na v63:** 16 blocos tinham o link da disciplina inteira (todos os de s11 a s22). Agora cada um traz os
+  assuntos do título, e as revisões finais (s21 e s22) trazem "errei".
+- **Com só uma parte na v63:**
+  - controle, serviços públicos, usuários e bens (s10-da2): só "Controle". Agora controle, concessão e permissão, direitos dos
+    usuários e bens;
+  - princípios, regime jurídico e agentes públicos (s1): só princípios. Agora princípios, regime jurídico e os assuntos de
+    agentes públicos da Constituição.
+- **Com mais do que o título na v63:** o ato administrativo (s7-da2) abria todos os assuntos de atos. Agora abre os cinco do
+  título: requisitos, atributos, extinção, nulidades (convalidação) e poder vinculado e discricionário.
+- **Lei 8.112 (s2, s3, s4, s5, s7-da3, s14 e s17):**
+  - o assunto da lei (9), junto com os assuntos próprios: provimento e vacância (s2); acumulação e responsabilidades (s4); PAD
+    (s5, s14 e s17); cargo, emprego e função (s7-da3);
+  - posse, exercício, remoção, direitos, deveres, sindicância e processo sumário não têm assunto próprio no site.
+- **Lei 9.784 (s6 e s14-da2):** os quatro assuntos de processo administrativo, sem o PAD, que no site fica sob a 9.784 mas é da
+  Lei 8.112.
+- **Lei 14.133:**
+  - s9 (arts. 1º a 111): os assuntos de licitações sem "Irregularidades", que é o Título IV, arts. 155 a 173, e sem o decreto do
+    registro de preços; mais os contratos;
+  - s10-da3 (arts. 112 a 194): contratos, "Irregularidades" (sanções, recursos e controle) e o assunto de sanções dos contratos;
+  - s15 e s18 (a lei inteira): licitações e contratos.
+- **Outras disciplinas, num link só:**
+  - LINDB e abuso de autoridade (s11);
+  - Lei 13.019, terceiro setor, PPP e LAI (s12);
+  - as cinco leis novas (s13-da2);
+  - LGPD e LAI (s16-da2);
+  - a segunda passada da semana 20, com seis disciplinas.
+- **Parte sem assunto (declarada):** "poderes e deveres do administrador" (s10-da4). A LINDB tem um assunto só, para a lei inteira,
+  e não só para os arts. 20 a 30.
+
+### Os outros lugares
+- **`QC_TOPICO`, 15 tópicos:**
+  - os 13 de Administrativo;
+  - **leg-14133 e leg-lgpd**, que ficam em Legislação no Material, mas são usados pelos blocos e pelos roteiros de
+    Administrativo.
+  - Os quatro que já tinham lista própria (LINDB, abuso, parcerias e LAI) trocam a linha no lugar, com os mesmos assuntos no
+    formato novo. Parcerias segue com três links: Lei 13.019, terceiro setor e PPP.
+  - **Escolhas declaradas:**
+    - o tópico de controle ganha "Intervenção do estado na propriedade", que é uma seção dele;
+    - o de atos e poderes ganha "Cargo, emprego, função", pela seção do regime de emprego público;
+    - o de PAD tem dois links, o do PAD e o da Lei 8.112.
+- **O rótulo com assuntos de duas disciplinas** (LGPD) segue a ordem do link: primeiro a disciplina, depois o número. O
+  conferidor passou a exigir essa ordem; para uma disciplina só, nada muda.
+- **Seção 6:** as 32 linhas. Na semana 22, "Revisão final: questões erradas e marcações" se repete com Processo Civil e Civil, e
+  a de Administrativo se casa pelo `data-ir`.
+- **Roteiros:** 8 assuntos, nos roteiros s15-da, s15-da2, s16-da e s16-da2.
+  - **O botão de princípios é longo:** ele tem o nome dos cinco assuntos do site, e em 375 px dá nove linhas. Cabe na largura.
+- **R14:** o alvo de atos e poderes da semana 15 mostra os três links, cada um com o nome do site.
+- **Código:** `cnj:558` em `QC_DISCIPLINA_ID`. Sem ele, os links com a Lei 11.416 sairiam vazios na página 03, nos tópicos e na
+  R14. O conferidor e o teste de tela pegam a falta (estragos 8 e 1).
+- **Aviso no 03.1:** "Atualização de 07/12/2026 — links do QConcursos de Direito Administrativo", com 6 itens. O aviso da v63 é o
+  primeiro dos 53 anteriores.
+- **Não mudou:**
+  - Processo do Trabalho, Direito do Trabalho, Processo Civil e Constitucional, iguais aos da v63;
+  - as outras disciplinas, as questões, os cartões e os quadros (o pipeline da lei seca saiu igual);
+  - as chaves `trt4:`.
+
+## Conferência
+- `v64/final.sh` (a terceira bateria, sozinha): `conferir_tudo.sh` com os 38 conferidores em exit 0 (o `qc_v64` e o
+  `aviso_v64` no lugar dos da v63).
+- `v64/conferir_qc.js` (1689 afirmações), sem `qc.js`, sobre as cinco disciplinas:
+  - os hashes das árvores e dos assuntos usados das outras disciplinas;
+  - partes do título e assuntos;
+  - todo bloco que tinha link de Administrativo na v63 está num mapa;
+  - `QC_BLOCO` e `QC_TOPICO` iguais aos mapas, e os outros iguais aos da v63;
+  - as 287 linhas (134 dos mapas);
+  - os roteiros (26 assuntos);
+  - a tabela de disciplinas do app;
+  - o formato dos endereços.
+  - 8 estragos acusados, cada um pela conferência certa: número errado nos poderes, rótulo trocado, link velho na linha,
+    link velho no roteiro, parte que não está no título, assunto fora da árvore, árvore de Administrativo alterada e a
+    disciplina 558 fora da tabela do app.
+- `v64/conferir_aviso.js` (21 afirmações) confere cada frase contra os dados e a árvore:
+  - o "só Controle" da v63 e os quatro assuntos novos;
+  - as disciplinas de cada assunto de fora;
+  - que o site não tem assunto de posse, sindicância, processo sumário etc.;
+  - os blocos da Lei 8.112;
+  - a única parte sem assunto;
+  - a LINDB com um assunto só;
+  - os roteiros, a R14 e os tópicos de Legislação;
+  - "errei" nas semanas 21 e 22;
+  - nenhuma pista.
+- `teste_v64.js`, 21 de 21:
+  - v63 → v64 com as chaves `trt4:` idênticas; `urlQcDe` do app = montador nos 139 blocos e 55 tópicos;
+  - página 03: o controle com os quatro assuntos; a Lei 11.416 com a disciplina 558; a segunda passada da semana 20 com seis
+    disciplinas; "suas erradas" na revisão final;
+  - seção 6: as linhas do controle e da Lei 11.416; na semana 22, só a de Administrativo virou "erradas", e as de Processo
+    Civil e Civil, de mesmo título, ficaram;
+  - Material: PAD com o assunto do PAD e o da Lei 8.112; controle com quatro links; LGPD com Legislação Federal e Direito Digital
+    num link; LINDB em Direito Civil;
+  - os quatro roteiros das semanas 15 e 16 com os links do tópico; em 375 e 820 px, os seis botões da sexta da semana 15 cabem;
+  - R14: 43 links, todos com FCC e "Errei"; os 7 alvos dos mapas com os links do tópico, e o de atos e poderes com os três nomes;
+  - aviso, nada gravado, console limpo.
+- Estragos de tela, 6 de 6 acusados: a disciplina 558 fora da tabela, rótulo do PAD trocado, link velho na linha do
+  controle, texto de "erradas" tirado na semana 22, link velho no roteiro da semana 16 e 52 anteriores.
+- Regressões: rolagem 17 de 17, busca e atualização certas; marca-texto sem nenhuma palavra errada com posição, em 286.266 palavras.
+  Testes antigos, com as falhas esperadas:
+  - v63: 18 de 20 (versão e aviso);
+  - v57: 28 de 32 (o formato antigo nas expressões; agora também os quatro roteiros de Administrativo);
+  - v54: 14 de 18 (o formato antigo e os alvos da R14 que usam a lista do tópico; agora também o de atos e poderes da semana 15;
+    o teste mostra só os 4 primeiros).
+  - Nenhum perfil do Edge sobrou. As 2 pastas `scoped_dir` que aparecem são de antes (05/12 e 04/12) e não são do Edge dos testes.
+- **As fotos foram olhadas:**
+  - o roteiro da sexta da semana 15 em 375 px (o botão de princípios com nove linhas cabe);
+  - o aviso.
+
+## Lições
+- **Parar a bateria em segundo plano não parou o script.** Depois da limpeza do scratchpad, parei a primeira bateria pelo
+  controle da tarefa e procurei processos com os nomes dos testes, mas nenhum apareceu. O `final.sh` continuou rodando por baixo e
+  escreveu nos mesmos registros que a segunda bateria; o `final.log` saiu embaralhado e não vale.
+  - Para parar de verdade: matar a árvore de processos do bash (procurar por `final.sh` na linha de comando) antes de rodar de novo.
+  - A terceira bateria rodou sozinha, com os registros apagados antes.
+- **`sed` sem `g` troca só a primeira ocorrência da linha.** Gerei o `conferir_tudo.sh` da v64 com `sed` a partir do da v63, e na
+  linha dos cartões ficou um `_c63.html`; o `cartoes_v49` caiu com "arquivo não existe".
+  - A regra do projeto já mandava gerar scripts com Write/Edit, e não com `sed`. Corrigi com Edit.
+  - Daqui em diante, os scripts da versão nova se escrevem inteiros, ou se conferem com `grep "v6[0-9]"` antes de rodar.
+
+## A fazer
+- **As outras disciplinas, no modelo da v64:** Civil, Direitos Humanos, Informática, Português, Raciocínio Lógico e Legislação.
+  - Para cada uma: `mapa_<disc>.js`, a árvore com hash (e o hash dos assuntos usados de outras disciplinas), e no `qc.js` a lista
+    `MAPAS`, o `ORDEM_DISC` e o `DISC_SLUG`.
+  - **Conferir se o `QC_DISCIPLINA_ID` do app tem a disciplina.**
+  - **Em Legislação:** a disciplina 558 também tem as resoluções do CNJ (18534), e a 557 (`jt`) tem as do CSJT.
+- **A 2ª entrega dos roteiros (semanas 17 a 22, antes de 21/12):** `v57/_qc_links.js` tem de ler o índice publicado mais novo.
+
+## Ferramentas (scratchpad/v64)
+- `_da_arvore.txt`, `_outras_arvores.txt`, `_hash.js`, `arvore_qc.json`.
+- `mapa_dpt.js`, `mapa_dt.js`, `mapa_dpc.js` e `mapa_const.js` (cópias da v63), `mapa_da.js`, `aviso.js`.
+- `_faz_v64.js` gera `arvore_qc.json`, `qc.js`, `aplicar_v64.js` e `conferir_qc.js`, com os trechos `_frag_codigo.js`,
+  `_frag_topico.js`, `_frag_estragos.js` e `_frag_arvore.js`. Depois, `montar.sh`.
+- `conferir_qc.js` (`--estragar 1..8`), `conferir_aviso.js`, `conferir_tudo.sh`.
+- `_gera_teste.js` + `_teste_corpo.js` → `teste_v64.js`, `neg_tela.js` (1..6), `final.sh`.
+- Levantamento: `_lista.js`, `_topicos.js`, `_linhas.js` (o texto de cada linha da seção 6), `_secoes.js` (as seções de cada
+  tópico), `_rot.js` e `_alvo.js`.
+
+# Retomada — estado em 2026-12-07, v63 publicada, v64 pronta (ler primeiro depois de compactar a conversa)
 
 ## COMO RETOMAR (fazer nesta ordem)
 
-1. Ler esta seção inteira, o **Adendo 58** (v63, links do QConcursos de Direito Constitucional; o assunto de roteiro
+1. Ler esta seção inteira, o **Adendo 59** (v64, links do QConcursos de Direito Administrativo; assuntos de outras
+   disciplinas num link só; a disciplina 558 na tabela do app; a Lei 8.112 no assunto da lei), o **Adendo 58** (v63, links do QConcursos de Direito Constitucional; o assunto de roteiro
    com nome mais curto que o tópico fica com a lista do tópico), o **Adendo 57** (v62, links do QConcursos de Processo Civil; árvores conferidas por hash; a
    tabela de disciplinas do app), o **Adendo 56** (v61, links do QConcursos de Direito do Trabalho; as pastas scoped_dir do Edge
    dos testes e o cdp.js ajustado), o **Adendo 55** (v60, links do QConcursos de Processo do Trabalho com os assuntos do
@@ -6724,10 +6900,10 @@ Os 22 blocos de Constitucional, parte por parte do título:
    cabem), o **Adendo 30** (v35, marca-texto), o **Adendo 29** (v34, semana
    12) e o **Adendo 26** (edital de 2026). Se o scratchpad tiver perdido
    arquivos (aconteceu de novo entre 11 e 12/11; o app também troca o caminho do
-   scratchpad entre sessões; e de novo entre 16 e 17/11, a 5ª vez; em 25/11 a 7ª, em 26–27/11 a 8ª, em 01/12 a 9ª e a 10ª, em 02/12 a 11ª e a 12ª, em 05/12 a 13ª — ela apaga o que tem data de mais de ~7 dias,
+   scratchpad entre sessões; e de novo entre 16 e 17/11, a 5ª vez; em 25/11 a 7ª, em 26–27/11 a 8ª, em 01/12 a 9ª e a 10ª, em 02/12 a 11ª e a 12ª, em 05/12 a 13ª, em 07/12 a 14ª, no meio do trabalho — ela apaga o que tem data de mais de ~7 dias,
    ver o Adendo 53), restaurar antes (`robocopy
    <ferramentas-scratchpad> <scratchpad> /E /XO` **e depois pôr a data de hoje nos arquivos**, Adendo 53) e provar com `bash
-   v63/montar.sh` + `cmp v63/ensaio.html <worktree>/index.html` (a v63 parte de `bak_2210/index_v62.html`; `notas_stf.js`
+   v64/montar.sh` + `cmp v64/ensaio.html <worktree>/index.html` (a v64 parte de `bak_2210/index_v63.html`; `notas_stf.js`
    já tem os avisos da v53 — para remontar a v52, voltar `v53/notas_stf_v52.js`; `v49/gerar_cartoes.js` já tem o "Como"
    da v54 — o de antes está em `v54/bak_v49/`). O plano
    aprovado em 22/10 estava em
@@ -6735,28 +6911,28 @@ Os 22 blocos de Constitucional, parte por parte do título:
    (desde 26/11 ele guarda o plano da v56); o do edital está resumido no Adendo 26.
 2. Conferir o estado real antes de mexer em qualquer coisa:
    - `git status --short` e `git log --oneline -3` no worktree (em 16/11:
-     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v63 pronta, esperando o commit do usuário; último commit `a546d3d` (Adendo 57 = v62), publicado pelo PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
+     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v64 pronta, esperando o commit do usuário; último commit `f52ea1a` (Adendo 58 = v63), publicado pelo PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
      pelo PR #51, `d4828cf`; antes, `0a5eb66` (Adendo 49 = v54), PR #50, `9c91db0`; antes, `2834d33` (Adendo 48 = v53), PR #49, `e92580a`; antes, `543e186` (Adendo 47 = v52), PR #48, `b8e876f`; antes, `ce0053c` (Adendo 46 = v51), PR #47, `3726087`; antes, `b3d1463` (Adendo 45 = v50), PR #46, `8055fd8`; antes, `48c42ef` (a v48 e a v49 juntas), PR #45, `cd842c4`; antes,
      `cd67ddd`, Adendo 42 = v47, publicada pelo PR #44, `b0a1958`);
    - `git fetch origin` e `git log --oneline -3 origin/main` (em 24/11 o
-     `main` estava no PR #58, `d388e81`, e a pasta principal também, em ff desde 05/12). **O
+     `main` estava no PR #59, `83afa0b`, e a pasta principal também, em ff desde 07/12). **O
      `--ff-only` do usuário só anda depois de um `git fetch`:** os worktrees
      dividem as referências com a pasta principal, e sem o fetch o
      `origin/main` local ainda aponta para o PR anterior. Fazer o fetch antes
      (ou indicar `git -C <raiz> pull --ff-only origin main`);
    - site publicado: `curl -sS https://thalessoffiatti-art.github.io/AppEstudos/sw.js | grep "const CACHE"`
-     (em 05/12: `autos-do-estudo-v62`, publicada pelo PR #58);
+     (em 07/12: `autos-do-estudo-v63`, publicada pelo PR #59);
    - `node versao.js INDEX SW` no scratchpad (meta `versao-app` = `CACHE`).
 3. Ver se o usuário já respondeu às decisões pendentes (abaixo e no Adendo
    32). Não aplicar nenhuma delas sem a resposta.
-4. **Próximo passo: esperar o commit e o PR da v63** (Adendo 58, links do QConcursos de Direito Constitucional). A v63
-   está no worktree (`index.html` = `v63/ensaio.html`, `sw.js` = `v63/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no
+4. **Próximo passo: esperar o commit e o PR da v64** (Adendo 59, links do QConcursos de Direito Administrativo). A v64
+   está no worktree (`index.html` = `v64/ensaio.html`, `sw.js` = `v64/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no
    `index.html` antes do commit, e conferir `git log` antes de começar qualquer versão nova.** Depois do commit e do PR:
-   `git fetch` e `--ff-only` na pasta principal, guardar `bak_2210/index_v63.html` (cópia do worktree, CRLF) e `sw_v63.js`.
-   Em seguida, **as outras disciplinas dos links do QConcursos**, uma por vez, no modelo da v63 (`mapa_<disc>.js`, árvore com hash
-   no gerador, `qc.js` com a lista `MAPAS`; conferir o `QC_DISCIPLINA_ID` do app): Administrativo, Civil, Direitos Humanos,
-   Informática, Português, Raciocínio Lógico e Legislação. E **a 2ª entrega dos roteiros (semanas 17 a 22, antes de 21/12)**,
-   com `v57/_qc_links.js` lendo o índice publicado mais novo: `scratchpad/v57/PLANO.md` e Adendo 52.
+   `git fetch` e `--ff-only` na pasta principal, guardar `bak_2210/index_v64.html` (cópia do worktree, CRLF) e `sw_v64.js`.
+   Em seguida, **as outras disciplinas dos links do QConcursos**, uma por vez, no modelo da v64 (`mapa_<disc>.js`, árvore com hash
+   no gerador e hash dos assuntos usados de outras disciplinas, `qc.js` com a lista `MAPAS`; conferir o `QC_DISCIPLINA_ID` do
+   app): Civil, Direitos Humanos, Informática, Português, Raciocínio Lógico e Legislação. E **a 2ª entrega dos roteiros (semanas
+   17 a 22, antes de 21/12)**, com `v57/_qc_links.js` lendo o índice publicado mais novo: `scratchpad/v57/PLANO.md` e Adendo 52.
    **Onde paramos (pedido do usuário em 25/11: "Guarde onde parou para voltarmos mais tarde"):** antes da v55, a v54 tinha
    sido publicada e não havia promessa de conteúdo pendente. Para voltar, perguntar ao usuário qual destas quer, sem
    prioridade: a leitura item a item das outras disciplinas (Civil, Processo do Trabalho e Processo Civil já foram — o
@@ -6837,7 +7013,7 @@ Os 22 blocos de Constitucional, parte por parte do título:
      `patch_matriz_v3X.js`, DONO no `gerar_lei_seca.js` quando a linha ligar
      dois tópicos, `aplicar_v3X.js A|B`, `montar.sh`, `aviso.js` com
      `conferir_aviso.js`; o aviso aberto esperado passa a ser o de
-     "05/12/2026, a segunda do dia — links do QConcursos de Direito Constitucional", com "Avisos anteriores" em 52;
+     "07/12/2026 — links do QConcursos de Direito Administrativo", com "Avisos anteriores" em 53;
    - **núcleo (regra da v38, Adendo 33):** refazer o levantamento sobre o
      ensaio (`node v36/gerar_aud_nucleo.js` e `node v36/aud_nucleo.js ENSAIO
      --json v3X/aud_nucleo.json`); em `nucleo_v3X.js` (cópia de
@@ -6878,7 +7054,18 @@ Os 22 blocos de Constitucional, parte por parte do título:
 
 ## TRABALHO EM ANDAMENTO (atualizar ao fim de cada etapa)
 
-### v63 — links do QConcursos de Direito Constitucional com os assuntos do título — PRONTA em 05/12/2026, esperando o commit (Adendo 58)
+### v64 — links do QConcursos de Direito Administrativo com os assuntos do título — PRONTA em 07/12/2026, esperando o commit (Adendo 59)
+
+- **Estado:** `index.html` e `sw.js` do worktree = `v64/ensaio.html` e `v64/ensaio_sw.js` (`cmp`); cache
+  `autos-do-estudo-v64`. Entrada: `bak_2210/index_v63.html` (a v63 publicada).
+- **Ferramentas:** `v64/_da_arvore.txt`, `_outras_arvores.txt`, `mapa_dpt.js`, `mapa_dt.js`, `mapa_dpc.js`, `mapa_const.js` (cópias da
+  v63), `mapa_da.js`, `aviso.js`; `_faz_v64.js` (com os `_frag_*.js`) gera `arvore_qc.json`, `qc.js`, `aplicar_v64.js` (com
+  `cnj:558` no `QC_DISCIPLINA_ID`) e `conferir_qc.js` (`--estragar 1..8`); `conferir_aviso.js`, `montar.sh`, `conferir_tudo.sh`,
+  `_gera_teste.js` + `_teste_corpo.js` → `teste_v64.js`, `neg_tela.js` (1..6), `final.sh`.
+- **Ordem para remontar:** `node v64/_faz_v64.js`; `bash v64/montar.sh`; `bash v64/final.sh`.
+- **A oferecer ao usuário, sem fazer por conta:** o cinza das 149 notas de caixa de lei (`.lei-nota`, `--tinta-3`) tem 3,47:1.
+
+### v63 — links do QConcursos de Direito Constitucional com os assuntos do título — PUBLICADA em 05/12/2026 pelo PR #59 (`83afa0b`; commit `f52ea1a`) (Adendo 58)
 
 - **Estado:** `index.html` e `sw.js` do worktree = `v63/ensaio.html` e `v63/ensaio_sw.js` (`cmp`); cache
   `autos-do-estudo-v63`. Entrada: `bak_2210/index_v62.html` (a v62 publicada).
