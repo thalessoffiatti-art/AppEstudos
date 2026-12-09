@@ -7031,11 +7031,186 @@ Os 13 blocos de Civil (s10 a s22) abriam a disciplina inteira. Agora cada um tra
   `_rot.js`, `_alvo.js`.
 - `_inicio.js` (HANDOFF e memória no começo: v64 publicada, v65 em andamento).
 
-# Retomada — estado em 2026-12-07, v64 publicada, v65 pronta (ler primeiro depois de compactar a conversa)
+# Adendo 61 — 2026-12-08 (links do QConcursos de Direitos Humanos com os assuntos do título, v66)
+
+## Pedido do usuário (08/12)
+"Pode prosseguir", em resposta ao relatório da v65. Sigo com as outras disciplinas, uma por vez; a próxima era Direitos Humanos.
+
+## Antes da v66
+- **A v65 foi publicada** pelo PR #61 (`031b0ce`; commit `464a16d`). A pasta principal está em ff.
+- `bak_2210/index_v65.html` e `sw_v65.js` foram guardados (`cmp` igual ao ensaio testado e à raiz). O site publicado está em
+  `autos-do-estudo-v65`.
+- O scratchpad estava inteiro (458 entradas). Disco: 17,9 GB livres.
+
+## As árvores conferidas por hash
+- **Direitos Humanos inteiro (disciplina 214, 88 assuntos)**, em `v66/_dh_arvore.txt`, com o SHA-256 `ba2cfa71…`. Veio do
+  navegador como texto JSON (`v66/_arvores_site.json`), conferido pelo hash antes de virar arquivo.
+- **No site, o campo dos subassuntos é `nested_subjects`.** A primeira leitura procurou `children` e trouxe só as 11 raízes; o
+  número de linhas acusou, e a segunda leitura trouxe os 88.
+- As raízes vêm fora da ordem do número (4, 1, 2, 5, 6, 7, 8, 9, 10, 11, 3), e o site pula o 9.3 e o 9.6. A ordem dos assuntos nos
+  valores e nos rótulos é a do número, como nas outras disciplinas.
+- **Guardadas só para o conferidor do aviso** (`v66/_provas_site.json`, com hash, fora de `arvore_qc.json`): as árvores inteiras
+  de 558 (Legislação dos TRFs, STJ, STF e CNJ, 27 assuntos), 557 (Legislação dos Tribunais do Trabalho, 60) e 76 (Direito
+  Ambiental, 100).
+- **Procurados e não achados:**
+  - em Direitos Humanos (os 88): fontes, interpretação dos tratados, colisão entre direitos, controle de convencionalidade,
+    Declaração Americana, Protocolo de San Salvador;
+  - em Direitos Humanos, Direito Ambiental (76) e Direito Internacional Público (42): a Convenção do patrimônio mundial, a
+    Convenção sobre a diversidade biológica (Direito Ambiental só tem "Direito Internacional Ambiental", que junta todos os
+    tratados de meio ambiente) e a Declaração da ONU sobre os povos indígenas (o site tem a Convenção 169 da OIT, em Direitos
+    Humanos);
+  - em 558, 557 e nos 628 assuntos de Legislação Federal: a Res. CNJ 492/2023 e a Res. CSJT 368/2023 (só "Resoluções do CNJ" e
+    "Resoluções do CSJT", que juntam todas) e os Protocolos para Atuação e Julgamento na JT (como na v60).
+
+## Conferido no site (2 páginas)
+- **Semana 21 (19 assuntos):** o site aplicou a disciplina, os 19 assuntos e a FCC e achou 309 questões.
+- **Semana 15 (5 assuntos):** aplicados, 68 questões da FCC.
+
+## O que mudou
+### Blocos (`v66/mapa_dh.js`)
+Na v65, 12 dos 13 blocos de Direitos Humanos (s10 a s22) abriam a disciplina inteira; o da semana 10 abria "Direito Internacional
+dos Direitos Humanos", que também traz direito humanitário e refugiados. Agora cada um traz os assuntos do título:
+- **s10:** evolução histórica, fundamentos (concepções doutrinárias), características e gerações. **Sem assunto (declarado):**
+  fontes; interpretação dos tratados e colisão entre direitos.
+- **s11:** incorporação dos tratados (EC 45), Carta da ONU, Corte Internacional de Justiça, Declaração Universal. **Sem assunto:**
+  controle de convencionalidade.
+- **s12:** os dois pactos e, para "com os protocolos", o Comitê de Direitos Humanos, que recebe as comunicações do protocolo do
+  PIDCP (o tópico explica isso). O Comitê DESC fica de fora: o tópico diz que o PIDESC não cria comitê.
+- **s13:** as quatro convenções (discriminação racial, mulher, criança, pessoa com deficiência). **Sem assunto:** patrimônio
+  mundial, diversidade biológica, povos indígenas.
+- **s14:** Convenção Americana e "Sistema Interamericano: Instituições" (o pai, que é exatamente Comissão + Corte). **Sem
+  assunto:** Declaração Americana, Protocolo de San Salvador.
+- **s15:**
+  - grupos vulneráveis: as quatro convenções da ONU, que o quadro do tópico indica para cada grupo;
+  - ficam de fora os assuntos do site de normas que o material não estuda: refugiados (Convenção de 1951), orientação sexual e
+    identidade de gênero, cotas raciais (Lei 12.288), as convenções interamericanas da mulher e da pessoa com deficiência;
+  - Tribunal Penal Internacional;
+  - **sem assunto:** Res. CNJ 492, Res. CSJT 368, Protocolos.
+- **s16 ("Direitos Humanos — revisão por questões"):** os dois tópicos do roteiro dela (tratados, com o IDC; sistema
+  interamericano), que são os itens do edital da linha.
+- **s17:** teoria e a incorporação dos tratados.
+- **s18:** pactos (com o Comitê), as quatro convenções e o sistema interamericano.
+- **s19:** as quatro convenções (as duas partes do título dão nelas).
+- **s20:** sistema interamericano e Tribunal Penal Internacional.
+- **s21 ("Revisão final de Direitos Humanos", sem "erradas" no título):** os assuntos de todos os tópicos (19).
+- **s22:** "errei".
+
+### Os outros lugares
+- **`QC_TOPICO`, os 7 tópicos de Direitos Humanos.** Seis já tinham lista própria, no formato antigo ("dh/<nome>"), e trocaram a
+  linha no lugar. O de teoria (`dh-teoria`) não tinha e entrou logo antes do de tratados, para os sete ficarem juntos.
+  - **Com mais de um link:** grupos vulneráveis (2: as quatro convenções; o Tribunal Penal Internacional).
+  - **O que muda em relação às listas antigas:**
+    - tratados troca "Direitos Humanos no Ordenamento Nacional" inteiro (com transtornos mentais e cotas raciais) pela
+      incorporação dos tratados e o IDC, que o tópico estuda nos mecanismos nacionais;
+    - ONU troca o pai dos instrumentos normativos (26 subassuntos) por Carta, Declaração Universal e Corte Internacional;
+    - interamericano troca o pai dos instrumentos normativos (com Belém do Pará, tortura e desaparecimento) por Comissão + Corte e
+      a Convenção Americana;
+    - pactos e convenções passam a um link cada um, com os mesmos assuntos (os nomes do site);
+    - grupos ganha as quatro convenções.
+- **Seção 6:** as 13 linhas. Na semana 22, a de Direitos Humanos se casa pelo `data-ir` (`mat-dh`).
+- **Roteiro da semana 16 (`s16-dh`):** os dois assuntos (sistema interamericano; tratados e a Constituição) com os links dos
+  tópicos, cada botão com o nome dos assuntos no site. Só os links mudam: o que o roteiro estuda continua igual.
+- **R14:** nenhum alvo de Direitos Humanos; os 17 alvos dos outros mapas continuam iguais.
+- **Código:** nada. O `QC_DISCIPLINA_ID` já tinha `dh:214`. No `qc.js`, `dh` entrou no `ORDEM_DISC` (depois de `emp`) e no
+  `DISC_SLUG`.
+- **Aviso no 03.1:** "Atualização de 08/12/2026 — links do QConcursos de Direitos Humanos", com 6 itens. O aviso da v65 é o
+  primeiro dos 55 anteriores.
+- **Não mudou:**
+  - Processo do Trabalho, Direito do Trabalho, Processo Civil, Constitucional, Administrativo e Civil, iguais aos da v65;
+  - as outras disciplinas, as questões, os cartões e os quadros (o pipeline da lei seca saiu igual);
+  - as chaves `trt4:`.
+
+## Conferência
+- `v66/final.sh` (uma bateria só): `conferir_tudo.sh` com os 38 conferidores em exit 0 (o `qc_v66` e o `aviso_v66` no
+  lugar dos da v65).
+- `v66/conferir_qc.js` (2003 afirmações), sem `qc.js`, sobre as sete disciplinas:
+  - os hashes das árvores (agora com Direitos Humanos inteiro) e dos assuntos usados das outras disciplinas;
+  - partes do título e assuntos;
+  - os 13 blocos que tinham link de Direitos Humanos na v65 estão no mapa;
+  - `QC_BLOCO` e `QC_TOPICO` iguais aos mapas, e os outros iguais aos da v65; um tópico novo (`dh-teoria`), logo antes do de
+    tratados;
+  - as 287 linhas (160 dos mapas);
+  - os roteiros (28 assuntos, 2 de Direitos Humanos);
+  - a tabela de disciplinas do app;
+  - o formato dos endereços.
+  - 9 estragos acusados, cada um pela conferência certa: número errado nas convenções, rótulo trocado no tópico da ONU,
+    link velho na linha, link velho no roteiro da semana 16, parte que não está no título, assunto fora da árvore, árvore de
+    Direitos Humanos alterada, Direitos Humanos (214) fora da tabela do app e texto velho no link de "erradas".
+- `v66/conferir_aviso.js` (31 afirmações) confere cada frase contra os dados, as árvores e o texto dos tópicos:
+  - 12 dos 13 blocos com a disciplina inteira na v65, e o exemplo da semana 13;
+  - todos os assuntos de Direitos Humanos;
+  - as 11 partes sem assunto e as semanas delas, procuradas na árvore de Direitos Humanos e nas três guardadas (558, 557 e 76,
+    com hash); a Convenção 169 fora dos links e fora do tópico; as resoluções só como assuntos que juntam todas;
+  - grupos: as quatro convenções nas semanas 15 e 19; os cinco assuntos de fora pelo nome; o tópico indica as convenções e não
+    estuda as normas de fora;
+  - pactos: o Comitê e a frase do tópico sobre as comunicações;
+  - revisões: semana 16 = os tópicos do roteiro, o roteiro com os links dos tópicos e o resto dele igual; semana 21 = todos os
+    tópicos; semana 22 com "errei";
+  - Material: teoria com link novo, grupos com dois;
+  - nenhuma pista.
+- `teste_v66.js`, 22 de 22:
+  - v65 → v66 com as chaves `trt4:` idênticas; `urlQcDe` do app = montador nos 165 blocos e 78 tópicos;
+  - página 03: convenções (semana 13) com os quatro assuntos; semana 21 com os 19; "suas erradas" na semana 22, e a de
+    Informática igual;
+  - seção 6: as linhas da semana 13 e da 16; na semana 22, a de Direitos Humanos com "erradas", e as de Informática e de Direito
+    do Trabalho, de mesmo título, com as delas;
+  - Material: grupos vulneráveis com dois links e os nomes do site; teoria com link próprio; tratados (com o IDC) e sistema
+    interamericano;
+  - roteiro da semana 16: os dois assuntos com os links dos tópicos e os nomes do site; em 375 e 820 px, os dois botões cabem;
+  - em 375 e 820 px, os links de grupos vulneráveis e de convenções cabem na barra do tópico;
+  - R14: 31 links, todos com FCC e "Errei"; nenhum alvo de Direitos Humanos; os 17 alvos dos mapas com os links do tópico;
+  - aviso, nada gravado, console limpo.
+- Estragos de tela, 7 de 7 acusados: Direitos Humanos fora da tabela, rótulo do Tribunal Penal Internacional trocado,
+  link velho na linha da semana 13, texto de "erradas" tirado na semana 22, o tópico de tratados de volta ao formato antigo, o
+  roteiro da semana 16 com o link velho e 54 anteriores.
+- Regressões: rolagem 17 de 17, busca e atualização certas; marca-texto sem nenhuma palavra errada com posição, em 286.266 palavras.
+  Testes antigos, com as falhas esperadas:
+  - v65: 19 de 21 (a versão e o aviso);
+  - v57: 28 de 32 (as mesmas da v65: versão, aviso e o formato antigo dos links; na lista dos roteiros com link novo entra o
+    `s16-dh`, que é o que a v66 muda);
+  - v54: 14 de 18 (as mesmas da v65).
+  - Nenhum perfil do Edge sobrou; pastas `scoped_dir` em %TEMP%: 2 (as de antes, que não são do Edge dos testes).
+- **As fotos foram olhadas:**
+  - a barra de grupos vulneráveis em 375 px (os dois links cabem, com os nomes do site);
+  - o roteiro da semana 16 em 375 px (os dois botões quebram a linha dentro da largura);
+  - o aviso.
+
+## Lições
+- **O campo dos subassuntos no site é `nested_subjects`.** Com o nome errado, a leitura traz só as raízes, e o hash confere do
+  mesmo jeito (é o hash do que foi lido). Conferir o número de linhas e se há subassuntos antes de guardar a árvore.
+- **A primeira leitura da árvore com `credentials: 'include'` falhou** ("Failed to fetch"); sem os cookies, o endereço responde.
+- **Um script de levantamento (`v66/_texto_topico.js`) foi escrito por heredoc**, contra a regra (scripts com expressão regular
+  só pelo Write). A saída dele foi conferida; os scripts da versão (`montar.sh`, `final.sh`, conferidores) foram escritos pelo
+  Write.
+
+## A fazer
+- **As outras disciplinas, no modelo da v66:** Informática, Português, Raciocínio Lógico e Legislação.
+  - Para cada uma: `mapa_<disc>.js`, a árvore com hash (campo `nested_subjects`), e no `qc.js` a lista `MAPAS`, o `ORDEM_DISC` e o
+    `DISC_SLUG`.
+  - Tópico com lista antiga troca no lugar; tópico sem lista entra junto dos da mesma disciplina (como `dh-teoria`).
+  - Ver se a disciplina tem roteiro (semanas 15 e 16): se tiver, o aplicador troca os links do roteiro (como na v64 e na v66).
+  - **Conferir se o `QC_DISCIPLINA_ID` do app tem a disciplina.**
+  - **Em Legislação:** as resoluções do CNJ e do CSJT só existem no site como assuntos que juntam todas (18534; 25577 e 20730).
+- **A 2ª entrega dos roteiros (semanas 17 a 22, antes de 21/12):** `v57/_qc_links.js` tem de ler o índice publicado mais novo.
+
+## Ferramentas (scratchpad/v66)
+- `_arvores_site.json` → `_arvore_txt.js` → `_dh_arvore.txt`; `_provas_site.json` + `_provas_hash.js`; `_hash.js`;
+  `arvore_qc.json`.
+- `mapa_dpt.js`, `mapa_dt.js`, `mapa_dpc.js`, `mapa_const.js`, `mapa_da.js` e `mapa_civ.js` (cópias da v65), `mapa_dh.js`,
+  `aviso.js`.
+- `_faz_v66.js` gera `arvore_qc.json`, `qc.js`, `aplicar_v66.js` e `conferir_qc.js`, com os trechos `_frag_codigo.js`,
+  `_frag_topico.js`, `_frag_estragos.js` e `_frag_arvore.js`. Depois, `montar.sh`.
+- `conferir_qc.js` (`--estragar 1..9`), `conferir_aviso.js`, `conferir_tudo.sh`.
+- `_gera_teste.js` + `_teste_corpo.js` → `teste_v66.js`, `neg_tela.js` (1..7), `final.sh`.
+- Levantamento: `_lista.js`, `_topicos.js`, `_linhas.js` e `_linhas_longo.js`, `_secoes.js`, `_rot.js`, `_alvo.js`,
+  `_texto_topico.js` (o texto de um tópico, com busca de termos).
+- `_inicio.js` (HANDOFF e memória no começo: v65 publicada, v66 em andamento).
+# Retomada — estado em 2026-12-08, v65 publicada, v66 pronta (ler primeiro depois de compactar a conversa)
 
 ## COMO RETOMAR (fazer nesta ordem)
 
-1. Ler esta seção inteira, o **Adendo 60** (v65, links do QConcursos de Direito Civil; Civil e Empresarial inteiros, com
+1. Ler esta seção inteira, o **Adendo 61** (v66, links do QConcursos de Direitos Humanos; a árvore lida pelo campo
+   `nested_subjects`; um tópico novo junto dos da disciplina; o roteiro da semana 16 com os links dos tópicos), o **Adendo 60** (v65, links do QConcursos de Direito Civil; Civil e Empresarial inteiros, com
    hash; os tópicos que já tinham lista antiga trocam no lugar), o **Adendo 59** (v64, links do QConcursos de Direito Administrativo; assuntos de outras
    disciplinas num link só; a disciplina 558 na tabela do app; a Lei 8.112 no assunto da lei), o **Adendo 58** (v63, links do QConcursos de Direito Constitucional; o assunto de roteiro
    com nome mais curto que o tópico fica com a lista do tópico), o **Adendo 57** (v62, links do QConcursos de Processo Civil; árvores conferidas por hash; a
@@ -7070,7 +7245,7 @@ Os 13 blocos de Civil (s10 a s22) abriam a disciplina inteira. Agora cada um tra
    scratchpad entre sessões; e de novo entre 16 e 17/11, a 5ª vez; em 25/11 a 7ª, em 26–27/11 a 8ª, em 01/12 a 9ª e a 10ª, em 02/12 a 11ª e a 12ª, em 05/12 a 13ª, em 07/12 a 14ª, no meio do trabalho — ela apaga o que tem data de mais de ~7 dias,
    ver o Adendo 53), restaurar antes (`robocopy
    <ferramentas-scratchpad> <scratchpad> /E /XO` **e depois pôr a data de hoje nos arquivos**, Adendo 53) e provar com `bash
-   v65/montar.sh` + `cmp v65/ensaio.html <worktree>/index.html` (a v65 parte de `bak_2210/index_v64.html`; `notas_stf.js`
+   v66/montar.sh` + `cmp v66/ensaio.html <worktree>/index.html` (a v66 parte de `bak_2210/index_v65.html`; `notas_stf.js`
    já tem os avisos da v53 — para remontar a v52, voltar `v53/notas_stf_v52.js`; `v49/gerar_cartoes.js` já tem o "Como"
    da v54 — o de antes está em `v54/bak_v49/`). O plano
    aprovado em 22/10 estava em
@@ -7078,29 +7253,30 @@ Os 13 blocos de Civil (s10 a s22) abriam a disciplina inteira. Agora cada um tra
    (desde 26/11 ele guarda o plano da v56); o do edital está resumido no Adendo 26.
 2. Conferir o estado real antes de mexer em qualquer coisa:
    - `git status --short` e `git log --oneline -3` no worktree (em 16/11:
-     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v65 pronta, esperando o commit do usuário; último commit `9157dc6` (Adendo 59 = v64), publicado pelo PR #60, `e80754c`; antes, `f52ea1a` (Adendo 58 = v63), PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
+     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v66 pronta, esperando o commit do usuário; último commit `464a16d` (Adendo 60 = v65), publicado pelo PR #61, `031b0ce`; antes, `9157dc6` (Adendo 59 = v64), PR #60, `e80754c`; antes, `f52ea1a` (Adendo 58 = v63), PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
      pelo PR #51, `d4828cf`; antes, `0a5eb66` (Adendo 49 = v54), PR #50, `9c91db0`; antes, `2834d33` (Adendo 48 = v53), PR #49, `e92580a`; antes, `543e186` (Adendo 47 = v52), PR #48, `b8e876f`; antes, `ce0053c` (Adendo 46 = v51), PR #47, `3726087`; antes, `b3d1463` (Adendo 45 = v50), PR #46, `8055fd8`; antes, `48c42ef` (a v48 e a v49 juntas), PR #45, `cd842c4`; antes,
      `cd67ddd`, Adendo 42 = v47, publicada pelo PR #44, `b0a1958`);
    - `git fetch origin` e `git log --oneline -3 origin/main` (em 24/11 o
-     `main` estava no PR #60, `e80754c`, e a pasta principal também, em ff desde 07/12). **O
+     `main` estava no PR #61, `031b0ce`, e a pasta principal também, em ff desde 08/12). **O
      `--ff-only` do usuário só anda depois de um `git fetch`:** os worktrees
      dividem as referências com a pasta principal, e sem o fetch o
      `origin/main` local ainda aponta para o PR anterior. Fazer o fetch antes
      (ou indicar `git -C <raiz> pull --ff-only origin main`);
    - site publicado: `curl -sS https://thalessoffiatti-art.github.io/AppEstudos/sw.js | grep "const CACHE"`
-     (em 07/12: `autos-do-estudo-v64`, publicada pelo PR #60);
+     (em 08/12: `autos-do-estudo-v65`, publicada pelo PR #61);
    - `node versao.js INDEX SW` no scratchpad (meta `versao-app` = `CACHE`).
 3. Ver se o usuário já respondeu às decisões pendentes (abaixo e no Adendo
    32). Não aplicar nenhuma delas sem a resposta.
-4. **Próximo passo: esperar o commit e o PR da v65** (Adendo 60, links do QConcursos de Direito Civil). A v65 está no
-   worktree (`index.html` = `v65/ensaio.html`, `sw.js` = `v65/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no
+4. **Próximo passo: esperar o commit e o PR da v66** (Adendo 61, links do QConcursos de Direitos Humanos). A v66 está no
+   worktree (`index.html` = `v66/ensaio.html`, `sw.js` = `v66/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no
    `index.html` antes do commit, e conferir `git log` antes de começar qualquer versão nova.** Depois do commit e do PR:
-   `git fetch` e `--ff-only` na pasta principal, guardar `bak_2210/index_v65.html` (cópia do worktree, CRLF) e `sw_v65.js`.
-   Em seguida, **as outras disciplinas dos links do QConcursos**, uma por vez, no modelo da v65 (`mapa_<disc>.js`, árvore com hash
-   no gerador e hash dos assuntos usados de outras disciplinas, `qc.js` com a lista `MAPAS`, o `ORDEM_DISC` e o `DISC_SLUG`;
-   conferir o `QC_DISCIPLINA_ID` do app; tópico com lista antiga troca no lugar): Direitos Humanos, Informática, Português,
-   Raciocínio Lógico e Legislação. E **a 2ª entrega dos roteiros (semanas 17 a 22, antes de 21/12)**, com `v57/_qc_links.js`
-   lendo o índice publicado mais novo: `scratchpad/v57/PLANO.md` e Adendo 52.
+   `git fetch` e `--ff-only` na pasta principal, guardar `bak_2210/index_v66.html` (cópia do worktree, CRLF) e `sw_v66.js`.
+   Em seguida, **as outras disciplinas dos links do QConcursos**, uma por vez, no modelo da v66 (`mapa_<disc>.js`, árvore com hash
+   no gerador, lida pelo campo `nested_subjects`, `qc.js` com a lista `MAPAS`, o `ORDEM_DISC` e o `DISC_SLUG`; conferir o
+   `QC_DISCIPLINA_ID` do app; tópico com lista antiga troca no lugar, tópico sem lista entra junto dos da disciplina; se a
+   disciplina tiver roteiro nas semanas 15 e 16, os links dele trocam): Informática, Português, Raciocínio Lógico e Legislação.
+   E **a 2ª entrega dos roteiros (semanas 17 a 22, antes de 21/12)**, com `v57/_qc_links.js` lendo o índice publicado mais
+   novo: `scratchpad/v57/PLANO.md` e Adendo 52.
    **Onde paramos (pedido do usuário em 25/11: "Guarde onde parou para voltarmos mais tarde"):** antes da v55, a v54 tinha
    sido publicada e não havia promessa de conteúdo pendente. Para voltar, perguntar ao usuário qual destas quer, sem
    prioridade: a leitura item a item das outras disciplinas (Civil, Processo do Trabalho e Processo Civil já foram — o
@@ -7181,7 +7357,7 @@ Os 13 blocos de Civil (s10 a s22) abriam a disciplina inteira. Agora cada um tra
      `patch_matriz_v3X.js`, DONO no `gerar_lei_seca.js` quando a linha ligar
      dois tópicos, `aplicar_v3X.js A|B`, `montar.sh`, `aviso.js` com
      `conferir_aviso.js`; o aviso aberto esperado passa a ser o de
-     "07/12/2026, a segunda do dia — links do QConcursos de Direito Civil", com "Avisos anteriores" em 54;
+     "08/12/2026 — links do QConcursos de Direitos Humanos", com "Avisos anteriores" em 55;
    - **núcleo (regra da v38, Adendo 33):** refazer o levantamento sobre o
      ensaio (`node v36/gerar_aud_nucleo.js` e `node v36/aud_nucleo.js ENSAIO
      --json v3X/aud_nucleo.json`); em `nucleo_v3X.js` (cópia de
@@ -7222,7 +7398,19 @@ Os 13 blocos de Civil (s10 a s22) abriam a disciplina inteira. Agora cada um tra
 
 ## TRABALHO EM ANDAMENTO (atualizar ao fim de cada etapa)
 
-### v65 — links do QConcursos de Direito Civil com os assuntos do título — PRONTA em 07/12/2026, esperando o commit (Adendo 60)
+### v66 — links do QConcursos de Direitos Humanos com os assuntos do título — PRONTA em 08/12/2026, esperando o commit (Adendo 61)
+
+- **Estado:** `index.html` e `sw.js` do worktree = `v66/ensaio.html` e `v66/ensaio_sw.js` (`cmp`); cache
+  `autos-do-estudo-v66`. Entrada: `bak_2210/index_v65.html` (a v65 publicada).
+- **Ferramentas:** `v66/_arvores_site.json` → `_dh_arvore.txt`; `_provas_site.json` (558, 557 e 76, só para o conferidor do
+  aviso); `mapa_dpt.js`, `mapa_dt.js`, `mapa_dpc.js`, `mapa_const.js`, `mapa_da.js`, `mapa_civ.js` (cópias da v65),
+  `mapa_dh.js`, `aviso.js`; `_faz_v66.js` (com os `_frag_*.js`) gera `arvore_qc.json`, `qc.js`, `aplicar_v66.js` e
+  `conferir_qc.js` (`--estragar 1..9`); `conferir_aviso.js`, `montar.sh`, `conferir_tudo.sh`, `_gera_teste.js` +
+  `_teste_corpo.js` → `teste_v66.js`, `neg_tela.js` (1..7), `final.sh`.
+- **Ordem para remontar:** `node v66/_faz_v66.js`; `bash v66/montar.sh`; `bash v66/final.sh`.
+- **A oferecer ao usuário, sem fazer por conta:** o cinza das 149 notas de caixa de lei (`.lei-nota`, `--tinta-3`) tem 3,47:1.
+
+### v65 — links do QConcursos de Direito Civil com os assuntos do título — PUBLICADA em 08/12/2026 pelo PR #61 (`031b0ce`; commit `464a16d`) (Adendo 60)
 
 - **Estado:** `index.html` e `sw.js` do worktree = `v65/ensaio.html` e `v65/ensaio_sw.js` (`cmp`); cache
   `autos-do-estudo-v65`. Entrada: `bak_2210/index_v64.html` (a v64 publicada).
