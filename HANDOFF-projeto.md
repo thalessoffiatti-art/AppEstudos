@@ -7205,11 +7205,166 @@ dos Direitos Humanos", que também traz direito humanitário e refugiados. Agora
 - Levantamento: `_lista.js`, `_topicos.js`, `_linhas.js` e `_linhas_longo.js`, `_secoes.js`, `_rot.js`, `_alvo.js`,
   `_texto_topico.js` (o texto de um tópico, com busca de termos).
 - `_inicio.js` (HANDOFF e memória no começo: v65 publicada, v66 em andamento).
-# Retomada — estado em 2026-12-08, v65 publicada, v66 pronta (ler primeiro depois de compactar a conversa)
+# Adendo 62 — 2026-12-09 (links do QConcursos de Noções de Informática com os assuntos do título, v67)
+
+## Pedido do usuário (09/12)
+"Pode prosseguir", em resposta ao relatório da v66. Sigo com as outras disciplinas, uma por vez; a próxima era Informática.
+
+## Antes da v67
+- **A v66 foi publicada** pelo PR #62 (`486b0a4`; commit `d0e1f94`). A pasta principal está em ff.
+- `bak_2210/index_v66.html` e `sw_v66.js` foram guardados (`cmp` igual ao ensaio testado e à raiz). O site publicado está em
+  `autos-do-estudo-v66`.
+- O scratchpad estava inteiro (460 entradas). Disco: 15,2 GB livres antes da bateria.
+
+## A árvore conferida por hash
+- **Noções de Informática inteira (disciplina 46, 79 assuntos: 19 raízes e 60 subassuntos)**, em `v67/_info_arvore.txt`, com o
+  SHA-256 `a1070851…`. Veio do navegador como texto JSON (`v67/_arvores_site.json`), lida pelo campo `nested_subjects`; o gerador
+  exige as 79 linhas e os 60 subassuntos.
+- Nenhum número de assunto de Informática se repete em outra disciplina da árvore.
+
+## Conferido no site (4 páginas)
+- **Assunto geral × subassuntos (Segurança da Informação):** o assunto geral (825) achou 231 questões da FCC; os seis subassuntos
+  juntos, 162. Então o geral tem 69 questões que o site não pôs em subassunto nenhum, e é por isso que o mapa usa o geral quando
+  ele é o próprio título.
+- **Semana 20 (17 assuntos):** aplicados a disciplina, os 17 assuntos e a FCC; 1.105 questões.
+- **Semana 12 (3 assuntos):** aplicados; 48 questões.
+
+## O que mudou
+### Blocos (`v67/mapa_info.js`)
+Na v66, 11 dos 13 blocos de Informática (s10 a s22) abriam a disciplina inteira; o da semana 10 abria "Segurança da Informação"
+(o mesmo assunto de agora, no formato antigo) e o da 11, "Sistema Operacional" inteiro (com Linux e as versões antigas do Windows).
+Agora cada um traz os assuntos do título:
+- **s10:** Segurança da Informação (o geral; traz também certificação digital, que o tópico não estuda).
+- **s11:** Windows 10, Windows 11, Windows Explorer e extensão de arquivo (o tópico explica a extensão). "Sistema Operacional" fica
+  de fora.
+- **s12:** Nuvem (para o Drive e o compartilhamento), Google Meet e Webmail (Gmail). **Sem assunto (declarado):** Agenda, Tarefas e
+  Documentos.
+- **s13:** Word, Excel e PowerPoint 2016 e 365, e o Outlook (e-mail e agenda).
+- **s14:** Redes de Computadores, Internet (o geral; traz também nuvem e redes sociais), Navegadores (o geral; traz também o
+  Internet Explorer) e sítios de busca.
+- **s15 e s16 ("Informática — revisão por questões", mesmo título):** os tópicos do roteiro de cada uma (15: segurança e Windows;
+  16: redes, Office e Workspace).
+- **s17:** segurança e o tópico de Windows (com as teclas de atalho). **s18:** Workspace e Office. **s19:** redes, internet,
+  navegadores e busca.
+- **s20 ("todos os itens") e s21 (revisão final, sem "erradas" no título):** os assuntos de todos os tópicos (17).
+- **s22:** "errei".
+
+### Os outros lugares
+- **`QC_TOPICO`, os 5 tópicos de Informática do edital.** Quatro já tinham lista própria, no formato antigo ("info/<nome>"), com
+  de 2 a 5 links; trocaram a linha no lugar e agora têm um link cada, com todos os assuntos. O de segurança (`info-seguranca`) não
+  tinha e entrou logo depois do de redes, na ordem do Material. O tópico histórico (`info-hist`, "O que caía quando existia") não
+  tem link e não mudou.
+  - **O que muda em relação às listas antigas:**
+    - Windows troca "Sistema Operacional" inteiro pelo 10 e pelo 11 e ganha extensão de arquivo e teclas de atalho;
+    - Workspace, Office e redes ficam com os mesmos assuntos, num link só (redes ganha "Redes de Computadores");
+    - segurança ganha o seu.
+- **Seção 6:** as 13 linhas. As duas revisões de mesmo título (semanas 15 e 16) ficam cada uma no seu cartão da semana; na 22, a de
+  Informática se casa pelo `data-ir` (`mat-info`).
+- **Roteiros das semanas 15 (`s15-info`) e 16 (`s16-info`):** os cinco assuntos com o link do tópico, um botão cada, com o nome dos
+  assuntos no site (o da Nuvem tem as aspas do site). Só os links mudam.
+- **R14:** nenhum alvo de Informática; os 17 alvos dos outros mapas continuam iguais.
+- **Código:** nada. O `QC_DISCIPLINA_ID` já tinha `info:46`. No `qc.js`, `info` entrou no `ORDEM_DISC` (depois de `dh`) e no
+  `DISC_SLUG`.
+- **Aviso no 03.1:** "Atualização de 09/12/2026 — links do QConcursos de Noções de Informática", com 6 itens. O aviso da v66 é o
+  primeiro dos 56 anteriores.
+- **Não mudou:**
+  - Processo do Trabalho, Direito do Trabalho, Processo Civil, Constitucional, Administrativo, Civil e Direitos Humanos, iguais aos
+    da v66;
+  - as outras disciplinas, as questões, os cartões e os quadros (o pipeline da lei seca saiu igual);
+  - as chaves `trt4:`.
+
+## Conferência
+- `v67/final.sh` (uma bateria só): `conferir_tudo.sh` com os 38 conferidores em exit 0 (o `qc_v67` e o `aviso_v67` no
+  lugar dos da v66).
+- `v67/conferir_qc.js` (2118 afirmações), sem `qc.js`, sobre as oito disciplinas:
+  - os hashes das árvores (agora com Informática inteira) e dos assuntos usados das outras disciplinas;
+  - partes do título e assuntos;
+  - os 13 blocos que tinham link de Informática na v66 estão no mapa;
+  - `QC_BLOCO` e `QC_TOPICO` iguais aos mapas, e os outros iguais aos da v66; um tópico novo (`info-seguranca`), logo depois do de
+    redes;
+  - as 287 linhas (173 dos mapas);
+  - os roteiros (33 assuntos, 5 de Informática);
+  - a tabela de disciplinas do app;
+  - o formato dos endereços.
+  - 9 estragos acusados, cada um pela conferência certa: número errado no Office, rótulo trocado no tópico de Office, link
+    velho na linha, link velho no roteiro da semana 15, parte que não está no título, assunto fora da árvore, árvore de
+    Informática alterada, Informática (46) fora da tabela do app e texto velho no link de "erradas".
+- `v67/conferir_aviso.js` (30 afirmações) confere cada frase contra os dados, a árvore e o texto dos tópicos:
+  - 11 dos 13 blocos com a disciplina inteira na v66, e o exemplo da semana 13;
+  - todos os assuntos de Informática;
+  - os três assuntos gerais e o subassunto que cada um traz a mais (certificação digital, redes sociais, Internet Explorer), que os
+    tópicos não estudam; a contagem 231/162 contra o comentário do mapa;
+  - Windows: o 10, o 11, o Explorer e a extensão; "Sistema Operacional" (com Linux e Windows 98) fora;
+  - as três partes sem assunto, todas na semana 12, e Drive e compartilhamento pela Nuvem;
+  - revisões: semanas 15 e 16 = os tópicos dos roteiros, os roteiros com o link do tópico e o resto deles igual; semanas 20 e 21 =
+    todos os tópicos; semana 22 com "errei";
+  - Material: um link por tópico (antes, de 2 a 5), segurança com link novo;
+  - nenhuma pista.
+- `teste_v67.js`, 23 de 23:
+  - v66 → v67 com as chaves `trt4:` idênticas; `urlQcDe` do app = montador nos 178 blocos e 83 tópicos;
+  - página 03: Office 365 (semana 13) com os quatro assuntos; semana 21 com os 17; "suas erradas" na semana 22, e a de Direitos
+    Humanos igual;
+  - seção 6: a linha da semana 13 e as duas revisões de mesmo título (semanas 15 e 16), cada uma com o seu link; na semana 22, a
+    de Informática com "erradas", e as de Direitos Humanos e de Direito do Trabalho com as delas;
+  - Material: segurança com link próprio; Windows (5 assuntos), Workspace e redes, um link cada;
+  - roteiros das semanas 15 e 16 com o link do tópico em cada assunto (o nome da Nuvem com as aspas do site); em 375 e 820 px,
+    os três botões da semana 16 cabem;
+  - em 375 e 820 px, os links de Windows e de Workspace cabem na barra do tópico;
+  - R14: 31 links, todos com FCC e "Errei"; nenhum alvo de Informática nem de Direitos Humanos; os 17 alvos dos mapas com os links
+    do tópico;
+  - aviso, nada gravado, console limpo.
+- Estragos de tela, 7 de 7 acusados: Informática fora da tabela, rótulo do tópico de Office trocado, link velho na linha
+  da semana 13, texto de "erradas" tirado na semana 22, o tópico de Windows de volta ao formato antigo, o roteiro da semana 16
+  com o link velho de Office e 55 anteriores.
+- Regressões: rolagem 17 de 17, busca e atualização certas; marca-texto sem nenhuma palavra errada com posição, em 286.266 palavras.
+  Testes antigos, com as falhas esperadas:
+  - v66: 18 de 22 (a versão, o aviso e as duas conferências que exigiam a semana 22 de Informática sem mudança, que agora é de
+    "erradas");
+  - v57: 28 de 32 (as mesmas da v66; na lista dos roteiros com link novo entram o `s15-info` e o `s16-info`, que são os que a
+    v67 muda);
+  - v54: 14 de 18 (as mesmas da v66).
+  - Nenhum perfil do Edge sobrou; pastas `scoped_dir` em %TEMP%: 4 (todas vazias; as duas novas são de 09/12, das 18h, antes da bateria).
+- **As fotos foram olhadas:**
+  - o roteiro da semana 16 em 375 px (os três botões quebram a linha dentro da largura);
+  - a barra do tópico de Windows em 375 px;
+  - o aviso.
+
+## Lições
+- **Assunto geral × subassuntos se decide no site, não no palpite:** a contagem do geral contra a soma dos subassuntos mostra se o
+  geral tem questões próprias (em Segurança da Informação, 69 de 231). Uma consulta de duas páginas basta, e o número fica no
+  comentário do mapa, onde o conferidor do aviso o confere.
+- **Duas edições de script por `sed`** (uma troca de nome de arquivo nas cópias das ferramentas de levantamento e a expressão do
+  `_alvo.js`), contra a regra; as duas foram conferidas pela saída. Os scripts da versão foram escritos pelo Write.
+
+## A fazer
+- **As outras disciplinas, no modelo da v67:** Português, Raciocínio Lógico e Legislação.
+  - Para cada uma: `mapa_<disc>.js`, a árvore com hash (campo `nested_subjects`; conferir linhas e subassuntos), e no `qc.js` a
+    lista `MAPAS`, o `ORDEM_DISC` e o `DISC_SLUG`.
+  - Tópico com lista antiga troca no lugar; tópico sem lista entra junto dos da mesma disciplina.
+  - Ver se a disciplina tem roteiro (semanas 15 e 16): se tiver, o aplicador troca os links do roteiro.
+  - Assunto geral: conferir no site se ele tem questões próprias antes de decidir.
+  - **Conferir se o `QC_DISCIPLINA_ID` do app tem a disciplina.**
+  - **Em Legislação:** as resoluções do CNJ e do CSJT só existem no site como assuntos que juntam todas (18534; 25577 e 20730).
+- **A 2ª entrega dos roteiros (semanas 17 a 22, antes de 21/12):** `v57/_qc_links.js` tem de ler o índice publicado mais novo.
+
+## Ferramentas (scratchpad/v67)
+- `_arvores_site.json` → `_arvore_txt.js` → `_info_arvore.txt`; `_hash.js`; `arvore_qc.json`.
+- `mapa_dpt.js`, `mapa_dt.js`, `mapa_dpc.js`, `mapa_const.js`, `mapa_da.js`, `mapa_civ.js` e `mapa_dh.js` (cópias da v66),
+  `mapa_info.js`, `aviso.js`.
+- `_faz_v67.js` gera `arvore_qc.json`, `qc.js`, `aplicar_v67.js` e `conferir_qc.js`, com os trechos `_frag_codigo.js`,
+  `_frag_topico.js`, `_frag_estragos.js`, `_frag_arvore.js` e, para as linhas longas do conferidor, `_frag_tinham.js`,
+  `_frag_bloco_iguais.js` e `_frag_topicos_novos.js` (por emenda, sem copiar à mão strings com escape). Depois, `montar.sh`.
+- `conferir_qc.js` (`--estragar 1..9`), `conferir_aviso.js`, `conferir_tudo.sh`.
+- `_gera_teste.js` + `_teste_corpo.js` → `teste_v67.js`, `neg_tela.js` (1..7), `final.sh`.
+- Levantamento: `_lista.js`, `_topicos.js`, `_linhas.js`, `_linhas_longo.js`, `_secoes.js`, `_rot.js`, `_alvo.js`,
+  `_texto_topico.js`.
+- `_inicio.js` (HANDOFF e memória no começo: v66 publicada, v67 em andamento).
+# Retomada — estado em 2026-12-09, v66 publicada, v67 pronta (ler primeiro depois de compactar a conversa)
 
 ## COMO RETOMAR (fazer nesta ordem)
 
-1. Ler esta seção inteira, o **Adendo 61** (v66, links do QConcursos de Direitos Humanos; a árvore lida pelo campo
+1. Ler esta seção inteira, o **Adendo 62** (v67, links do QConcursos de Noções de Informática; assunto geral × subassuntos
+   decidido pela contagem no site; um link por tópico; os roteiros das semanas 15 e 16), o **Adendo 61** (v66, links do QConcursos de Direitos Humanos; a árvore lida pelo campo
    `nested_subjects`; um tópico novo junto dos da disciplina; o roteiro da semana 16 com os links dos tópicos), o **Adendo 60** (v65, links do QConcursos de Direito Civil; Civil e Empresarial inteiros, com
    hash; os tópicos que já tinham lista antiga trocam no lugar), o **Adendo 59** (v64, links do QConcursos de Direito Administrativo; assuntos de outras
    disciplinas num link só; a disciplina 558 na tabela do app; a Lei 8.112 no assunto da lei), o **Adendo 58** (v63, links do QConcursos de Direito Constitucional; o assunto de roteiro
@@ -7245,7 +7400,7 @@ dos Direitos Humanos", que também traz direito humanitário e refugiados. Agora
    scratchpad entre sessões; e de novo entre 16 e 17/11, a 5ª vez; em 25/11 a 7ª, em 26–27/11 a 8ª, em 01/12 a 9ª e a 10ª, em 02/12 a 11ª e a 12ª, em 05/12 a 13ª, em 07/12 a 14ª, no meio do trabalho — ela apaga o que tem data de mais de ~7 dias,
    ver o Adendo 53), restaurar antes (`robocopy
    <ferramentas-scratchpad> <scratchpad> /E /XO` **e depois pôr a data de hoje nos arquivos**, Adendo 53) e provar com `bash
-   v66/montar.sh` + `cmp v66/ensaio.html <worktree>/index.html` (a v66 parte de `bak_2210/index_v65.html`; `notas_stf.js`
+   v67/montar.sh` + `cmp v67/ensaio.html <worktree>/index.html` (a v67 parte de `bak_2210/index_v66.html`; `notas_stf.js`
    já tem os avisos da v53 — para remontar a v52, voltar `v53/notas_stf_v52.js`; `v49/gerar_cartoes.js` já tem o "Como"
    da v54 — o de antes está em `v54/bak_v49/`). O plano
    aprovado em 22/10 estava em
@@ -7253,30 +7408,30 @@ dos Direitos Humanos", que também traz direito humanitário e refugiados. Agora
    (desde 26/11 ele guarda o plano da v56); o do edital está resumido no Adendo 26.
 2. Conferir o estado real antes de mexer em qualquer coisa:
    - `git status --short` e `git log --oneline -3` no worktree (em 16/11:
-     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v66 pronta, esperando o commit do usuário; último commit `464a16d` (Adendo 60 = v65), publicado pelo PR #61, `031b0ce`; antes, `9157dc6` (Adendo 59 = v64), PR #60, `e80754c`; antes, `f52ea1a` (Adendo 58 = v63), PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
+     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v67 pronta, esperando o commit do usuário; último commit `d0e1f94` (Adendo 61 = v66), publicado pelo PR #62, `486b0a4`; antes, `464a16d` (Adendo 60 = v65), PR #61, `031b0ce`; antes, `9157dc6` (Adendo 59 = v64), PR #60, `e80754c`; antes, `f52ea1a` (Adendo 58 = v63), PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
      pelo PR #51, `d4828cf`; antes, `0a5eb66` (Adendo 49 = v54), PR #50, `9c91db0`; antes, `2834d33` (Adendo 48 = v53), PR #49, `e92580a`; antes, `543e186` (Adendo 47 = v52), PR #48, `b8e876f`; antes, `ce0053c` (Adendo 46 = v51), PR #47, `3726087`; antes, `b3d1463` (Adendo 45 = v50), PR #46, `8055fd8`; antes, `48c42ef` (a v48 e a v49 juntas), PR #45, `cd842c4`; antes,
      `cd67ddd`, Adendo 42 = v47, publicada pelo PR #44, `b0a1958`);
    - `git fetch origin` e `git log --oneline -3 origin/main` (em 24/11 o
-     `main` estava no PR #61, `031b0ce`, e a pasta principal também, em ff desde 08/12). **O
+     `main` estava no PR #62, `486b0a4`, e a pasta principal também, em ff desde 09/12). **O
      `--ff-only` do usuário só anda depois de um `git fetch`:** os worktrees
      dividem as referências com a pasta principal, e sem o fetch o
      `origin/main` local ainda aponta para o PR anterior. Fazer o fetch antes
      (ou indicar `git -C <raiz> pull --ff-only origin main`);
    - site publicado: `curl -sS https://thalessoffiatti-art.github.io/AppEstudos/sw.js | grep "const CACHE"`
-     (em 08/12: `autos-do-estudo-v65`, publicada pelo PR #61);
+     (em 09/12: `autos-do-estudo-v66`, publicada pelo PR #62);
    - `node versao.js INDEX SW` no scratchpad (meta `versao-app` = `CACHE`).
 3. Ver se o usuário já respondeu às decisões pendentes (abaixo e no Adendo
    32). Não aplicar nenhuma delas sem a resposta.
-4. **Próximo passo: esperar o commit e o PR da v66** (Adendo 61, links do QConcursos de Direitos Humanos). A v66 está no
-   worktree (`index.html` = `v66/ensaio.html`, `sw.js` = `v66/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no
+4. **Próximo passo: esperar o commit e o PR da v67** (Adendo 62, links do QConcursos de Noções de Informática). A v67 está
+   no worktree (`index.html` = `v67/ensaio.html`, `sw.js` = `v67/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no
    `index.html` antes do commit, e conferir `git log` antes de começar qualquer versão nova.** Depois do commit e do PR:
-   `git fetch` e `--ff-only` na pasta principal, guardar `bak_2210/index_v66.html` (cópia do worktree, CRLF) e `sw_v66.js`.
-   Em seguida, **as outras disciplinas dos links do QConcursos**, uma por vez, no modelo da v66 (`mapa_<disc>.js`, árvore com hash
+   `git fetch` e `--ff-only` na pasta principal, guardar `bak_2210/index_v67.html` (cópia do worktree, CRLF) e `sw_v67.js`.
+   Em seguida, **as outras disciplinas dos links do QConcursos**, uma por vez, no modelo da v67 (`mapa_<disc>.js`, árvore com hash
    no gerador, lida pelo campo `nested_subjects`, `qc.js` com a lista `MAPAS`, o `ORDEM_DISC` e o `DISC_SLUG`; conferir o
    `QC_DISCIPLINA_ID` do app; tópico com lista antiga troca no lugar, tópico sem lista entra junto dos da disciplina; se a
-   disciplina tiver roteiro nas semanas 15 e 16, os links dele trocam): Informática, Português, Raciocínio Lógico e Legislação.
-   E **a 2ª entrega dos roteiros (semanas 17 a 22, antes de 21/12)**, com `v57/_qc_links.js` lendo o índice publicado mais
-   novo: `scratchpad/v57/PLANO.md` e Adendo 52.
+   disciplina tiver roteiro nas semanas 15 e 16, os links dele trocam; assunto geral só depois de conferir no site se ele tem
+   questões próprias): Português, Raciocínio Lógico e Legislação. E **a 2ª entrega dos roteiros (semanas 17 a 22, antes de
+   21/12)**, com `v57/_qc_links.js` lendo o índice publicado mais novo: `scratchpad/v57/PLANO.md` e Adendo 52.
    **Onde paramos (pedido do usuário em 25/11: "Guarde onde parou para voltarmos mais tarde"):** antes da v55, a v54 tinha
    sido publicada e não havia promessa de conteúdo pendente. Para voltar, perguntar ao usuário qual destas quer, sem
    prioridade: a leitura item a item das outras disciplinas (Civil, Processo do Trabalho e Processo Civil já foram — o
@@ -7357,7 +7512,7 @@ dos Direitos Humanos", que também traz direito humanitário e refugiados. Agora
      `patch_matriz_v3X.js`, DONO no `gerar_lei_seca.js` quando a linha ligar
      dois tópicos, `aplicar_v3X.js A|B`, `montar.sh`, `aviso.js` com
      `conferir_aviso.js`; o aviso aberto esperado passa a ser o de
-     "08/12/2026 — links do QConcursos de Direitos Humanos", com "Avisos anteriores" em 55;
+     "09/12/2026 — links do QConcursos de Noções de Informática", com "Avisos anteriores" em 56;
    - **núcleo (regra da v38, Adendo 33):** refazer o levantamento sobre o
      ensaio (`node v36/gerar_aud_nucleo.js` e `node v36/aud_nucleo.js ENSAIO
      --json v3X/aud_nucleo.json`); em `nucleo_v3X.js` (cópia de
@@ -7398,7 +7553,18 @@ dos Direitos Humanos", que também traz direito humanitário e refugiados. Agora
 
 ## TRABALHO EM ANDAMENTO (atualizar ao fim de cada etapa)
 
-### v66 — links do QConcursos de Direitos Humanos com os assuntos do título — PRONTA em 08/12/2026, esperando o commit (Adendo 61)
+### v67 — links do QConcursos de Noções de Informática com os assuntos do título — PRONTA em 09/12/2026, esperando o commit (Adendo 62)
+
+- **Estado:** `index.html` e `sw.js` do worktree = `v67/ensaio.html` e `v67/ensaio_sw.js` (`cmp`); cache
+  `autos-do-estudo-v67`. Entrada: `bak_2210/index_v66.html` (a v66 publicada).
+- **Ferramentas:** `v67/_arvores_site.json` → `_info_arvore.txt`; `mapa_dpt.js`, `mapa_dt.js`, `mapa_dpc.js`, `mapa_const.js`,
+  `mapa_da.js`, `mapa_civ.js`, `mapa_dh.js` (cópias da v66), `mapa_info.js`, `aviso.js`; `_faz_v67.js` (com os `_frag_*.js`)
+  gera `arvore_qc.json`, `qc.js`, `aplicar_v67.js` e `conferir_qc.js` (`--estragar 1..9`); `conferir_aviso.js`, `montar.sh`,
+  `conferir_tudo.sh`, `_gera_teste.js` + `_teste_corpo.js` → `teste_v67.js`, `neg_tela.js` (1..7), `final.sh`.
+- **Ordem para remontar:** `node v67/_faz_v67.js`; `bash v67/montar.sh`; `bash v67/final.sh`.
+- **A oferecer ao usuário, sem fazer por conta:** o cinza das 149 notas de caixa de lei (`.lei-nota`, `--tinta-3`) tem 3,47:1.
+
+### v66 — links do QConcursos de Direitos Humanos com os assuntos do título — PUBLICADA em 09/12/2026 pelo PR #62 (`486b0a4`; commit `d0e1f94`) (Adendo 61)
 
 - **Estado:** `index.html` e `sw.js` do worktree = `v66/ensaio.html` e `v66/ensaio_sw.js` (`cmp`); cache
   `autos-do-estudo-v66`. Entrada: `bak_2210/index_v65.html` (a v65 publicada).
