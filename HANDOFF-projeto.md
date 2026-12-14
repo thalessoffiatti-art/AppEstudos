@@ -7359,11 +7359,151 @@ Agora cada um traz os assuntos do título:
 - Levantamento: `_lista.js`, `_topicos.js`, `_linhas.js`, `_linhas_longo.js`, `_secoes.js`, `_rot.js`, `_alvo.js`,
   `_texto_topico.js`.
 - `_inicio.js` (HANDOFF e memória no começo: v66 publicada, v67 em andamento).
-# Retomada — estado em 2026-12-09, v66 publicada, v67 pronta (ler primeiro depois de compactar a conversa)
+# Adendo 63 — 2026-12-09 (links do QConcursos de Língua Portuguesa com os assuntos do título, v68)
+
+## Pedido do usuário (09/12)
+"Pode prosseguir", em resposta ao relatório da v67. Sigo com as outras disciplinas, uma por vez; a próxima era Português.
+
+## Antes da v68
+- **A v67 foi commitada** (`bf72292`) e enviada ao branch. Às 21h de 09/12, o PR ainda não tinha entrado no `main` (que estava no
+  PR #62, `486b0a4`); por isso a pasta principal não foi atualizada. A v68 parte da v67 commitada: `bak_2210/index_v67.html` e
+  `sw_v67.js` são cópias do worktree, iguais ao commit e ao ensaio testado.
+- **Antes de instalar a v68**, o PR #63 da v67 entrou no `main` (`388e2c7`); a pasta principal foi atualizada em ff, e a raiz é
+  igual a `bak_2210/index_v67.html`. O site publicado está em `autos-do-estudo-v67`.
+- O scratchpad estava inteiro (462 entradas). Disco: 15,0 GB livres.
+
+## As árvores conferidas por hash
+- **Português inteiro (disciplina 1, 113 assuntos: 16 raízes e 97 subassuntos)**, em `v68/_pt_arvore.txt`, SHA-256 `ea422dbc…`.
+- **Redação Oficial inteira (disciplina 174, 70 assuntos: 23 raízes e 47 subassuntos)**, em `v68/_redof_arvore.txt`, SHA-256
+  `fa8d2b37…`. No site, Redação Oficial é disciplina própria.
+- As duas vieram do navegador como texto JSON (`v68/_arvores_site.json`), pelo campo `nested_subjects`; o gerador exige as linhas
+  e os subassuntos de cada uma. Nenhum número se repete entre elas nem com as outras disciplinas.
+- Os rótulos dos tópicos foram calculados da árvore (`v68/_rotulos.js`) e colados no mapa; o conferidor os confere de novo.
+
+## Conferido no site (3 páginas)
+- **Assunto geral × subassuntos (Interpretação de Textos):** o geral (14655) achou 7.863 questões da FCC; os 14 subassuntos juntos,
+  6.399. O geral tem 1.464 questões próprias, e é ele que os blocos de interpretação usam.
+- **Semana 21 (Português e Redação Oficial, 50 assuntos):** aplicadas as 2 disciplinas, os 50 assuntos e a FCC; 12.531 questões.
+- Foram 9 páginas do QConcursos no dia (5 na v67 e 4 na v68, contando a de abertura), sem a verificação de robô; parei aí.
+
+## O que mudou
+### Blocos (`v68/mapa_pt.js`)
+Na v67, os 23 blocos das semanas 1 a 13 abriam um assunto cada (formato antigo), às vezes diferente do título: o de classes de
+palavras, termos da oração e morfossintaxe da semana 4 abria só "Análise sintática". Os 9 das semanas 14 a 22 abriam a disciplina
+inteira. Agora cada um traz os assuntos do título:
+- **Assunto geral** quando ele é o próprio título: Interpretação de Textos, Pontuação, Crase, Ortografia (com a acentuação),
+  Morfologia - Verbos e Morfologia - Pronomes.
+- **Classes de palavras** = os subassuntos de Morfologia de artigos a interjeições (sem estrutura e formação de palavras, que são da
+  semana 15); **termos da oração** = análise sintática e os quatro de termos; **morfossintaxe** = as funções de SE, QUE, COMO, ATÉ,
+  SÓ e MESMO.
+- **Coordenação e subordinação:** os seis assuntos de orações. **Regência** com **pronomes relativos**. **Coesão** com **uso dos
+  conectivos**. **Reescritura** ("Redação - Reescritura de texto"), também para "frases corretas" e "equivalência".
+- **Semana 13:** figuras de linguagem, tipologia e gêneros textuais, variação linguística (para "adequação da linguagem").
+  **Sem assunto (declarado):** argumentação.
+- **Semana 14 (Redação Oficial):** em Redação Oficial (174), o Manual de Redação da Presidência e as partes dele que o tópico
+  estuda (princípios, aspectos gerais, comunicações oficiais, padrão ofício, tipos de documento). Ficam de fora os outros
+  manuais, documentos como ata e alvará, a técnica legislativa e o processo legislativo.
+- **Semana 15:** denotação e conotação, significação contextual (sinônimos e antônimos), intertextualidade, estrutura e formação
+  de palavras, substantivos e adjetivos (flexão nominal). **Sem assunto:** relação do texto com o contexto histórico.
+- **Semana 16:** o tópico do roteiro (crase, concordância, regência e pronomes relativos). **Semana 17:** concordância, flexão de
+  tempo e de modo, flexão de voz. **Semana 18:** pontuação, regência e crase. **Semana 19:** os tópicos de semântica e de Redação
+  Oficial (duas disciplinas). **Semana 20:** Interpretação de Textos e reescritura.
+- **Semana 21 ("questões das provas recentes", a disciplina inteira no Material):** os assuntos de todos os tópicos, com a Redação
+  Oficial (50 assuntos, duas disciplinas). **Semana 22 ("questões de interpretação"):** Interpretação de Textos.
+- Português não tem bloco de "erradas".
+
+### Os outros lugares
+- **`QC_TOPICO`, os 10 tópicos de Português.** Dois tinham lista própria no formato antigo (Redação Oficial, com "redof/…";
+  semântica, com "pt/…") e trocaram a linha no lugar. Os outros oito não tinham e entraram juntos, na ordem do Material, logo
+  antes do de Redação Oficial. Cada tópico tem um link, com todos os assuntos dele.
+- **Seção 6:** as 32 linhas. Os títulos que se repetem em semanas diferentes (coordenação e subordinação nas semanas 5 e 6, por
+  exemplo) ficam cada um no cartão da sua semana.
+- **Roteiro da semana 16 (`s16-pt`):** o assunto "Concordância, regência e crase" passa de três links para um, o do tópico. Só o link
+  muda.
+- **R14:** nenhum alvo de Português; os 17 alvos dos outros mapas continuam iguais.
+- **Código:** nada. O `QC_DISCIPLINA_ID` já tinha `pt:1` e `redof:174`. No `qc.js`, `pt` e `redof` entraram no `ORDEM_DISC` (depois
+  de `info`) e no `DISC_SLUG`.
+- **Aviso no 03.1:** "Atualização de 09/12/2026, a segunda do dia — links do QConcursos de Língua Portuguesa", com 7 itens. O aviso
+  da v67 é o primeiro dos 57 anteriores.
+- **Não mudou:** as outras disciplinas dos mapas (iguais às da v67), as questões, os cartões e os quadros (o pipeline da lei seca
+  saiu igual), as chaves `trt4:`.
+
+## Conferência
+- `v68/final.sh` (uma bateria só): `conferir_tudo.sh` com os 38 conferidores em exit 0 (o `qc_v68` e o `aviso_v68` no
+  lugar dos da v67).
+- `v68/conferir_qc.js` (2353 afirmações), sem `qc.js`, sobre as nove disciplinas:
+  - os hashes das árvores (agora com Português e Redação Oficial inteiros) e dos assuntos usados das outras disciplinas;
+  - partes do título e assuntos; os 32 blocos que tinham link de Português na v67 estão no mapa;
+  - `QC_BLOCO` e `QC_TOPICO` iguais aos mapas, e os outros iguais aos da v67; os oito tópicos novos juntos, na ordem do Material,
+    logo antes do de Redação Oficial;
+  - as 287 linhas (205 dos mapas); os roteiros (34 assuntos, 1 de Português); a tabela de disciplinas do app; o formato dos
+    endereços.
+  - 9 estragos acusados, cada um pela conferência certa: número errado na regência, rótulo trocado no tópico de ortografia,
+    link velho na linha da semana 16, link velho no roteiro, parte que não está no título, assunto fora da árvore (99991),
+    árvore de Redação Oficial alterada, Português (1) fora da tabela do app e Redação Oficial (174) fora da tabela.
+- `v68/conferir_aviso.js` (30 afirmações) confere cada frase contra os dados, a árvore e o texto dos tópicos:
+  - os 32 blocos (até a semana 13, um assunto cada; da 14 à 22, a disciplina inteira) e o exemplo da semana 4;
+  - só Português e Redação Oficial, esta nas semanas 14, 19 e 21;
+  - os seis assuntos gerais; os 14 subassuntos de Interpretação de Textos; a contagem 7.863/6.399 contra o comentário do mapa;
+  - classes de palavras e morfossintaxe calculadas da árvore;
+  - Redação Oficial: o que entra e o que fica de fora, pelo nome, e o texto do tópico;
+  - as duas partes sem assunto e as semanas delas;
+  - revisões e roteiro (o resto do roteiro igual); Material (8 novos, 2 trocados); nenhuma pista.
+- `teste_v68.js`, 22 de 22:
+  - v67 → v68 com as chaves `trt4:` idênticas; `urlQcDe` do app = montador nos 210 blocos e 93 tópicos;
+  - página 03: semana 4 com os 19 assuntos; Redação Oficial (semana 14) na disciplina 174; semana 21 com as duas disciplinas;
+    "questões de interpretação" (semana 22) com Interpretação de Textos;
+  - seção 6: as linhas das semanas 4, 14 e 22; coordenação e subordinação, de mesmo título nas semanas 5 e 6, com os seis
+    assuntos;
+  - Material: sintaxe (26 assuntos) e interpretação com link próprio; Redação Oficial (174) e crase, concordância e regência,
+    um link cada;
+  - roteiro da semana 16 com o link do tópico (um só); em 375 e 820 px, o botão cabe;
+  - em 375 e 820 px, os links de sintaxe e de Redação Oficial cabem na barra do tópico;
+  - R14: 31 links, todos com FCC e "Errei"; nenhum alvo de Português, Informática ou Direitos Humanos; os 17 alvos dos mapas
+    com os links do tópico;
+  - aviso (7 itens), nada gravado, console limpo.
+- Estragos de tela, 7 de 7 acusados: Redação Oficial fora da tabela, rótulo do tópico de crase trocado, link velho na
+  linha da semana 4, a semana 22 com a disciplina inteira, o tópico de semântica de volta ao formato antigo, o roteiro da semana
+  16 com o link velho e 56 anteriores.
+- Regressões: rolagem 17 de 17, busca e atualização certas; marca-texto sem nenhuma palavra errada com posição, em 286.266 palavras.
+  Testes antigos, com as falhas esperadas:
+  - v67: 21 de 23 (a versão e o aviso);
+  - v57: 28 de 32 (as mesmas da v67; na lista dos roteiros com link novo entra o `s16-pt`, que é o que a v68 muda);
+  - v54: 14 de 18 (as mesmas da v67).
+  - Nenhum perfil do Edge sobrou; pastas `scoped_dir` em %TEMP%: 4 (as mesmas de antes, vazias).
+- **As fotos foram olhadas:** o roteiro da semana 16 em 375 px (um botão, que quebra a linha dentro da largura); a barra do tópico
+  de sintaxe; o aviso.
+
+## Lições
+- **Um estrago que não estragava o que dizia:** o "assunto fora da árvore" usava o número 16330, que existe (é de Constitucional).
+  O conferidor acusou o bloco por outro motivo, e a falha certa não aparecia. Troquei por um número que não existe em árvore
+  nenhuma (99991, conferido) e a conferência certa passou a acusar. Para o próximo: conferir que o número do estrago não está na
+  árvore.
+- **Assunto geral:** a contagem no site (geral × soma dos subassuntos) decidiu Interpretação de Textos, como Segurança da Informação
+  na v67.
+- **Commit sem PR juntado:** a v68 partiu da v67 commitada, com o PR ainda fora do `main`; o ff da pasta principal ficou para
+  quando ele entrou (antes da instalação da v68). Conferir o `main` de novo antes de instalar.
+
+## A fazer
+- **As outras disciplinas, no modelo da v68:** Raciocínio Lógico e Legislação (as resoluções do CNJ e do CSJT só existem no site
+  como assuntos que juntam todas: 18534; 25577 e 20730).
+- **A 2ª entrega dos roteiros (semanas 17 a 22, antes de 21/12):** `v57/_qc_links.js` tem de ler o índice publicado mais novo.
+
+## Ferramentas (scratchpad/v68)
+- `_arvores_site.json` → `_arvore_txt.js` → `_pt_arvore.txt`, `_redof_arvore.txt`; `_rotulos.js`; `_hash.js`; `arvore_qc.json`.
+- `mapa_*.js` das disciplinas anteriores (cópias da v67), `mapa_pt.js`, `aviso.js`.
+- `_faz_v68.js` gera `arvore_qc.json`, `qc.js`, `aplicar_v68.js` e `conferir_qc.js`, com os trechos `_frag_*.js`. Depois,
+  `montar.sh`.
+- `conferir_qc.js` (`--estragar 1..9`), `conferir_aviso.js`, `conferir_tudo.sh`; `_gera_teste.js` + `_teste_corpo.js` →
+  `teste_v68.js`, `neg_tela.js` (1..7), `final.sh`.
+- Levantamento: `_lista.js`, `_topicos.js`, `_linhas.js`, `_linhas_longo.js`, `_secoes.js`, `_rot.js`, `_alvo.js`,
+  `_texto_topico.js`. `_inicio.js` (HANDOFF e memória no começo).
+# Retomada — estado em 2026-12-09, v67 publicada, v68 pronta (ler primeiro depois de compactar a conversa)
 
 ## COMO RETOMAR (fazer nesta ordem)
 
-1. Ler esta seção inteira, o **Adendo 62** (v67, links do QConcursos de Noções de Informática; assunto geral × subassuntos
+1. Ler esta seção inteira, o **Adendo 63** (v68, links do QConcursos de Língua Portuguesa, com Redação Oficial como
+   disciplina própria; o estrago com número que existe), o **Adendo 62** (v67, links do QConcursos de Noções de Informática; assunto geral × subassuntos
    decidido pela contagem no site; um link por tópico; os roteiros das semanas 15 e 16), o **Adendo 61** (v66, links do QConcursos de Direitos Humanos; a árvore lida pelo campo
    `nested_subjects`; um tópico novo junto dos da disciplina; o roteiro da semana 16 com os links dos tópicos), o **Adendo 60** (v65, links do QConcursos de Direito Civil; Civil e Empresarial inteiros, com
    hash; os tópicos que já tinham lista antiga trocam no lugar), o **Adendo 59** (v64, links do QConcursos de Direito Administrativo; assuntos de outras
@@ -7400,7 +7540,7 @@ Agora cada um traz os assuntos do título:
    scratchpad entre sessões; e de novo entre 16 e 17/11, a 5ª vez; em 25/11 a 7ª, em 26–27/11 a 8ª, em 01/12 a 9ª e a 10ª, em 02/12 a 11ª e a 12ª, em 05/12 a 13ª, em 07/12 a 14ª, no meio do trabalho — ela apaga o que tem data de mais de ~7 dias,
    ver o Adendo 53), restaurar antes (`robocopy
    <ferramentas-scratchpad> <scratchpad> /E /XO` **e depois pôr a data de hoje nos arquivos**, Adendo 53) e provar com `bash
-   v67/montar.sh` + `cmp v67/ensaio.html <worktree>/index.html` (a v67 parte de `bak_2210/index_v66.html`; `notas_stf.js`
+   v68/montar.sh` + `cmp v68/ensaio.html <worktree>/index.html` (a v68 parte de `bak_2210/index_v67.html`; `notas_stf.js`
    já tem os avisos da v53 — para remontar a v52, voltar `v53/notas_stf_v52.js`; `v49/gerar_cartoes.js` já tem o "Como"
    da v54 — o de antes está em `v54/bak_v49/`). O plano
    aprovado em 22/10 estava em
@@ -7408,30 +7548,28 @@ Agora cada um traz os assuntos do título:
    (desde 26/11 ele guarda o plano da v56); o do edital está resumido no Adendo 26.
 2. Conferir o estado real antes de mexer em qualquer coisa:
    - `git status --short` e `git log --oneline -3` no worktree (em 16/11:
-     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v67 pronta, esperando o commit do usuário; último commit `d0e1f94` (Adendo 61 = v66), publicado pelo PR #62, `486b0a4`; antes, `464a16d` (Adendo 60 = v65), PR #61, `031b0ce`; antes, `9157dc6` (Adendo 59 = v64), PR #60, `e80754c`; antes, `f52ea1a` (Adendo 58 = v63), PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
+     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v68 pronta, esperando o commit do usuário; último commit `bf72292` (Adendo 62 = v67), publicado pelo PR #63, `388e2c7`; antes, `d0e1f94` (Adendo 61 = v66), PR #62, `486b0a4`; antes, `464a16d` (Adendo 60 = v65), PR #61, `031b0ce`; antes, `9157dc6` (Adendo 59 = v64), PR #60, `e80754c`; antes, `f52ea1a` (Adendo 58 = v63), PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
      pelo PR #51, `d4828cf`; antes, `0a5eb66` (Adendo 49 = v54), PR #50, `9c91db0`; antes, `2834d33` (Adendo 48 = v53), PR #49, `e92580a`; antes, `543e186` (Adendo 47 = v52), PR #48, `b8e876f`; antes, `ce0053c` (Adendo 46 = v51), PR #47, `3726087`; antes, `b3d1463` (Adendo 45 = v50), PR #46, `8055fd8`; antes, `48c42ef` (a v48 e a v49 juntas), PR #45, `cd842c4`; antes,
      `cd67ddd`, Adendo 42 = v47, publicada pelo PR #44, `b0a1958`);
    - `git fetch origin` e `git log --oneline -3 origin/main` (em 24/11 o
-     `main` estava no PR #62, `486b0a4`, e a pasta principal também, em ff desde 09/12). **O
+     `main` estava no PR #63, `388e2c7`, e a pasta principal também, em ff desde 09/12). **O
      `--ff-only` do usuário só anda depois de um `git fetch`:** os worktrees
      dividem as referências com a pasta principal, e sem o fetch o
      `origin/main` local ainda aponta para o PR anterior. Fazer o fetch antes
      (ou indicar `git -C <raiz> pull --ff-only origin main`);
    - site publicado: `curl -sS https://thalessoffiatti-art.github.io/AppEstudos/sw.js | grep "const CACHE"`
-     (em 09/12: `autos-do-estudo-v66`, publicada pelo PR #62);
+     (em 09/12: `autos-do-estudo-v67`, publicada pelo PR #63);
    - `node versao.js INDEX SW` no scratchpad (meta `versao-app` = `CACHE`).
 3. Ver se o usuário já respondeu às decisões pendentes (abaixo e no Adendo
    32). Não aplicar nenhuma delas sem a resposta.
-4. **Próximo passo: esperar o commit e o PR da v67** (Adendo 62, links do QConcursos de Noções de Informática). A v67 está
-   no worktree (`index.html` = `v67/ensaio.html`, `sw.js` = `v67/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no
-   `index.html` antes do commit, e conferir `git log` antes de começar qualquer versão nova.** Depois do commit e do PR:
-   `git fetch` e `--ff-only` na pasta principal, guardar `bak_2210/index_v67.html` (cópia do worktree, CRLF) e `sw_v67.js`.
-   Em seguida, **as outras disciplinas dos links do QConcursos**, uma por vez, no modelo da v67 (`mapa_<disc>.js`, árvore com hash
-   no gerador, lida pelo campo `nested_subjects`, `qc.js` com a lista `MAPAS`, o `ORDEM_DISC` e o `DISC_SLUG`; conferir o
-   `QC_DISCIPLINA_ID` do app; tópico com lista antiga troca no lugar, tópico sem lista entra junto dos da disciplina; se a
-   disciplina tiver roteiro nas semanas 15 e 16, os links dele trocam; assunto geral só depois de conferir no site se ele tem
-   questões próprias): Português, Raciocínio Lógico e Legislação. E **a 2ª entrega dos roteiros (semanas 17 a 22, antes de
-   21/12)**, com `v57/_qc_links.js` lendo o índice publicado mais novo: `scratchpad/v57/PLANO.md` e Adendo 52.
+4. **Próximo passo: esperar o commit e o PR da v68** (Adendo 63, links do QConcursos de Língua Portuguesa). A v68 está no
+   worktree (`index.html` = `v68/ensaio.html`, `sw.js` = `v68/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no
+   `index.html` antes do commit, e conferir `git log` antes de começar qualquer versão nova.** A v67 foi publicada pelo PR #63
+   (`388e2c7`) e a pasta principal está em ff. Depois do commit e do PR da v68: `git fetch` e `--ff-only` na pasta principal,
+   guardar `bak_2210/index_v68.html` (cópia do worktree, CRLF) e `sw_v68.js`.
+   Em seguida, **as outras disciplinas dos links do QConcursos**, no modelo da v68: Raciocínio Lógico e Legislação. E **a 2ª
+   entrega dos roteiros (semanas 17 a 22, antes de 21/12)**, com `v57/_qc_links.js` lendo o índice publicado mais novo:
+   `scratchpad/v57/PLANO.md` e Adendo 52.
    **Onde paramos (pedido do usuário em 25/11: "Guarde onde parou para voltarmos mais tarde"):** antes da v55, a v54 tinha
    sido publicada e não havia promessa de conteúdo pendente. Para voltar, perguntar ao usuário qual destas quer, sem
    prioridade: a leitura item a item das outras disciplinas (Civil, Processo do Trabalho e Processo Civil já foram — o
@@ -7512,7 +7650,7 @@ Agora cada um traz os assuntos do título:
      `patch_matriz_v3X.js`, DONO no `gerar_lei_seca.js` quando a linha ligar
      dois tópicos, `aplicar_v3X.js A|B`, `montar.sh`, `aviso.js` com
      `conferir_aviso.js`; o aviso aberto esperado passa a ser o de
-     "09/12/2026 — links do QConcursos de Noções de Informática", com "Avisos anteriores" em 56;
+     "09/12/2026, a segunda do dia — links do QConcursos de Língua Portuguesa", com "Avisos anteriores" em 57;
    - **núcleo (regra da v38, Adendo 33):** refazer o levantamento sobre o
      ensaio (`node v36/gerar_aud_nucleo.js` e `node v36/aud_nucleo.js ENSAIO
      --json v3X/aud_nucleo.json`); em `nucleo_v3X.js` (cópia de
@@ -7553,7 +7691,18 @@ Agora cada um traz os assuntos do título:
 
 ## TRABALHO EM ANDAMENTO (atualizar ao fim de cada etapa)
 
-### v67 — links do QConcursos de Noções de Informática com os assuntos do título — PRONTA em 09/12/2026, esperando o commit (Adendo 62)
+### v68 — links do QConcursos de Língua Portuguesa com os assuntos do título — PRONTA em 09/12/2026, esperando o commit (Adendo 63)
+
+- **Estado:** `index.html` e `sw.js` do worktree = `v68/ensaio.html` e `v68/ensaio_sw.js` (`cmp`); cache
+  `autos-do-estudo-v68`. Entrada: `bak_2210/index_v67.html` (a v67 commitada).
+- **Ferramentas:** `v68/_arvores_site.json` → `_pt_arvore.txt` e `_redof_arvore.txt`; `_rotulos.js`; os mapas das disciplinas
+  anteriores (cópias da v67), `mapa_pt.js`, `aviso.js`; `_faz_v68.js` (com os `_frag_*.js`) gera `arvore_qc.json`, `qc.js`,
+  `aplicar_v68.js` e `conferir_qc.js` (`--estragar 1..9`); `conferir_aviso.js`, `montar.sh`, `conferir_tudo.sh`,
+  `_gera_teste.js` + `_teste_corpo.js` → `teste_v68.js`, `neg_tela.js` (1..7), `final.sh`.
+- **Ordem para remontar:** `node v68/_faz_v68.js`; `bash v68/montar.sh`; `bash v68/final.sh`.
+- **A oferecer ao usuário, sem fazer por conta:** o cinza das 149 notas de caixa de lei (`.lei-nota`, `--tinta-3`) tem 3,47:1.
+
+### v67 — links do QConcursos de Noções de Informática com os assuntos do título — PUBLICADA em 09/12/2026 pelo PR #63 (`388e2c7`; commit `bf72292`) (Adendo 62)
 
 - **Estado:** `index.html` e `sw.js` do worktree = `v67/ensaio.html` e `v67/ensaio_sw.js` (`cmp`); cache
   `autos-do-estudo-v67`. Entrada: `bak_2210/index_v66.html` (a v66 publicada).
