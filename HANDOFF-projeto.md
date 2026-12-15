@@ -7498,11 +7498,118 @@ inteira. Agora cada um traz os assuntos do título:
   `teste_v68.js`, `neg_tela.js` (1..7), `final.sh`.
 - Levantamento: `_lista.js`, `_topicos.js`, `_linhas.js`, `_linhas_longo.js`, `_secoes.js`, `_rot.js`, `_alvo.js`,
   `_texto_topico.js`. `_inicio.js` (HANDOFF e memória no começo).
-# Retomada — estado em 2026-12-09, v67 publicada, v68 pronta (ler primeiro depois de compactar a conversa)
+# Adendo 64 — 2026-12-14 (links do QConcursos de Raciocínio Lógico-Matemático com os assuntos do título, v69)
+
+## Pedido do usuário (14/12)
+"Pode prosseguir", em resposta ao relatório da v68. Sigo com as outras disciplinas, uma por vez; a próxima era Raciocínio Lógico.
+
+## Antes da v69
+- **A v68 foi publicada** pelo PR #64 (`974d5b3`; commit `e8daa7e`). A pasta principal está em ff; `bak_2210/index_v68.html` e
+  `sw_v68.js` foram guardados (`cmp` igual ao ensaio testado e à raiz). O site publicado está em `autos-do-estudo-v68`.
+- **A limpeza apagou o scratchpad de novo** entre 09 e 14/12: sobraram 134 das 465 entradas. Restaurado da cópia
+  (`robocopy F N /E /XO /XN /XC`), com a data de hoje em 4.659 arquivos por `[IO.File]::SetLastWriteTime` (a atribuição
+  `$_.LastWriteTime = …` dentro de `ForEach-Object` não mudou nada; um arquivo não aceitou a troca). Disco: 20,7 GB livres.
+
+## As árvores conferidas por hash
+- **Raciocínio Lógico inteiro (disciplina 4, 26 assuntos: 22 raízes e 4 subassuntos)**, em `v69/_rlm_arvore.txt`, SHA-256
+  `af3c819a…`. Três assuntos não têm `sort` no site (1.null e 2.null); o montador e o conferidor já punham o null depois.
+- **Matemática inteira (disciplina 13, 87 assuntos: 24 raízes e 63 subassuntos)**, em `v69/_mat_arvore.txt`, SHA-256 `933c8ea3…`.
+- As duas pelo campo `nested_subjects`; nenhum número se repete entre elas nem com as outras. Rótulos calculados da árvore
+  (`v69/_rotulos.js`) e conferidos de novo pelo conferidor.
+
+## Conferido no site (2 páginas, contando a de abertura)
+- **Semana 17 (Raciocínio Lógico e Matemática, 24 assuntos):** aplicadas as 2 disciplinas, os 24 assuntos e a FCC; 2.843 questões.
+
+## O que mudou
+### Blocos (`v69/mapa_rlm.js`)
+Na v68, os 9 blocos das semanas 4 a 12 abriam um assunto cada (formato antigo), às vezes diferente do título: o da semana 12, de
+orientação espacial e de números inteiros e racionais, abria só "Orientação Espacial e Temporal". Os 10 das semanas 13 a 22 abriam
+a disciplina inteira. Agora cada um traz os assuntos do título:
+- **Lógica (Raciocínio Lógico, 4):** Fundamentos de Lógica (o pai = proposições e tabelas-verdade), as leis de De Morgan, Equivalência
+  Lógica e Negação (o pai, para a condicional da semana 6), proposições categóricas e quantificadores, lógica de argumentação,
+  diagramas de Venn, verdades e mentiras, relacionamentos e associações, sequências lógicas, orientação espacial e temporal,
+  raciocínio matemático.
+- **Matemática (13):** números e operações, potência, primos e divisibilidade, MMC e MDC, frações, razão e proporção, regra de três,
+  porcentagem, médias, estatística, análise de tabelas e gráficos. "Aritmética e Problemas" (o pai) fica de fora: traz juros
+  simples e sistema de unidades, que o edital não pede.
+- **Sem assunto (declarado):** raciocínio verbal, formação de conceitos e discriminação de elementos (semana 11).
+- **Revisões:** a 16 usa o tópico do roteiro (estatística e frações); a 18, estatística, frações e porcentagem; as de título
+  "Raciocínio lógico e matemática — questões" (17, 19, 20 e 21) e a de aquecimento (22), os assuntos das semanas 4 a 16 e dos
+  tópicos (24). Raciocínio Lógico não tem bloco de "erradas".
+
+### Os outros lugares
+- **`QC_TOPICO`, os 4 tópicos.** O de estatística tinha lista própria no formato antigo ("mat/…", três links) e trocou a linha no
+  lugar, com um link. Os outros três não tinham e entraram juntos, na ordem do Material, logo antes dele.
+- **Seção 6:** as 19 linhas. O título repetido "Raciocínio lógico e matemática — questões" fica cada um no cartão da sua semana.
+- **Roteiros:** o da semana 15 (`s15-rlm`), que não tinha link do QConcursos, ganhou o do tópico de proporção; o da 16 (`s16-rlm`)
+  passa de três links para um. Só os links mudam.
+- **R14:** nenhum alvo de Raciocínio Lógico; os 17 alvos dos outros mapas continuam iguais.
+- **Código:** nada. O `QC_DISCIPLINA_ID` já tinha `rlm:4` e `mat:13`. No `qc.js`, `rlm` e `mat` entraram no `ORDEM_DISC` (depois de
+  `redof`) e no `DISC_SLUG`.
+- **Aviso no 03.1:** "Atualização de 14/12/2026 — links do QConcursos de Raciocínio Lógico-Matemático", com 5 itens. O aviso da v68
+  é o primeiro dos 58 anteriores.
+- **Não mudou:** as outras disciplinas dos mapas (iguais às da v68), as questões, os cartões e os quadros (o pipeline da lei seca
+  saiu igual), as chaves `trt4:`.
+
+## Conferência
+- `v69/final.sh` (uma bateria só): `conferir_tudo.sh` com os 38 conferidores em exit 0 (o `qc_v69` e o `aviso_v69` no
+  lugar dos da v68).
+- `v69/conferir_qc.js` (2500 afirmações), sem `qc.js`, sobre as dez disciplinas: os hashes; partes do título e assuntos; os 19
+  blocos de Raciocínio Lógico da v68 no mapa; `QC_BLOCO` e `QC_TOPICO` iguais aos mapas e os outros iguais aos da v68; os três
+  tópicos novos juntos, antes do de estatística; as 287 linhas (224 dos mapas); os roteiros (36 assuntos, 2 de Raciocínio
+  Lógico); a tabela de disciplinas do app; o formato dos endereços.
+  - 9 estragos acusados, cada um pela conferência certa: número errado na semana 9, rótulo trocado no tópico de estatística,
+    link velho na linha da semana 9, link velho no roteiro da semana 15, parte que não está no título, assunto fora da árvore
+    (99991), árvore de Matemática alterada, Raciocínio Lógico (4) fora da tabela do app e Matemática (13) fora da tabela.
+- `v69/conferir_aviso.js` (24 afirmações): os 19 blocos e o exemplo da semana 12; só Raciocínio Lógico e Matemática, e em
+  Matemática exatamente os onze assuntos da frase; "Aritmética e Problemas" fora; as três partes sem assunto; os roteiros (o da 15
+  ganhou link, o da 16 de três para um, o resto igual); as revisões de título genérico com os assuntos das semanas 4 a 16 e dos
+  tópicos; o Material; nenhuma pista.
+- `teste_v69.js`, 22 de 22:
+  - v68 → v69 com as chaves `trt4:` idênticas; `urlQcDe` do app = montador nos 229 blocos e 97 tópicos;
+  - página 03: semana 12 com os 6 assuntos em duas disciplinas; semana 13 só em Matemática; aquecimento (22) com os 24;
+  - seção 6: semanas 11 e 12; o título repetido "Raciocínio lógico e matemática — questões" (17, 19 e 21) com os 24 assuntos;
+  - Material: proposições com link próprio; proporção (duas disciplinas) e estatística (Matemática), um link cada;
+  - roteiros: semana 15 com o link novo, semana 16 com um só; em 375 e 820 px, os botões cabem;
+  - em 375 e 820 px, os links de proporção e de estatística cabem na barra do tópico;
+  - R14: 31 links, todos com FCC e "Errei"; nenhum alvo de Raciocínio Lógico; os 17 alvos dos mapas com os links do tópico;
+  - aviso (5 itens), nada gravado, console limpo.
+- Estragos de tela, 7 de 7 acusados: Matemática fora da tabela, rótulo do tópico de proposições trocado, link velho na
+  linha da semana 12, a semana 19 com a disciplina inteira, o tópico de estatística de volta ao formato antigo, o roteiro da
+  semana 15 sem o link e 57 anteriores.
+- Regressões: rolagem 17 de 17, busca e atualização certas; marca-texto sem nenhuma palavra errada com posição, em 286.266 palavras.
+  Testes antigos, com as falhas esperadas:
+  - v68: 20 de 22 (a versão e o aviso);
+  - v57: 28 de 32 (as mesmas da v68; na lista dos roteiros com link novo entram o `s15-rlm` e o `s16-rlm`, que são os que a v69
+    muda);
+  - v54: 14 de 18 (as mesmas da v68).
+  - Nenhum perfil do Edge sobrou; pastas `scoped_dir` em %TEMP%: 9.
+- **As fotos foram olhadas:** o roteiro da semana 15 em 375 px (o link novo cabe); a barra do tópico de proporção; o aviso.
+
+## Lições
+- **O conferidor do aviso pegou uma frase errada antes da bateria:** o aviso dizia que as revisões de título genérico traziam "todos
+  os assuntos das semanas 4 a 16", mas elas trazem também "Problemas Lógicos", que só está no tópico de categóricas. Corrigi a
+  frase ("… e dos tópicos de Raciocínio Lógico") e a conferência passou a exigir a união exata.
+
+## A fazer
+- **Legislação**, no modelo da v69 (as resoluções do CNJ e do CSJT só existem no site como assuntos que juntam todas: 18534; 25577 e
+  20730).
+- **A 2ª entrega dos roteiros (semanas 17 a 22, antes de 21/12):** `v57/_qc_links.js` tem de ler o índice publicado mais novo.
+
+## Ferramentas (scratchpad/v69)
+- `_arvores_site.json` → `_arvore_txt.js` → `_rlm_arvore.txt`, `_mat_arvore.txt`; `_rotulos.js`; `_hash.js`; `arvore_qc.json`.
+- `mapa_*.js` das disciplinas anteriores (cópias da v68), `mapa_rlm.js`, `aviso.js`.
+- `_faz_v69.js` gera `arvore_qc.json`, `qc.js`, `aplicar_v69.js` e `conferir_qc.js`, com os trechos `_frag_*.js`. Depois,
+  `montar.sh`.
+- `conferir_qc.js` (`--estragar 1..9`), `conferir_aviso.js`, `conferir_tudo.sh`; `_gera_teste.js` + `_teste_corpo.js` →
+  `teste_v69.js`, `neg_tela.js` (1..7), `final.sh`. Levantamento: `_lista.js`, `_topicos.js`, `_linhas*.js`, `_secoes.js`,
+  `_rot.js`, `_alvo.js`, `_texto_topico.js`. `_inicio.js`.
+# Retomada — estado em 2026-12-14, v68 publicada, v69 pronta (ler primeiro depois de compactar a conversa)
 
 ## COMO RETOMAR (fazer nesta ordem)
 
-1. Ler esta seção inteira, o **Adendo 63** (v68, links do QConcursos de Língua Portuguesa, com Redação Oficial como
+1. Ler esta seção inteira, o **Adendo 64** (v69, links do QConcursos de Raciocínio Lógico-Matemático, com Matemática;
+   o roteiro da semana 15 ganhou link), o **Adendo 63** (v68, links do QConcursos de Língua Portuguesa, com Redação Oficial como
    disciplina própria; o estrago com número que existe), o **Adendo 62** (v67, links do QConcursos de Noções de Informática; assunto geral × subassuntos
    decidido pela contagem no site; um link por tópico; os roteiros das semanas 15 e 16), o **Adendo 61** (v66, links do QConcursos de Direitos Humanos; a árvore lida pelo campo
    `nested_subjects`; um tópico novo junto dos da disciplina; o roteiro da semana 16 com os links dos tópicos), o **Adendo 60** (v65, links do QConcursos de Direito Civil; Civil e Empresarial inteiros, com
@@ -7540,7 +7647,7 @@ inteira. Agora cada um traz os assuntos do título:
    scratchpad entre sessões; e de novo entre 16 e 17/11, a 5ª vez; em 25/11 a 7ª, em 26–27/11 a 8ª, em 01/12 a 9ª e a 10ª, em 02/12 a 11ª e a 12ª, em 05/12 a 13ª, em 07/12 a 14ª, no meio do trabalho — ela apaga o que tem data de mais de ~7 dias,
    ver o Adendo 53), restaurar antes (`robocopy
    <ferramentas-scratchpad> <scratchpad> /E /XO` **e depois pôr a data de hoje nos arquivos**, Adendo 53) e provar com `bash
-   v68/montar.sh` + `cmp v68/ensaio.html <worktree>/index.html` (a v68 parte de `bak_2210/index_v67.html`; `notas_stf.js`
+   v69/montar.sh` + `cmp v69/ensaio.html <worktree>/index.html` (a v69 parte de `bak_2210/index_v68.html`; `notas_stf.js`
    já tem os avisos da v53 — para remontar a v52, voltar `v53/notas_stf_v52.js`; `v49/gerar_cartoes.js` já tem o "Como"
    da v54 — o de antes está em `v54/bak_v49/`). O plano
    aprovado em 22/10 estava em
@@ -7548,28 +7655,27 @@ inteira. Agora cada um traz os assuntos do título:
    (desde 26/11 ele guarda o plano da v56); o do edital está resumido no Adendo 26.
 2. Conferir o estado real antes de mexer em qualquer coisa:
    - `git status --short` e `git log --oneline -3` no worktree (em 16/11:
-     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v68 pronta, esperando o commit do usuário; último commit `bf72292` (Adendo 62 = v67), publicado pelo PR #63, `388e2c7`; antes, `d0e1f94` (Adendo 61 = v66), PR #62, `486b0a4`; antes, `464a16d` (Adendo 60 = v65), PR #61, `031b0ce`; antes, `9157dc6` (Adendo 59 = v64), PR #60, `e80754c`; antes, `f52ea1a` (Adendo 58 = v63), PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
+     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v69 pronta, esperando o commit do usuário; último commit `e8daa7e` (Adendo 63 = v68), publicado pelo PR #64, `974d5b3`; antes, `bf72292` (Adendo 62 = v67), PR #63, `388e2c7`; antes, `d0e1f94` (Adendo 61 = v66), PR #62, `486b0a4`; antes, `464a16d` (Adendo 60 = v65), PR #61, `031b0ce`; antes, `9157dc6` (Adendo 59 = v64), PR #60, `e80754c`; antes, `f52ea1a` (Adendo 58 = v63), PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
      pelo PR #51, `d4828cf`; antes, `0a5eb66` (Adendo 49 = v54), PR #50, `9c91db0`; antes, `2834d33` (Adendo 48 = v53), PR #49, `e92580a`; antes, `543e186` (Adendo 47 = v52), PR #48, `b8e876f`; antes, `ce0053c` (Adendo 46 = v51), PR #47, `3726087`; antes, `b3d1463` (Adendo 45 = v50), PR #46, `8055fd8`; antes, `48c42ef` (a v48 e a v49 juntas), PR #45, `cd842c4`; antes,
      `cd67ddd`, Adendo 42 = v47, publicada pelo PR #44, `b0a1958`);
    - `git fetch origin` e `git log --oneline -3 origin/main` (em 24/11 o
-     `main` estava no PR #63, `388e2c7`, e a pasta principal também, em ff desde 09/12). **O
+     `main` estava no PR #64, `974d5b3`, e a pasta principal também, em ff desde 14/12). **O
      `--ff-only` do usuário só anda depois de um `git fetch`:** os worktrees
      dividem as referências com a pasta principal, e sem o fetch o
      `origin/main` local ainda aponta para o PR anterior. Fazer o fetch antes
      (ou indicar `git -C <raiz> pull --ff-only origin main`);
    - site publicado: `curl -sS https://thalessoffiatti-art.github.io/AppEstudos/sw.js | grep "const CACHE"`
-     (em 09/12: `autos-do-estudo-v67`, publicada pelo PR #63);
+     (em 14/12: `autos-do-estudo-v68`, publicada pelo PR #64);
    - `node versao.js INDEX SW` no scratchpad (meta `versao-app` = `CACHE`).
 3. Ver se o usuário já respondeu às decisões pendentes (abaixo e no Adendo
    32). Não aplicar nenhuma delas sem a resposta.
-4. **Próximo passo: esperar o commit e o PR da v68** (Adendo 63, links do QConcursos de Língua Portuguesa). A v68 está no
-   worktree (`index.html` = `v68/ensaio.html`, `sw.js` = `v68/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no
-   `index.html` antes do commit, e conferir `git log` antes de começar qualquer versão nova.** A v67 foi publicada pelo PR #63
-   (`388e2c7`) e a pasta principal está em ff. Depois do commit e do PR da v68: `git fetch` e `--ff-only` na pasta principal,
-   guardar `bak_2210/index_v68.html` (cópia do worktree, CRLF) e `sw_v68.js`.
-   Em seguida, **as outras disciplinas dos links do QConcursos**, no modelo da v68: Raciocínio Lógico e Legislação. E **a 2ª
-   entrega dos roteiros (semanas 17 a 22, antes de 21/12)**, com `v57/_qc_links.js` lendo o índice publicado mais novo:
-   `scratchpad/v57/PLANO.md` e Adendo 52.
+4. **Próximo passo: esperar o commit e o PR da v69** (Adendo 64, links do QConcursos de Raciocínio Lógico-Matemático). A v69
+   está no worktree (`index.html` = `v69/ensaio.html`, `sw.js` = `v69/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no
+   `index.html` antes do commit, e conferir `git log` antes de começar qualquer versão nova.** Depois do commit e do PR:
+   `git fetch` e `--ff-only` na pasta principal, guardar `bak_2210/index_v69.html` (cópia do worktree, CRLF) e `sw_v69.js`.
+   Em seguida, **Legislação**, no modelo da v69, e **a 2ª entrega dos roteiros (semanas 17 a 22, antes de 21/12)**, com
+   `v57/_qc_links.js` lendo o índice publicado mais novo: `scratchpad/v57/PLANO.md` e Adendo 52. O prazo dos roteiros é o
+   mais apertado: a semana 17 começa em 21/12.
    **Onde paramos (pedido do usuário em 25/11: "Guarde onde parou para voltarmos mais tarde"):** antes da v55, a v54 tinha
    sido publicada e não havia promessa de conteúdo pendente. Para voltar, perguntar ao usuário qual destas quer, sem
    prioridade: a leitura item a item das outras disciplinas (Civil, Processo do Trabalho e Processo Civil já foram — o
@@ -7650,7 +7756,7 @@ inteira. Agora cada um traz os assuntos do título:
      `patch_matriz_v3X.js`, DONO no `gerar_lei_seca.js` quando a linha ligar
      dois tópicos, `aplicar_v3X.js A|B`, `montar.sh`, `aviso.js` com
      `conferir_aviso.js`; o aviso aberto esperado passa a ser o de
-     "09/12/2026, a segunda do dia — links do QConcursos de Língua Portuguesa", com "Avisos anteriores" em 57;
+     "14/12/2026 — links do QConcursos de Raciocínio Lógico-Matemático", com "Avisos anteriores" em 58;
    - **núcleo (regra da v38, Adendo 33):** refazer o levantamento sobre o
      ensaio (`node v36/gerar_aud_nucleo.js` e `node v36/aud_nucleo.js ENSAIO
      --json v3X/aud_nucleo.json`); em `nucleo_v3X.js` (cópia de
@@ -7691,7 +7797,18 @@ inteira. Agora cada um traz os assuntos do título:
 
 ## TRABALHO EM ANDAMENTO (atualizar ao fim de cada etapa)
 
-### v68 — links do QConcursos de Língua Portuguesa com os assuntos do título — PRONTA em 09/12/2026, esperando o commit (Adendo 63)
+### v69 — links do QConcursos de Raciocínio Lógico-Matemático com os assuntos do título — PRONTA em 14/12/2026, esperando o commit (Adendo 64)
+
+- **Estado:** `index.html` e `sw.js` do worktree = `v69/ensaio.html` e `v69/ensaio_sw.js` (`cmp`); cache
+  `autos-do-estudo-v69`. Entrada: `bak_2210/index_v68.html` (a v68 publicada).
+- **Ferramentas:** `v69/_arvores_site.json` → `_rlm_arvore.txt` e `_mat_arvore.txt`; `_rotulos.js`; os mapas das disciplinas
+  anteriores (cópias da v68), `mapa_rlm.js`, `aviso.js`; `_faz_v69.js` (com os `_frag_*.js`) gera `arvore_qc.json`, `qc.js`,
+  `aplicar_v69.js` e `conferir_qc.js` (`--estragar 1..9`); `conferir_aviso.js`, `montar.sh`, `conferir_tudo.sh`,
+  `_gera_teste.js` + `_teste_corpo.js` → `teste_v69.js`, `neg_tela.js` (1..7), `final.sh`.
+- **Ordem para remontar:** `node v69/_faz_v69.js`; `bash v69/montar.sh`; `bash v69/final.sh`.
+- **A oferecer ao usuário, sem fazer por conta:** o cinza das 149 notas de caixa de lei (`.lei-nota`, `--tinta-3`) tem 3,47:1.
+
+### v68 — links do QConcursos de Língua Portuguesa com os assuntos do título — PUBLICADA em 14/12/2026 pelo PR #64 (`974d5b3`; commit `e8daa7e`) (Adendo 63)
 
 - **Estado:** `index.html` e `sw.js` do worktree = `v68/ensaio.html` e `v68/ensaio_sw.js` (`cmp`); cache
   `autos-do-estudo-v68`. Entrada: `bak_2210/index_v67.html` (a v67 commitada).
