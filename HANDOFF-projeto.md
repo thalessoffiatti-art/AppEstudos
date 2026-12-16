@@ -7604,11 +7604,118 @@ a disciplina inteira. Agora cada um traz os assuntos do título:
 - `conferir_qc.js` (`--estragar 1..9`), `conferir_aviso.js`, `conferir_tudo.sh`; `_gera_teste.js` + `_teste_corpo.js` →
   `teste_v69.js`, `neg_tela.js` (1..7), `final.sh`. Levantamento: `_lista.js`, `_topicos.js`, `_linhas*.js`, `_secoes.js`,
   `_rot.js`, `_alvo.js`, `_texto_topico.js`. `_inicio.js`.
-# Retomada — estado em 2026-12-14, v68 publicada, v69 pronta (ler primeiro depois de compactar a conversa)
+# Adendo 65 — 2026-12-15 (roteiro em todos os blocos da semana 17 e sábado de manhã livre, v70)
+
+**Pedido do usuário (15/12):** "Prossiga com os roteiros. Além disso, verifiquei que na semana 17, há alguns blocos, como o de
+segunda, que apenas diz 'Questões de Processo do Trabalho e Direito do Trabalho, por incidência' sem qualquer link ou
+instrução mais detalhada. Favor revisar e detalhar ao máximo para que o aluno possa saber exatamente o que deve fazer".
+
+**Decisões (AskUserQuestion, 15/12):**
+1. A manhã de sábado do modo de 8 horas ("Caderno de erros e enunciados de prioridade 1") contrariava o P13 ("Nada de reler
+   matéria na manhã de sábado"). Decisão: **sábado de manhã livre**, desde a semana 17.
+2. Perguntas-chave dos assuntos que ainda não tinham: **escrever perguntas novas já**. Por isso, **v70 = só a semana 17**
+   (antes de 21/12) e **v71 = semanas 18 a 22** (antes de 28/12). Plano em `v70/PLANO.md`.
+
+**Antes da v70:** a v69 foi commitada (`195418b`, mensagem "dendo 64…") e enviada; o PR ainda não tinha sido aceito em 15/12
+(`origin/main` no PR #64). Entrada: `bak_2210/index_v69.html` e `sw_v69.js`, guardados em 15/12 (cópia do worktree, igual ao
+ensaio testado da v69). O scratchpad tinha perdido de novo dezenas de arquivos antigos da raiz (`aud_*.json`, `trocas_*.json`
+e outros; 400 entradas contra 467 na cópia): restaurados com robocopy `/XO /XN /XC`.
+
+## O que entrou
+- **Roteiro em cada uma das 19 linhas da semana 17** (`v70/blocos70.js` → `v70/gera70.js` → `dados70.js` com `ROTEIROS_REC`;
+  módulo `roteirosDoRecesso`, `v70/roteiro_rec.js`, logo depois do módulo da v57). Mesmo desenho da v57: `<details>` fechado
+  numa linha própria da tabela, corpo montado na primeira abertura, `PAREI.grade()` lida antes. Na hora de abrir entram os
+  links do QConcursos de cada tópico (`QC_TOPICO` pelo `urlQcDe` do app, ou `data-qc-v` quando a sessão estuda só uma parte
+  do tópico), as provas a pular (`SIM_REAL`), o link da prova de sábado e os botões que abrem o enunciado e o espelho do caso
+  no cartão. Tipos:
+  - **P18** (s17-dpt com o Tempo reservado de 37 min, s17-da, s17-const, s17-dh, s17-info, s17-rlm, s17-pt em duas sessões
+    com o link de cada parte, s17-dpc com três rodadas); **letra** (s17-leg, Regimento: o QConcursos não separa a norma);
+  - **P17** (s17-dt): dois ciclos de 30 min por dia, segunda e quarta;
+  - **P2 + P4** (s17-civ): obrigações (50 + 30) e contratos em geral (45 + 30), com o núcleo e a leitura estimada do cartão;
+  - **manhãs por incidência** (s17-ext1 a ext3): 3 assuntos por hora, 6 questões cada, pela distribuição calculada das seis
+    semanas (`v70/manhas.js` → `manhas.json`: vagas proporcionais ao peso, nunca o assunto da tarde do mesmo dia, Civil só
+    depois da primeira leitura). A v71 usa a mesma distribuição para as semanas 18 a 22 (ver a ressalva da semana 22, abaixo);
+  - **lei seca** (s17-ext4, quinta, 1 h): 7 quadros Lei seca de Específicos, 8 min cada (Civil da semana, bloco crítico, peso);
+  - **enunciados** (s17-ext5, sexta, 1 h): ditado dos 43 de prioridade 1 de Processo do Trabalho (cabem cerca de 40, pela
+    conta de 55 palavras/min; o resto abre a manhã de enunciados da semana 18);
+  - **marcações e caderno** (s17-rev, quinta e sexta), **estudos de caso** (C17a, C17b, C17c) e **prova de sábado** (P13, P14 e
+    P12, com o caso C17d).
+- **59 perguntas-chave novas** (`v70/perg/*.js`): dpt-organizacao 8, adm-8112 13, adm-pad 10, dh-teoria 10, pt-verbos 9,
+  rlm-proposicoes 6, rlm-categoricas 3. 33 provadas na lei, súmula ou tese da base; 26 só no material, lidas por mim contra o
+  tópico (`v70/lidas.json`, `_lidas.js`). No roteiro, as que cabem no tempo do dia ficam à vista; as outras, guardadas.
+- **Sábado de manhã livre:** s17-ext6 a s21-ext6 com `fora:true, livre:true`, título "Manhã livre — sem estudo antes da prova
+  completa (P13)" (só por acréscimo de campos; nenhum id mudou); as 5 linhas saíram dos cartões; o rótulo do bloco livre na
+  página 03 ("Manhã livre, não conta no progresso"); a contagem dos blocos da manhã na página 03 sem o livre; a faixa Hoje no
+  sábado do modo de 8 horas ("sábado de manhã livre"); a grade do sábado do recesso, a introdução e o título do recesso, as
+  horas da meta (46 no modo de 8 horas), o P13, a página 01 e o quadro do recesso na página 03.
+- **Textos:** P18 ("Desde a semana 17, todas as linhas do cartão têm o roteiro…"), introdução da seção 6 e da grade do recesso.
+- **Aviso no 03.1** (15/12/2026); o da v69 é o primeiro dos 59 anteriores.
+- **Não mudou:** os horários das tardes e das manhãs de segunda a sexta, o que cada bloco estuda, os cartões (fora as 5 linhas
+  do sábado), as revisões espaçadas, os casos, as questões, os quadros (pipeline da lei seca igual) e as chaves `trt4:`.
+
+## Conferência
+- `bash v70/montar.sh`: perguntas novas conferidas, manhãs distribuídas, roteiros gerados, `aplicar_v70.js` (13 trocas, 5
+  manhãs no CRONOGRAMA, 5 linhas retiradas, aviso; desfeito tudo na ordem inversa, o arquivo é o da v69), versão 70,
+  pipeline da lei seca igual.
+- `v70/conferir_perg.js`: 59 perguntas, 119 provas, 0 falhas; nenhuma repete as 315 da v57; 5 estragos acusados.
+- `v70/conferir70.js` (segundo leitor, só o ensaio): as 19 linhas da semana 17 e só elas; passos contínuos dentro dos horários
+  de cada linha, cobrindo todos (a pausa das manhãs declarada); as datas; todos os links; as perguntas letra por letra; a carga
+  das perguntas (as de hoje cabem, a primeira guardada não); as manhãs sem o assunto da tarde; o sábado livre. 8 estragos
+  acusados.
+- `v70/conferir_aviso.js`: 27 de 27 afirmações, inclusive "o que não muda" (cartões iguais aos da v69 tiradas as 5 linhas;
+  grade do recesso de segunda a sexta e a tarde de sábado iguais).
+- `v70/final.sh` (uma bateria só): `conferir_tudo.sh` com os 40 conferidores em exit 0 (`aviso_v70`, `roteiros_v70` e
+  `perg_v70` novos; o `qc_v69` continua; o `cartoes_v49` com `_sem_ext6.js`; o `secao6_v56` com 315 caixas; o `grade_v52` com
+  315 linhas). Estragos: 8 do `conferir70.js` e 5 do `conferir_perg.js`, cada um acusado pela conferência certa.
+- `teste_v70.js`, 28 de 28 (Edge, relógio fixado):
+  - v69 → v70 com as chaves `trt4:` idênticas;
+  - 19 roteiros na semana 17, na ordem das linhas, fechados e sem corpo; os 21 das semanas 15 e 16 continuam; 315 linhas e
+    315 caixas;
+  - segunda, 21/12: a linha do roteiro acompanha o laranja-claro do bloco de hoje; links de `QC_TOPICO` pelo `urlQcDe`; as 5
+    provas a pular; a pergunta-chave abre no toque;
+  - o botão "Abrir o enunciado C17a" abre só ele, no cartão, no alto da tela; seis botões de caso; a prova de sábado = a do
+    quadro do cartão;
+  - todos os links dos 19 roteiros levam a algo que existe; contraste mínimo 4,93:1 em 1.912 trechos; 375, 820 e 1280 px sem
+    vazar e com alvos de 44 px no toque;
+  - sábado, 26/12, modo de 8 horas: faixa Hoje com "sábado de manhã livre"; sem linha de manhã; página 03 com a manhã livre,
+    desligada e fora do progresso; 19 blocos na semana (14 no modo de 6 horas); 324 no plano;
+  - P18, P13, grade do sábado, horas da meta, seção 6 e quadro do recesso; aviso (5 itens, 59 anteriores), nada gravado,
+    console limpo.
+- Estragos de tela, 8 de 8 acusados: módulo novo desligado, linha do sábado de volta, faixa Hoje antiga, rótulo "Fora do
+  edital" no bloco livre, botão do caso que não acha a parte, texto em cinza-claro, 58 anteriores e links de outro tópico.
+- Regressões: rolagem 17 de 17, busca e atualização certas; marca-texto sem nenhuma palavra errada com posição, em 286.266 palavras.
+  Testes antigos, com as falhas esperadas:
+  - v69: 20 de 22 (a versão e o aviso);
+  - v57: para ao contar 40 roteiros (ele só conhece os 21 dele); numa cópia sem o módulo novo, 26 de 32 (versão, aviso, o
+    formato antigo dos links, desde a v60, e as 315 linhas no lugar de 320);
+  - v56: 16 de 20 (versão, aviso, 315 caixas e 5 manhãs na semana 17, no lugar de 6);
+  - v54: 14 de 18 (as mesmas da v69).
+  - Nenhum perfil do Edge sobrou; pastas `scoped_dir` em %TEMP%: 8.
+
+## Lições
+- O conferidor de cartões da v49 compara os cartões com os da v48: tirar linhas pede o mesmo pré-processamento dos dois lados
+  (`v70/_sem_ext6.js`, como o `v60/_sem_qc.js`).
+- Dois dias com o mesmo horário (segunda e quarta, 17h45–19h20) enganam quem casa o passo a passo só pelo horário: o
+  conferidor lê o dia no título de cada passo a passo.
+- Título de tópico tirado de `topicos.json` vem cortado em 80 caracteres: o nome curto do assunto sai do `<summary>` do tópico.
+- Escorregões de procedimento: `v70/_topicos.js` foi derivado com `sed` (refeito com Write) e duas linhas do `conferir70.js`
+  foram trocadas com `node -e` — contra a regra de escrever com Write/Edit os scripts com expressão regular.
+
+## Para a v71 (semanas 18 a 22)
+- Mesmo gerador; perguntas novas para os assuntos das semanas 18 a 22 que ainda não têm (Civil inteiro, DPT especiais, PJe e
+  Protocolos, DPC, DA, Const, DH, PT, leg-outros).
+- Manhãs: `v70/manhas.json` já distribui as seis semanas. Na semana 22, a distribuição cai nos assuntos de peso menor (sobras da
+  cota): decidir se a semana da prova fica com os de mais peso.
+- Revisão final (21 e 22), caso extra das sextas 19 a 21, semana 22 (simulado de quinta, sexta leve, véspera).
+
+---
+
+# Retomada — estado em 2026-12-15, v69 commitada, v70 pronta (ler primeiro depois de compactar a conversa)
 
 ## COMO RETOMAR (fazer nesta ordem)
 
-1. Ler esta seção inteira, o **Adendo 64** (v69, links do QConcursos de Raciocínio Lógico-Matemático, com Matemática;
+1. Ler esta seção inteira, o **Adendo 65** (v70, roteiro em todos os blocos da semana 17, 59 perguntas-chave novas e
+   sábado de manhã livre no modo de 8 horas; o que fica para a v71), o **Adendo 64** (v69, links do QConcursos de Raciocínio Lógico-Matemático, com Matemática;
    o roteiro da semana 15 ganhou link), o **Adendo 63** (v68, links do QConcursos de Língua Portuguesa, com Redação Oficial como
    disciplina própria; o estrago com número que existe), o **Adendo 62** (v67, links do QConcursos de Noções de Informática; assunto geral × subassuntos
    decidido pela contagem no site; um link por tópico; os roteiros das semanas 15 e 16), o **Adendo 61** (v66, links do QConcursos de Direitos Humanos; a árvore lida pelo campo
@@ -7647,7 +7754,7 @@ a disciplina inteira. Agora cada um traz os assuntos do título:
    scratchpad entre sessões; e de novo entre 16 e 17/11, a 5ª vez; em 25/11 a 7ª, em 26–27/11 a 8ª, em 01/12 a 9ª e a 10ª, em 02/12 a 11ª e a 12ª, em 05/12 a 13ª, em 07/12 a 14ª, no meio do trabalho — ela apaga o que tem data de mais de ~7 dias,
    ver o Adendo 53), restaurar antes (`robocopy
    <ferramentas-scratchpad> <scratchpad> /E /XO` **e depois pôr a data de hoje nos arquivos**, Adendo 53) e provar com `bash
-   v69/montar.sh` + `cmp v69/ensaio.html <worktree>/index.html` (a v69 parte de `bak_2210/index_v68.html`; `notas_stf.js`
+   v70/montar.sh` + `cmp v70/ensaio.html <worktree>/index.html` (a v70 parte de `bak_2210/index_v69.html`; `notas_stf.js`
    já tem os avisos da v53 — para remontar a v52, voltar `v53/notas_stf_v52.js`; `v49/gerar_cartoes.js` já tem o "Como"
    da v54 — o de antes está em `v54/bak_v49/`). O plano
    aprovado em 22/10 estava em
@@ -7655,7 +7762,7 @@ a disciplina inteira. Agora cada um traz os assuntos do título:
    (desde 26/11 ele guarda o plano da v56); o do edital está resumido no Adendo 26.
 2. Conferir o estado real antes de mexer em qualquer coisa:
    - `git status --short` e `git log --oneline -3` no worktree (em 16/11:
-     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v69 pronta, esperando o commit do usuário; último commit `e8daa7e` (Adendo 63 = v68), publicado pelo PR #64, `974d5b3`; antes, `bf72292` (Adendo 62 = v67), PR #63, `388e2c7`; antes, `d0e1f94` (Adendo 61 = v66), PR #62, `486b0a4`; antes, `464a16d` (Adendo 60 = v65), PR #61, `031b0ce`; antes, `9157dc6` (Adendo 59 = v64), PR #60, `e80754c`; antes, `f52ea1a` (Adendo 58 = v63), PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
+     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v70 pronta, esperando o commit do usuário; último commit `195418b` (Adendo 64 = v69; a mensagem saiu "dendo 64"), enviado ao GitHub em 14/12, PR ainda não aceito em 15/12 (`origin/main` no PR #64); antes, `e8daa7e` (Adendo 63 = v68), publicado pelo PR #64, `974d5b3`; antes, `bf72292` (Adendo 62 = v67), PR #63, `388e2c7`; antes, `d0e1f94` (Adendo 61 = v66), PR #62, `486b0a4`; antes, `464a16d` (Adendo 60 = v65), PR #61, `031b0ce`; antes, `9157dc6` (Adendo 59 = v64), PR #60, `e80754c`; antes, `f52ea1a` (Adendo 58 = v63), PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
      pelo PR #51, `d4828cf`; antes, `0a5eb66` (Adendo 49 = v54), PR #50, `9c91db0`; antes, `2834d33` (Adendo 48 = v53), PR #49, `e92580a`; antes, `543e186` (Adendo 47 = v52), PR #48, `b8e876f`; antes, `ce0053c` (Adendo 46 = v51), PR #47, `3726087`; antes, `b3d1463` (Adendo 45 = v50), PR #46, `8055fd8`; antes, `48c42ef` (a v48 e a v49 juntas), PR #45, `cd842c4`; antes,
      `cd67ddd`, Adendo 42 = v47, publicada pelo PR #44, `b0a1958`);
    - `git fetch origin` e `git log --oneline -3 origin/main` (em 24/11 o
@@ -7669,13 +7776,14 @@ a disciplina inteira. Agora cada um traz os assuntos do título:
    - `node versao.js INDEX SW` no scratchpad (meta `versao-app` = `CACHE`).
 3. Ver se o usuário já respondeu às decisões pendentes (abaixo e no Adendo
    32). Não aplicar nenhuma delas sem a resposta.
-4. **Próximo passo: esperar o commit e o PR da v69** (Adendo 64, links do QConcursos de Raciocínio Lógico-Matemático). A v69
-   está no worktree (`index.html` = `v69/ensaio.html`, `sw.js` = `v69/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no
-   `index.html` antes do commit, e conferir `git log` antes de começar qualquer versão nova.** Depois do commit e do PR:
-   `git fetch` e `--ff-only` na pasta principal, guardar `bak_2210/index_v69.html` (cópia do worktree, CRLF) e `sw_v69.js`.
-   Em seguida, **Legislação**, no modelo da v69, e **a 2ª entrega dos roteiros (semanas 17 a 22, antes de 21/12)**, com
-   `v57/_qc_links.js` lendo o índice publicado mais novo: `scratchpad/v57/PLANO.md` e Adendo 52. O prazo dos roteiros é o
-   mais apertado: a semana 17 começa em 21/12.
+4. **Próximo passo: esperar o commit e o PR da v70** (Adendo 65, roteiros da semana 17 e sábado de manhã livre). A v70
+   está no worktree (`index.html` = `v70/ensaio.html`, `sw.js` = `v70/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no
+   `index.html` antes do commit, e conferir `git log` antes de começar qualquer versão nova.** Depois do commit e do PR (e do
+   PR da v69, que ainda não tinha sido aceito em 15/12): `git fetch` e `--ff-only` na pasta principal, guardar
+   `bak_2210/index_v70.html` (cópia do worktree) e `sw_v70.js`.
+   Em seguida, **a v71: roteiros das semanas 18 a 22, antes de 28/12** (a semana 18 começa nessa segunda), no modelo da v70
+   (`v70/blocos70.js`, `gera70.js`, `roteiro_rec.js`, `conferir70.js`, `conferir_perg.js`; a lista do que falta está no
+   fim do Adendo 65), com perguntas novas para os assuntos dessas semanas. Depois, **Legislação** (links do QConcursos).
    **Onde paramos (pedido do usuário em 25/11: "Guarde onde parou para voltarmos mais tarde"):** antes da v55, a v54 tinha
    sido publicada e não havia promessa de conteúdo pendente. Para voltar, perguntar ao usuário qual destas quer, sem
    prioridade: a leitura item a item das outras disciplinas (Civil, Processo do Trabalho e Processo Civil já foram — o
@@ -7756,7 +7864,7 @@ a disciplina inteira. Agora cada um traz os assuntos do título:
      `patch_matriz_v3X.js`, DONO no `gerar_lei_seca.js` quando a linha ligar
      dois tópicos, `aplicar_v3X.js A|B`, `montar.sh`, `aviso.js` com
      `conferir_aviso.js`; o aviso aberto esperado passa a ser o de
-     "14/12/2026 — links do QConcursos de Raciocínio Lógico-Matemático", com "Avisos anteriores" em 58;
+     "15/12/2026 — roteiro em todos os blocos da semana 17 e sábado de manhã livre", com "Avisos anteriores" em 59;
    - **núcleo (regra da v38, Adendo 33):** refazer o levantamento sobre o
      ensaio (`node v36/gerar_aud_nucleo.js` e `node v36/aud_nucleo.js ENSAIO
      --json v3X/aud_nucleo.json`); em `nucleo_v3X.js` (cópia de
@@ -7797,7 +7905,19 @@ a disciplina inteira. Agora cada um traz os assuntos do título:
 
 ## TRABALHO EM ANDAMENTO (atualizar ao fim de cada etapa)
 
-### v69 — links do QConcursos de Raciocínio Lógico-Matemático com os assuntos do título — PRONTA em 14/12/2026, esperando o commit (Adendo 64)
+### v70 — roteiro em todos os blocos da semana 17 e sábado de manhã livre — PRONTA em 15/12/2026, esperando o commit (Adendo 65)
+
+- **Estado:** `index.html` e `sw.js` do worktree = `v70/ensaio.html` e `v70/ensaio_sw.js` (`cmp`); cache
+  `autos-do-estudo-v70`. Entrada: `bak_2210/index_v69.html` (a v69 commitada).
+- **Ferramentas:** `v70/PLANO.md`; `perg/*.js` (59 perguntas novas) + `conferir_perg.js` (`--estragar 1..5`), `_lidas.js` →
+  `lidas.json`; `_topicos.js` → `topicos.json`; `manhas.js` → `manhas.json` (as manhãs das seis semanas); `blocos70.js` →
+  `gera70.js` → `dados70.js` e `roteiros70.json`; `roteiro_rec.js` (o módulo); `textos70.js` (trocas, sábado livre);
+  `aviso.js`, `aplicar_v70.js`, `montar.sh`; `conferir70.js` (`--estragar 1..8`), `conferir_aviso.js`, `_sem_ext6.js`,
+  `conferir_tudo.sh`; `_sonda.js` (fotos de um roteiro), `_gera_teste.js` + `_teste_corpo.js` → `teste_v70.js`, `neg_tela.js`
+  (1..8), `final.sh`, `_fecha_adendo.js`, `_handoff.js`, `_memoria.js`.
+- **Ordem para remontar:** `bash v70/montar.sh`; `bash v70/final.sh`.
+
+### v69 — links do QConcursos de Raciocínio Lógico-Matemático com os assuntos do título — COMMITADA em 14/12/2026 (`195418b`), enviada; PR ainda não aceito em 15/12 (Adendo 64)
 
 - **Estado:** `index.html` e `sw.js` do worktree = `v69/ensaio.html` e `v69/ensaio_sw.js` (`cmp`); cache
   `autos-do-estudo-v69`. Entrada: `bak_2210/index_v68.html` (a v68 publicada).
