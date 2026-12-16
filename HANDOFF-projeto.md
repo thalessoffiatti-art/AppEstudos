@@ -7710,11 +7710,127 @@ e outros; 400 entradas contra 467 na cópia): restaurados com robocopy `/XO /XN 
 
 ---
 
-# Retomada — estado em 2026-12-15, v69 commitada, v70 pronta (ler primeiro depois de compactar a conversa)
+# Adendo 66 — 2026-12-16 (roteiro em todos os blocos das semanas 18 a 22, v71)
+
+**Pedido do usuário (15/12, depois da v70):** "Pode prosseguir. Aceito sua proposição sobre os assuntos de mais peso. Ao final,
+deixe pendente o seguinte: revisar a legislação, pois a Constituição foi atualizada recentemente, inclusive com nova regra e
+limitação semanal de jornada com aplicação escalonada em 2026 e 2027. Este último adendo (sobre a revisão da legislação e
+constituição) deve ficar para a próxima versão após esta que iniciaremos agora."
+- "Assuntos de mais peso": as manhãs da semana 22 (segunda a quarta, modo de 8 horas) com os 3 assuntos de mais peso de cada
+  disciplina, no lugar das sobras da cota de `v70/manhas.json`.
+- **A revisão da legislação fica para a v72** (registrada na Retomada, item 4, e na memória).
+
+**Antes da v71:** v69 e v70 publicadas em 15/12 (PR #65, `8c5de26`; PR #66, `0c016a4`); pasta principal em ff no `0c016a4`;
+`bak_2210/index_v70.html` e `sw_v70.js` guardados (iguais ao worktree). O scratchpad tinha perdido de novo arquivos antigos
+(401 entradas contra 469 na cópia): restaurado com robocopy `/XO /XN /XC` e com a data de hoje em 4.659 arquivos. A sessão foi
+interrompida uma vez pelo limite de uso (16/12); o estado estava no `v71/PLANO.md` e na cópia.
+
+## O que entrou
+- **Roteiro nas 93 linhas das semanas 18 a 22** (112 com as 19 da semana 17): `v71/blocos71.js` → `v71/gera71.js` (cópia
+  estendida do `gera70.js`) → `dados71.js`, que substitui inteira a linha `ROTEIROS_REC` da v70. Tipos, nas 112: P18 (42), manhãs por
+  incidência (18), revisão final (17), estudos de caso (6), lei seca (5), marcações e caderno (5), prova de sábado (5), P17 (4),
+  caso extra (3), teoria e questões (2), enunciados (2), simulado final, sexta leve e véspera.
+  - **Semanas 18 a 20:** os assuntos de cada dia na ordem, quantas questões em cada um e as perguntas-chave. O "Tempo
+    reservado" do cartão se reparte pelas sessões, da primeira em diante; sessão que fica com menos de 15 min livres vira
+    leitura inteira (o passo a passo alternativo diz isso). As perguntas "de hoje" de uma sessão vão para o fim da fila na
+    sessão seguinte do mesmo bloco. Civil da semana 18: teoria (contratos em espécie; responsabilidade civil e empresa, dois
+    tópicos no mesmo dia) com o núcleo do cartão; na segunda, a leitura estimada (38 min) passa dos 36 do passo, e o roteiro
+    manda parar no timer e usar o "Parei aqui". DT segue o P17 (semana 20 com o Tempo reservado ocupando a segunda inteira).
+    Lei seca de quinta em duas horas nas semanas 19 a 21 (7 quadros por hora, com a pausa). Enunciados da semana 18: primeiro
+    os que faltaram de Processo do Trabalho na sexta, 25/12.
+  - **Caso extra (sexta das semanas 19 a 21, modo de 8 horas):** refazer, sem consulta, o caso do recesso de nota mais baixa
+    que ainda não foi refeito (P11 e P12, como manda a seção 3 quando falta enunciado), com botões para a caixa de casos de
+    cada semana; depois, o ditado dos enunciados de prioridade 1 (semana 19: Administrativo, Constitucional e Processo Civil;
+    20: Processo do Trabalho; 21: Direito do Trabalho).
+  - **Revisão final (semanas 21 e 22, blocos de disciplina):** preparar; [s22-dpt: enunciados de prioridade 1, 25 min];
+    perguntas-chave (20%, em rodízio pelos assuntos de mais peso da disciplina, continuando da semana 21 na 22); as erradas
+    (cerca de 55% do resto: link `disciplina:|errei` do QConcursos, `my_questions=wrong`, e o "Refazer meus erros" do banco
+    como reserva; Legislação só pelo banco); os assuntos marcados "fraco" (Esconder marcações + 3 questões); fechar.
+  - **Semana 22:** manhãs com os 3 de mais peso; simulado final de quinta (Simuladão de 60 questões na página 05, caso C22c,
+    correção P14 e autocorreção P12 até as 19h45); sexta leve; véspera (documento, cartão informativo, trajeto).
+  - **Divergência registrada no aviso:** a grade da semana 22 diz "correção até as 19h15"; o espelho do C22c manda abrir às
+    19h15, na autocorreção. O roteiro segue o espelho: autocorreção das 19h15 às 19h45, como nos sábados.
+- **Semana 17 (corrigida):** em s17-dh (terça), s17-pt (terça e quinta) e s17-dpc (quarta) as perguntas-chave acabavam antes do
+  passo (até 10 min sem tarefa). Desde a v71, quando todas cabem com folga, o passo tem o tempo delas (no mínimo 3 min) e o resto
+  vira questões. As perguntas e a ordem são as mesmas; os outros 16 roteiros da semana 17 saem iguais aos da v70.
+- **197 perguntas-chave novas** (`v71/perg/*.js`) em 36 tópicos que não tinham: Português 36, Direitos Humanos 27, Processo do
+  Trabalho 16, Civil 55, Constitucional 11, Administrativo 14, Processo Civil 32 e Resolução CNJ 400 (leg-outros) 6. 126
+  provadas na lei, súmula ou tese da base (331 provas); 71 só no material, lidas contra o tópico (`v71/lidas.json`).
+- **Tópicos sem link do QConcursos** (dpt-protocolos, leg-trt4, leg-conduta, leg-outros): o assunto diz "O QConcursos não
+  separa este assunto: as questões são as do banco do aplicativo", e a cota não passa das questões do banco. Lei 11.416 na
+  quinta da semana 20 (Administrativo): peso 2 e teto de 4 questões, só as do banco com o assunto "Carreiras do Judiciário —
+  Lei 11.416/2006".
+- **Módulo** (`v71/roteiro_rec.js`, substitui inteiro o da v70): o link das erradas (`data-qc-erradas`, montado com o
+  `urlQcDe` do app, entra como item da linha de botões); o botão "Casos da semana N" (`data-caso-abre="N|"`, só a caixa); os
+  botões de caso passam pelo `navegar` (o "Voltar" traz de volta ao roteiro).
+- **Texto:** P18 ("O mesmo vale para as semanas 18 a 22…"). **Aviso no 03.1** (16/12/2026); o da v70 é o primeiro dos 60
+  anteriores.
+- **Tamanho:** `ROTEIROS_REC` foi de 178 mil para 1,57 milhão de caracteres; o `index.html`, de 8,34 MB para 9,80 MB. Antes de
+  limitar as perguntas guardadas da revisão final ao dobro das de hoje, eram 1,9 milhão (até 104 perguntas por sessão).
+- **Não mudou:** os horários, os cartões das 22 semanas, o CRONOGRAMA, as revisões, os casos, as questões, os quadros
+  (pipeline da lei seca igual) e as chaves `trt4:`.
+
+## Conferência
+- `bash v71/montar.sh`: perguntas conferidas, manhãs, roteiros gerados, semana 17 comparada com a v70 (`_cmp17.js`: 3
+  diferentes, os esperados), `aplicar_v71.js` (dados e módulo inteiros, 1 texto, aviso; desfeito tudo, o arquivo é o da v70),
+  versão 71, pipeline da lei seca igual, sintaxe.
+- `v71/conferir71.js` (segundo leitor, só o ensaio e a v70), 5.403 conferências: as 112 linhas e só elas; passos contínuos
+  cobrindo cada horário; as datas de cada semana; todos os links (inclusive erradas, banco, página e caixa de casos); as
+  perguntas letra por letra; a carga (as de hoje cabem, a primeira guardada não, e o passo não sobra); as manhãs sem o assunto
+  da tarde (semanas 17 a 20) e sem a frase nas semanas 21 e 22; a semana 17 igual à da v70 fora os três; CRONOGRAMA igual.
+  10 estragos acusados.
+- `v71/conferir_aviso.js`: 24 de 24 afirmações (inclusive as manhãs da semana 22 recalculadas pelos pesos e "o que não muda").
+- `v71/final.sh` (uma bateria só): `conferir_tudo.sh` com os 41 conferidores em exit 0 (`aviso_v71`, `roteiros_v71` e
+  `perg_v71` novos; saíram `aviso_v70` e `roteiros_v70`; `perg_v70`, `qc_v69`, `secao6_v56` e `grade_v52` continuam).
+  Estragos: 10 do `conferir71.js` e 5 do `conferir_perg.js`, cada um acusado pela conferência certa.
+- `teste_v71.js`, 29 de 29 (Edge, relógio fixado; carga da página 860 ms):
+  - v70 → v71 com as chaves `trt4:` idênticas;
+  - 112 roteiros nas semanas 17 a 22, um em cada linha, fechados e sem corpo; os 21 das semanas 15 e 16 continuam;
+  - segunda, 28/12: destaque; links de `QC_TOPICO`; as 4 provas a pular; Português de quinta só com regência e crase;
+    abrir roteiros e perguntas não grava nada;
+  - sexta, 08/01 (modo de 8 horas): caso extra em destaque, botões das caixas das semanas 17 a 19, a caixa no alto da tela e
+    o Voltar de volta ao roteiro; "Abrir o enunciado C20a" no cartão da semana 20;
+  - revisão final: link das erradas da disciplina (`my_questions=wrong`, só FCC), Legislação só pelo banco, "Refazer meus
+    erros" abre a página 05;
+  - quinta, 28/01: simulado final em destaque, 13h15 a 19h45, e o botão da página 05 com o Simuladão;
+  - os 93 roteiros das semanas 18 a 22 abertos: todo link existe, 16 links de erradas; contraste mínimo 4,93:1 em
+    12.650 trechos; 375, 820 e 1280 px sem vazar e com alvos de 44 px no toque;
+  - P18; aviso (6 itens, 60 anteriores); console limpo.
+- Estragos de tela, 8 de 8 acusados: módulo novo desligado, erradas sem o filtro, botão da caixa de casos que não acha a
+  caixa, botões de caso sem o Voltar, texto em cinza-claro, 59 anteriores, botão do simulado para página inexistente (o teste
+  quebrava nesse caso; agora acusa) e links de outro tópico.
+- Regressões: rolagem 17 de 17, busca e atualização certas; marca-texto sem nenhuma palavra errada com posição, em 286.266 palavras.
+  Testes antigos, com as falhas esperadas:
+  - v70: 25 de 28 (a versão, os 19 roteiros só na semana 17 e o aviso);
+  - v69: 20 de 22 (a versão e o aviso);
+  - v57, numa cópia sem o módulo novo: 26 de 32, as mesmas 6 falhas de quando rodou sobre a v70;
+  - v56: 16 de 20 e v54: 14 de 18, como sobre a v70.
+  - Nenhum perfil do Edge sobrou; pastas `scoped_dir` em %TEMP%: 9 (eram 9 antes da bateria).
+
+## Lições
+- Link dentro de um `<span>` numa linha flex não ganha a altura mínima de toque (`.btn{min-height:44px}` não vale em elemento
+  em linha): a 820 px o link das erradas tinha 29 px. O módulo troca o marcador pelo link (`outerHTML`).
+- O evento `toggle` do `<details>` é assíncrono: abrir e ler o corpo na mesma chamada acha o corpo vazio (o teste espera).
+- As perguntas-chave que acabavam antes do passo vinham desde a v70: o conferidor novo acusa sobra de mais de 1 min.
+- Lista inteira de perguntas guardadas em cada sessão da revisão final quase dobrou o tamanho do arquivo: limitar ao que a
+  sessão pode usar.
+
+## Para a v72 (pedido do usuário em 15/12)
+- **Revisar a legislação**: a Constituição foi atualizada (EC 141/2026, jornada com limite semanal e aplicação escalonada em
+  2026 e 2027). Abrir o quadro de emendas do Planalto (pelo navegador) e as leis do ano antes. Observado na v70/v71: a base
+  `leis/cf.json` traz o art. 37, XVI, "b" como "a de um cargo de professor com outro de qualquer natureza" — conferir que
+  emenda mudou e se o material acompanha (as perguntas evitaram esse ponto).
+- Depois, **Legislação** (links do QConcursos).
+- Oferta pendente: o cinza das notas `.lei-nota` (3,47:1 em 149 notas).
+
+---
+
+# Retomada — estado em 2026-12-16, v70 publicada, v71 pronta (ler primeiro depois de compactar a conversa)
 
 ## COMO RETOMAR (fazer nesta ordem)
 
-1. Ler esta seção inteira, o **Adendo 65** (v70, roteiro em todos os blocos da semana 17, 59 perguntas-chave novas e
+1. Ler esta seção inteira, o **Adendo 66** (v71, roteiro em todos os blocos das semanas 18 a 22, 197 perguntas-chave
+   novas, revisão final nas semanas 21 e 22; o que fica para a v72), o **Adendo 65** (v70, roteiro em todos os blocos da semana 17, 59 perguntas-chave novas e
    sábado de manhã livre no modo de 8 horas; o que fica para a v71), o **Adendo 64** (v69, links do QConcursos de Raciocínio Lógico-Matemático, com Matemática;
    o roteiro da semana 15 ganhou link), o **Adendo 63** (v68, links do QConcursos de Língua Portuguesa, com Redação Oficial como
    disciplina própria; o estrago com número que existe), o **Adendo 62** (v67, links do QConcursos de Noções de Informática; assunto geral × subassuntos
@@ -7754,7 +7870,7 @@ e outros; 400 entradas contra 467 na cópia): restaurados com robocopy `/XO /XN 
    scratchpad entre sessões; e de novo entre 16 e 17/11, a 5ª vez; em 25/11 a 7ª, em 26–27/11 a 8ª, em 01/12 a 9ª e a 10ª, em 02/12 a 11ª e a 12ª, em 05/12 a 13ª, em 07/12 a 14ª, no meio do trabalho — ela apaga o que tem data de mais de ~7 dias,
    ver o Adendo 53), restaurar antes (`robocopy
    <ferramentas-scratchpad> <scratchpad> /E /XO` **e depois pôr a data de hoje nos arquivos**, Adendo 53) e provar com `bash
-   v70/montar.sh` + `cmp v70/ensaio.html <worktree>/index.html` (a v70 parte de `bak_2210/index_v69.html`; `notas_stf.js`
+   v71/montar.sh` + `cmp v71/ensaio.html <worktree>/index.html` (a v71 parte de `bak_2210/index_v70.html`; `notas_stf.js`
    já tem os avisos da v53 — para remontar a v52, voltar `v53/notas_stf_v52.js`; `v49/gerar_cartoes.js` já tem o "Como"
    da v54 — o de antes está em `v54/bak_v49/`). O plano
    aprovado em 22/10 estava em
@@ -7762,7 +7878,7 @@ e outros; 400 entradas contra 467 na cópia): restaurados com robocopy `/XO /XN 
    (desde 26/11 ele guarda o plano da v56); o do edital está resumido no Adendo 26.
 2. Conferir o estado real antes de mexer em qualquer coisa:
    - `git status --short` e `git log --oneline -3` no worktree (em 16/11:
-     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v70 pronta, esperando o commit do usuário; último commit `195418b` (Adendo 64 = v69; a mensagem saiu "dendo 64"), enviado ao GitHub em 14/12, PR ainda não aceito em 15/12 (`origin/main` no PR #64); antes, `e8daa7e` (Adendo 63 = v68), publicado pelo PR #64, `974d5b3`; antes, `bf72292` (Adendo 62 = v67), PR #63, `388e2c7`; antes, `d0e1f94` (Adendo 61 = v66), PR #62, `486b0a4`; antes, `464a16d` (Adendo 60 = v65), PR #61, `031b0ce`; antes, `9157dc6` (Adendo 59 = v64), PR #60, `e80754c`; antes, `f52ea1a` (Adendo 58 = v63), PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
+     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v71 pronta, esperando o commit do usuário; último commit `641a273` (Adendo 65 = v70), publicado pelo PR #66, `0c016a4`; antes, `195418b` (Adendo 64 = v69; a mensagem saiu "dendo 64"), publicado pelo PR #65, `8c5de26`; antes, `e8daa7e` (Adendo 63 = v68), publicado pelo PR #64, `974d5b3`; antes, `bf72292` (Adendo 62 = v67), PR #63, `388e2c7`; antes, `d0e1f94` (Adendo 61 = v66), PR #62, `486b0a4`; antes, `464a16d` (Adendo 60 = v65), PR #61, `031b0ce`; antes, `9157dc6` (Adendo 59 = v64), PR #60, `e80754c`; antes, `f52ea1a` (Adendo 58 = v63), PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
      pelo PR #51, `d4828cf`; antes, `0a5eb66` (Adendo 49 = v54), PR #50, `9c91db0`; antes, `2834d33` (Adendo 48 = v53), PR #49, `e92580a`; antes, `543e186` (Adendo 47 = v52), PR #48, `b8e876f`; antes, `ce0053c` (Adendo 46 = v51), PR #47, `3726087`; antes, `b3d1463` (Adendo 45 = v50), PR #46, `8055fd8`; antes, `48c42ef` (a v48 e a v49 juntas), PR #45, `cd842c4`; antes,
      `cd67ddd`, Adendo 42 = v47, publicada pelo PR #44, `b0a1958`);
    - `git fetch origin` e `git log --oneline -3 origin/main` (em 24/11 o
@@ -7776,14 +7892,15 @@ e outros; 400 entradas contra 467 na cópia): restaurados com robocopy `/XO /XN 
    - `node versao.js INDEX SW` no scratchpad (meta `versao-app` = `CACHE`).
 3. Ver se o usuário já respondeu às decisões pendentes (abaixo e no Adendo
    32). Não aplicar nenhuma delas sem a resposta.
-4. **Próximo passo: esperar o commit e o PR da v70** (Adendo 65, roteiros da semana 17 e sábado de manhã livre). A v70
-   está no worktree (`index.html` = `v70/ensaio.html`, `sw.js` = `v70/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no
-   `index.html` antes do commit, e conferir `git log` antes de começar qualquer versão nova.** Depois do commit e do PR (e do
-   PR da v69, que ainda não tinha sido aceito em 15/12): `git fetch` e `--ff-only` na pasta principal, guardar
-   `bak_2210/index_v70.html` (cópia do worktree) e `sw_v70.js`.
-   Em seguida, **a v71: roteiros das semanas 18 a 22, antes de 28/12** (a semana 18 começa nessa segunda), no modelo da v70
-   (`v70/blocos70.js`, `gera70.js`, `roteiro_rec.js`, `conferir70.js`, `conferir_perg.js`; a lista do que falta está no
-   fim do Adendo 65), com perguntas novas para os assuntos dessas semanas. Depois, **Legislação** (links do QConcursos).
+4. **Próximo passo: esperar o commit e o PR da v71** (Adendo 66, roteiros das semanas 18 a 22). A v71 está no worktree
+   (`index.html` = `v71/ensaio.html`, `sw.js` = `v71/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no `index.html`
+   antes do commit, e conferir `git log` antes de começar qualquer versão nova.** Depois do commit e do PR: `git fetch` e
+   `--ff-only` na pasta principal, guardar `bak_2210/index_v71.html` (cópia do worktree) e `sw_v71.js`.
+   **Em seguida, a v72 (pedido do usuário em 15/12, para a versão seguinte à v71): revisar a legislação, porque a
+   Constituição foi atualizada recentemente, inclusive com a nova regra e o limite semanal de jornada, de aplicação
+   escalonada em 2026 e 2027 (EC 141/2026).** Abrir antes o quadro de emendas do Planalto (pelo navegador) e as leis do ano;
+   conferir o art. 37, XVI, "b" da base `leis/cf.json` ("um cargo de professor com outro de qualquer natureza") e se o
+   material acompanha. Depois, **Legislação** (links do QConcursos). **Conferir `git log` antes de instalar.**
    **Onde paramos (pedido do usuário em 25/11: "Guarde onde parou para voltarmos mais tarde"):** antes da v55, a v54 tinha
    sido publicada e não havia promessa de conteúdo pendente. Para voltar, perguntar ao usuário qual destas quer, sem
    prioridade: a leitura item a item das outras disciplinas (Civil, Processo do Trabalho e Processo Civil já foram — o
@@ -7864,7 +7981,7 @@ e outros; 400 entradas contra 467 na cópia): restaurados com robocopy `/XO /XN 
      `patch_matriz_v3X.js`, DONO no `gerar_lei_seca.js` quando a linha ligar
      dois tópicos, `aplicar_v3X.js A|B`, `montar.sh`, `aviso.js` com
      `conferir_aviso.js`; o aviso aberto esperado passa a ser o de
-     "15/12/2026 — roteiro em todos os blocos da semana 17 e sábado de manhã livre", com "Avisos anteriores" em 59;
+     "16/12/2026 — roteiro em todos os blocos das semanas 18 a 22", com "Avisos anteriores" em 60;
    - **núcleo (regra da v38, Adendo 33):** refazer o levantamento sobre o
      ensaio (`node v36/gerar_aud_nucleo.js` e `node v36/aud_nucleo.js ENSAIO
      --json v3X/aud_nucleo.json`); em `nucleo_v3X.js` (cópia de
@@ -7905,7 +8022,19 @@ e outros; 400 entradas contra 467 na cópia): restaurados com robocopy `/XO /XN 
 
 ## TRABALHO EM ANDAMENTO (atualizar ao fim de cada etapa)
 
-### v70 — roteiro em todos os blocos da semana 17 e sábado de manhã livre — PRONTA em 15/12/2026, esperando o commit (Adendo 65)
+### v71 — roteiro em todos os blocos das semanas 18 a 22 — PRONTA em 16/12/2026, esperando o commit (Adendo 66)
+
+- **Estado:** `index.html` e `sw.js` do worktree = `v71/ensaio.html` e `v71/ensaio_sw.js` (`cmp`); cache
+  `autos-do-estudo-v71`. Entrada: `bak_2210/index_v70.html` (a v70 publicada).
+- **Ferramentas:** `v71/PLANO.md`; `perg/*.js` (197 perguntas novas) + `conferir_perg.js` (`--estragar 1..5`), `_lidas.js` →
+  `lidas.json`; `manhas.js` → `manhas.json` (semana 22 com os 3 de mais peso); `blocos71.js` → `gera71.js` → `dados71.js` e
+  `roteiros71.json`; `_cmp17.js` (semana 17 × v70); `_sobra.js` (perguntas que acabam antes do passo); `_linha.js` (linha da
+  seção 6); `roteiro_rec.js` (o módulo); `textos71.js`, `aviso.js`, `aplicar_v71.js`, `montar.sh`; `conferir71.js`
+  (`--estragar 1..10`), `conferir_aviso.js`, `conferir_tudo.sh`; `_gera_teste.js` + `_teste_corpo.js` → `teste_v71.js`,
+  `neg_tela.js` (1..8), `final.sh`, `_fecha_adendo.js`, `_handoff.js`, `_memoria.js`.
+- **Ordem para remontar:** `bash v71/montar.sh`; `bash v71/final.sh`.
+
+### v70 — roteiro em todos os blocos da semana 17 e sábado de manhã livre — PUBLICADA em 15/12/2026 pelo PR #66 (`0c016a4`; commit `641a273`) (Adendo 65)
 
 - **Estado:** `index.html` e `sw.js` do worktree = `v70/ensaio.html` e `v70/ensaio_sw.js` (`cmp`); cache
   `autos-do-estudo-v70`. Entrada: `bak_2210/index_v69.html` (a v69 commitada).
@@ -7917,7 +8046,7 @@ e outros; 400 entradas contra 467 na cópia): restaurados com robocopy `/XO /XN 
   (1..8), `final.sh`, `_fecha_adendo.js`, `_handoff.js`, `_memoria.js`.
 - **Ordem para remontar:** `bash v70/montar.sh`; `bash v70/final.sh`.
 
-### v69 — links do QConcursos de Raciocínio Lógico-Matemático com os assuntos do título — COMMITADA em 14/12/2026 (`195418b`), enviada; PR ainda não aceito em 15/12 (Adendo 64)
+### v69 — links do QConcursos de Raciocínio Lógico-Matemático com os assuntos do título — PUBLICADA em 15/12/2026 pelo PR #65 (`8c5de26`; commit `195418b`) (Adendo 64)
 
 - **Estado:** `index.html` e `sw.js` do worktree = `v69/ensaio.html` e `v69/ensaio_sw.js` (`cmp`); cache
   `autos-do-estudo-v69`. Entrada: `bak_2210/index_v68.html` (a v68 publicada).
