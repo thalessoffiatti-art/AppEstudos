@@ -7825,11 +7825,129 @@ interrompida uma vez pelo limite de uso (16/12); o estado estava no `v71/PLANO.m
 
 ---
 
-# Retomada — estado em 2026-12-16, v70 publicada, v71 pronta (ler primeiro depois de compactar a conversa)
+# Adendo 67 — 2026-12-16 (revisão da legislação: EC 142 e 143/2026, Lei 15.579/2026, CPC 1.041/1.042 e Regimento até a RA 48/2026, v72)
+
+**Origem.** Pedido do usuário em 15/12, para a versão seguinte à v71: "revisar a legislação, pois a Constituição foi
+atualizada recentemente, inclusive com nova regra e limitação semanal de jornada com aplicação escalonada em 2026 e 2027".
+Em 16/12 o usuário commitou e publicou a v71 (`07059be`, PR #67, `de7247c`; o site serve `autos-do-estudo-v71`) e disse
+"Pode prosseguir com a v72". Raiz em ff no PR #67; `bak_2210/index_v71.html` e `sw_v71.js` guardados (cópia do worktree,
+`cmp` com `v71/ensaio.html` e `v71/ensaio_sw.js`).
+
+**O que já estava.** A EC 141/2026 (jornada de 40 horas com transição e 2 dias de repouso) entrou na v45, em 16/11 (Adendo
+40); a EC 138/2025 (art. 37, XVI, "b": professor com outro cargo de qualquer natureza), antes disso, com nota no texto e na
+questão CO26. Em 16/12/2026 começaram a valer o inciso XV novo (art. 10, I, da emenda) e as 42 horas (art. 6º, I): a nota do
+art. 7º nos quadros dizia "até lá vale a redação anterior … que a página do Planalto ainda mostra" e foi reescrita.
+
+**O que havia de novo (conferido no navegador embutido em 16/12).**
+- Quadro de emendas do Planalto: **EC 142, de 03/12/2026** (DOU extra do mesmo dia; segurança pública: arts. 5º, 15, 22,
+  23, 24, 40, 49, 84, 103-B, 130-A e 144, ADCT 76; novos 144-A, 144-B, ADCT 139 e 140) e **EC 143, de 11/12/2026** (DOU
+  extra de 13/12; arts. 17, 37, 100, 109, 149, 164-B, 164-C, 165-A, 165-B, 166, 175-A, 195, 212-A, ADCT 126 e 126-A).
+  A Constituição compilada já trazia as duas e o inciso XV novo (página de 16/12, 12h57).
+- Leis ordinárias de 2026 depois de 01/12 (15.562 a 15.588): só a **Lei 15.579, de 09/12/2026** (DOU de 10/12), toca o
+  edital — CC 206, § 6º. A Lei 15.575 (câncer de mama) não altera a CLT. MPs 1.404 a 1.407 e LCs 240 e 241: fora do edital.
+- **Comparação da base inteira com o Planalto de hoje**, sem baixar arquivo: o mesmo código (`v72/cmp_comum.js`, regras do
+  `extrair3.js`) roda no navegador sobre o HTML da página e no node sobre a base; hash por artigo, por bloco de 25 artigos e
+  por dispositivo, normalizado (sem notas, sem pontuação, o "º" separado do número juntado). Resultado nas 46 leis do
+  Planalto da base: 30 iguais; CLT (página de 09/12) e Lei 8.112 só com diferença de formatação ou correção já registrada;
+  Código Civil (página de 10/12) só o § 6º do art. 206; **CPC com um defeito antigo da base**: o § 2º do art. 1.041 trazia o
+  texto do § 2º do art. 1.042 na redação da Lei 15.484/2026 (cópia de outubro), e o § 2º do art. 1.042 estava na redação
+  anterior (Lei 13.256/2016). A Lei 15.484 (04/08/2026) mudou o caput e o § 2º do art. 1.042, não o 1.041; o resto dela
+  já estava certo na base. Na Constituição, também a grafia "o subsídio dos Desembargadores" (art. 37, XI), que a página
+  corrigiu. Lacunas antigas da base (artigo com letra que o extrator antigo perdia), fora de qualquer quadro: Lei 8.036, arts.
+  6º-A e 9º-A a 9º-C; Lei 13.019, arts. 15-A e 15-B; DL 3.365, art. 4º-A; Lei 11.101, arts. 6º-A a 6º-C e 7º-A.
+- **Regimento Interno do TRT4:** o portal traz a versão "atualizada até 24/11/2026 — RA 48/2026" (Assento Regimental
+  08/2026); a base estava na RA 41/2026. O PDF (566 KB) foi lido com pdf.js no navegador, sem salvar cópia: só os arts. 39,
+  46, 63 e 117 mudaram (Assentos 07/2026, RA 47/2026, e 08/2026) e entrou o art. 243-O; nos quatro, os dispositivos que não
+  mudaram conferem letra a letra com a base. Resolução CNJ 351: a página do CNJ lista as mesmas alterações (até a Res.
+  671/2026).
+- **Travessão:** eu disse ao usuário, no meio do trabalho, que uns 60 incisos da CF "perderam o travessão" na base; não é
+  defeito: a página compilada escreve sem travessão os incisos da EC 45/2004 (arts. 92, 93, 114, 111-A, 130-A…). Só o art.
+  103-B passou, depois da EC 142, a ter travessão nos incisos II a X, XII e XIII do caput e IV a VII do § 4º, e a base
+  acompanha a página de hoje.
+
+**Fontes gravadas (conferidas por SHA-256 calculado no navegador):** `ec142/emendas.json` (EC 142, EC 143 e Lei 15.579,
+`bc3b4f9b…`), `ec142/cpc.json` (§§ 2º dos arts. 1.041 e 1.042, sem os trechos tachados, `5b7ef78f…`), `ec142/ri48.json`
+(Regimento, só o que mudou, `21ff4865…`). Todo trecho do quadro e das citações sai desses arquivos.
+
+**O que entrou**
+- **Base** (`v72/patch_v72.js`, sempre a partir de `v72/bak_v72/`): 42 trocas — CF 34 (EC 142: 5º XLVI-A com as alíneas,
+  LXXX e LXXXI; 15, III-A; 22, XXII e XXXI; 23, XIII a XV; 24, XVII a XX; 40, § 7º; 49, V-A e X-A; 84, XXIX; 103-B, § 4º, I;
+  130-A, § 2º, I; EC 143: 17, § 10; 37, X-A e § 19; 100, §§ 5º-A a 5º-F; 109, § 2º; o travessão de 15 incisos do 103-B e o
+  acento do 37, XI), CC 1, CPC 2, Regimento 5 (39, 46, 63 e 117 inteiros e o 243-O, também no `RITRT4.txt`). Cada uma
+  registrada em `leis/CORRECOES.json` (69 registros). Fora do edital e dos quadros, não mudaram: CF 144, 144-A, 144-B, 149,
+  164-B, 164-C, 165-A, 165-B, 166, 175-A, 195, 212-A; ADCT 76, 126, 126-A, 139 e 140; da EC 140, os arts. 198 e 201.
+- **Gerador dos quadros:** 16 notas novas (`NOTA_ARTIGO`), a do art. 7º reescrita (o XV "vigora desde 16/12/2026"), as de
+  CF 40 e 100 acrescidas, a nota do Regimento na RA 48/2026 e a data "16/12/2026" nos quadros com esses artigos.
+- **Quadros Lei seca:** mudaram 16 de 78 (adm-principios, adm-atos-poderes, adm-responsabilidade — só a data —, dt-principios,
+  dt-relacao, dt-remuneracao — só a nota do art. 7º —, dpc-precedentes, dpc-execucao, dpc-recursos, const-direitos,
+  const-estado, const-judiciario, const-adm, leg-trt4, civ-prescricao, dh-teoria); 18 artigos mudados.
+- **Textos** (`v72/textos72.js`, 8 trocas, citações literais conferidas na base): a caixa da perda e da suspensão dos direitos
+  políticos (III-A) e o parágrafo do § 10 dos partidos (const-direitos); o parágrafo do CNJ (§ 4º, I, e art. 49, V-A, em
+  const-judiciario); a linha do art. 49 na tabela do Congresso (const-estado); a caixa da reparação civil (§ 6º, em
+  civ-prescricao); em leg-trt4, a versão do quadro (RA 48/2026), a contagem dos Assentos e uma **seção nova**, "Regimento
+  Interno: Assentos Regimentais 07 e 08/2026 (depois do edital)", depois da seção das alterações de 2026, com a caixa "Na
+  prova" ampliada. O título da seção antiga não mudou: é âncora do botão "Conferir este trecho →" de um cartão de revisão
+  (R30 de 30/12, `data-alvo-h5`).
+- **Perguntas-chave:** duas respostas atualizadas (`v72/perg_trocas.js`, aplicado por cima, sem mexer em `v57/perg` e
+  `v71/perg`): a da cassação de direitos políticos (const-direitos; também no `PERG_CHAVE` do app) e a do prazo da reparação
+  civil (civ-prescricao). Roteiros refeitos (`v72/gera72.js`, montado de `v71/gera71.js` por `_faz_gera72.js`): mudaram 5
+  (s17-const, s19-civ, s21-civ, s22-civ e s22-const); em s22-civ cabe uma pergunta a menos no dia (44), e a lista guardada
+  perde as 2 últimas. As questões não mudam.
+- **Aviso** de 16/12/2026 ("revisão da legislação…") no alto do 03.1; o da v71 virou o primeiro dos 61 anteriores.
+- **Simulados:** as questões de Direito Constitucional das 7 provas que ainda serão simulado (TRT-15 2025, TRT-21 2023,
+  TRT-20 2024, TRT-6 2025, TRT-1 2025, TRT-2 2025 e a reserva TRT-7 2024), mais Civil do TRT-1 e Administrativo do TRT-2,
+  foram lidas no QConcursos (9 páginas, 7 s entre elas, sem a verificação de robô): nenhuma resposta muda. Raio-X do TRT4:
+  2022/32 (competência comum) e 2022/33 (art. 49) continuam valendo. **PISTA DE SIMULADO:** o que cada prova cobra não vai
+  para texto que o aluno lê; o aviso diz só que nenhuma resposta muda.
+
+**Verificação (16/12)**
+- `bash v72/montar.sh`: patch, roteiros, fase única (prova inversa: desfeitas as trocas, é a v71), versão 72, pipeline da lei
+  seca com os 16 quadros esperados (`diff_quadros`), perguntas e sintaxe. 9.460.157 → 9.523.630 caracteres (arquivo de 9.801.791 → 9.834.817 bytes) caracteres.
+- Conferidores novos: `conferir72.js` (segundo leitor dos roteiros: 5.500 conferências; o item 8 compara com a v71 e aceita só a
+  resposta nova e a fronteira das guardadas), `conferir_perg72.js` (21), `conferir_textos72.js` (66), `conferir_aviso.js` (48; sobre
+  a v71, 43 falhas) e `diff_artigos72.js` (152: os 18 artigos, palavra por palavra, contra o `antes`/`depois` das trocas; o
+  manifesto da v71 sai de `_manifesto_v71.sh`, com a base antiga). Estragos: `conferir72.js` 1 a 10, `conferir_perg72.js` 1 e 2, `conferir_textos72.js` 1 e 2 e `diff_artigos72.js` 1 e 2, todos acusados, cada um sozinho.
+- `bash v72/conferir_tudo.sh`: **43 conferidores com saída 0**. `provas_v45` e `nucleo_capacidade` rodam por `v72/aceitos.js`,
+  que aceita só as falhas declaradas, uma a uma: as afirmações 47 a 49 da v45 (a nota antiga do art. 7º) e o núcleo de dois
+  blocos que já passaram ou passam hoje (s15-const, 23 de 22 min; s16-dpc, 49 de 45 min), inflados pelos parágrafos novos da
+  CF 100 e do art. 17. O `artigos_v47` saiu (o `diff_artigos72.js` faz o mesmo papel). Diferenças esperadas: lei seca 17.801 →
+  17.882 linhas; independente 18.157 → 18.230 dispositivos (os mesmos 18 "NÃO LIDO"); manifestos 24 → 47; rótulos 45 → 46 (o
+  CPC 1.042 do quadro, certo, × a página de outubro guardada como referência); grudados 9 → 15 (remissões "de que trata o §
+  5º-A", falsos positivos, como o "§ 4º-B" do art. 40).
+- `v72/teste_v72.js` (Edge, datas 17/12 e 21/12): **27 de 27** (carga em 846 ms; contraste mínimo de 5,31:1 em 2.366 trechos do que a v72 escreveu ou mudou). Mede as marcações (uma some e fica guardada), os textos e
+  quadros, o link antigo do cartão de revisão, os roteiros abertos, o aviso, a busca, o contraste do que a v72 escreveu ou
+  mudou (os estilos de antes, cabeçalho das tabelas e nota cinza do quadro, ficam em 3,44:1 e 3,60:1, fora da conta) e a
+  geometria em 375, 820 e 1280 px. Estragos de tela (`neg_tela.js`, 1 a 8): os 8 acusados, cada um sozinho.
+- Regressões: `v40/teste_rolagem.js` 17/17; `busca_2110/teste_busca.js` TUDO CERTO; `teste_marca_1210.js` 288.175 palavras, 0 erradas com posição; `teste_atualiza_1210.js` sem erros; o teste da v71 sobre a v72: 27 certos e as 2 falhas esperadas (versão e aviso). Nenhum perfil temporário sobrou; pastas scoped_dir: 9, como antes.
+- `index.html` e `sw.js` do worktree = `v72/ensaio.html` e `v72/ensaio_sw.js` (`cmp`); cache `autos-do-estudo-v72`.
+
+**Lições**
+- **Revisar a base inteira contra a fonte, não só as leis que eu sei que mudaram:** foi assim que apareceram o defeito do CPC
+  (desde outubro) e o Regimento novo. Hash por artigo e por dispositivo, com o mesmo código no navegador e no node, compara
+  sem baixar nada; a página do Planalto muda de formatação (o "º" num elemento separado, o travessão do 103-B), então
+  normalizar antes de comparar e olhar cada diferença.
+- **Conferidores presos a uma base antiga** (`provas_v45`, `nucleo_v43`, `diff_artigos` da v47) falham quando a base muda:
+  declarar as falhas uma a uma (`v72/aceitos.js`) ou fazer o equivalente da versão (`diff_artigos72.js`), nunca desligar.
+- **Título de seção é âncora** (`data-alvo-h5` dos cartões de revisão): não renomear; acrescentar seção nova.
+- **pdf.js e hífen suave:** no PDF do Regimento, a palavra partida no fim da linha vem com "-" comum ("ses-são"); conferir os
+  hifens das palavras extraídas antes de usar o texto (nos arts. 39, 46, 63 e 117, todos são compostos de verdade).
+- **QConcursos:** as questões de uma prova por disciplina ficam em `/questoes-de-concursos/provas/<slug>/questoes?discipline_ids[]=N`;
+  a palavra "cloudflare" aparece nos scripts da página, então a verificação de robô se reconhece pelo título ou pelo texto.
+- **Teste de tela:** o `marcar` da v46 procura um botão "Marcar" sozinho; desde a v52 a barra tem também "Parei aqui" — o
+  gerador da v72 troca o auxiliar.
+
+**Pendências:** Legislação (links do QConcursos), a próxima; contraste dos estilos antigos (`.lei-nota` 3,47:1, cabeçalho das
+tabelas 3,44:1, nota cinza dos quadros 3,60:1), oferta ao usuário; as lacunas antigas da base listadas acima (nenhuma em
+quadro); os artigos da EC 142/143 fora do edital, que não entraram na base.
+
+---
+
+# Retomada — estado em 2026-12-16, v71 publicada, v72 pronta (ler primeiro depois de compactar a conversa)
 
 ## COMO RETOMAR (fazer nesta ordem)
 
-1. Ler esta seção inteira, o **Adendo 66** (v71, roteiro em todos os blocos das semanas 18 a 22, 197 perguntas-chave
+1. Ler esta seção inteira, o **Adendo 67** (v72, revisão da legislação: EC 142 e 143/2026, Lei 15.579, CPC 1.041 e
+   1.042, Regimento até a RA 48/2026; a base comparada inteira com o Planalto de hoje), o **Adendo 66** (v71, roteiro em todos os blocos das semanas 18 a 22, 197 perguntas-chave
    novas, revisão final nas semanas 21 e 22; o que fica para a v72), o **Adendo 65** (v70, roteiro em todos os blocos da semana 17, 59 perguntas-chave novas e
    sábado de manhã livre no modo de 8 horas; o que fica para a v71), o **Adendo 64** (v69, links do QConcursos de Raciocínio Lógico-Matemático, com Matemática;
    o roteiro da semana 15 ganhou link), o **Adendo 63** (v68, links do QConcursos de Língua Portuguesa, com Redação Oficial como
@@ -7870,7 +7988,9 @@ interrompida uma vez pelo limite de uso (16/12); o estado estava no `v71/PLANO.m
    scratchpad entre sessões; e de novo entre 16 e 17/11, a 5ª vez; em 25/11 a 7ª, em 26–27/11 a 8ª, em 01/12 a 9ª e a 10ª, em 02/12 a 11ª e a 12ª, em 05/12 a 13ª, em 07/12 a 14ª, no meio do trabalho — ela apaga o que tem data de mais de ~7 dias,
    ver o Adendo 53), restaurar antes (`robocopy
    <ferramentas-scratchpad> <scratchpad> /E /XO` **e depois pôr a data de hoje nos arquivos**, Adendo 53) e provar com `bash
-   v71/montar.sh` + `cmp v71/ensaio.html <worktree>/index.html` (a v71 parte de `bak_2210/index_v70.html`; `notas_stf.js`
+   v72/montar.sh` + `cmp v72/ensaio.html <worktree>/index.html` (a v72 parte de `bak_2210/index_v71.html`; o
+   `v72/patch_v72.js` muda a base `leis/` e o `gerar_lei_seca.js` — para remontar a v71 ou anteriores, voltar os
+   `v72/bak_v72/*_antes.*`, como faz o `v72/_manifesto_v71.sh`; `notas_stf.js`
    já tem os avisos da v53 — para remontar a v52, voltar `v53/notas_stf_v52.js`; `v49/gerar_cartoes.js` já tem o "Como"
    da v54 — o de antes está em `v54/bak_v49/`). O plano
    aprovado em 22/10 estava em
@@ -7878,7 +7998,7 @@ interrompida uma vez pelo limite de uso (16/12); o estado estava no `v71/PLANO.m
    (desde 26/11 ele guarda o plano da v56); o do edital está resumido no Adendo 26.
 2. Conferir o estado real antes de mexer em qualquer coisa:
    - `git status --short` e `git log --oneline -3` no worktree (em 16/11:
-     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v71 pronta, esperando o commit do usuário; último commit `641a273` (Adendo 65 = v70), publicado pelo PR #66, `0c016a4`; antes, `195418b` (Adendo 64 = v69; a mensagem saiu "dendo 64"), publicado pelo PR #65, `8c5de26`; antes, `e8daa7e` (Adendo 63 = v68), publicado pelo PR #64, `974d5b3`; antes, `bf72292` (Adendo 62 = v67), PR #63, `388e2c7`; antes, `d0e1f94` (Adendo 61 = v66), PR #62, `486b0a4`; antes, `464a16d` (Adendo 60 = v65), PR #61, `031b0ce`; antes, `9157dc6` (Adendo 59 = v64), PR #60, `e80754c`; antes, `f52ea1a` (Adendo 58 = v63), PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
+     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v72 pronta, esperando o commit do usuário; último commit `07059be` (Adendo 66 = v71), publicado pelo PR #67, `de7247c`; antes, `641a273` (Adendo 65 = v70), publicado pelo PR #66, `0c016a4`; antes, `195418b` (Adendo 64 = v69; a mensagem saiu "dendo 64"), publicado pelo PR #65, `8c5de26`; antes, `e8daa7e` (Adendo 63 = v68), publicado pelo PR #64, `974d5b3`; antes, `bf72292` (Adendo 62 = v67), PR #63, `388e2c7`; antes, `d0e1f94` (Adendo 61 = v66), PR #62, `486b0a4`; antes, `464a16d` (Adendo 60 = v65), PR #61, `031b0ce`; antes, `9157dc6` (Adendo 59 = v64), PR #60, `e80754c`; antes, `f52ea1a` (Adendo 58 = v63), PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
      pelo PR #51, `d4828cf`; antes, `0a5eb66` (Adendo 49 = v54), PR #50, `9c91db0`; antes, `2834d33` (Adendo 48 = v53), PR #49, `e92580a`; antes, `543e186` (Adendo 47 = v52), PR #48, `b8e876f`; antes, `ce0053c` (Adendo 46 = v51), PR #47, `3726087`; antes, `b3d1463` (Adendo 45 = v50), PR #46, `8055fd8`; antes, `48c42ef` (a v48 e a v49 juntas), PR #45, `cd842c4`; antes,
      `cd67ddd`, Adendo 42 = v47, publicada pelo PR #44, `b0a1958`);
    - `git fetch origin` e `git log --oneline -3 origin/main` (em 24/11 o
@@ -7892,15 +8012,14 @@ interrompida uma vez pelo limite de uso (16/12); o estado estava no `v71/PLANO.m
    - `node versao.js INDEX SW` no scratchpad (meta `versao-app` = `CACHE`).
 3. Ver se o usuário já respondeu às decisões pendentes (abaixo e no Adendo
    32). Não aplicar nenhuma delas sem a resposta.
-4. **Próximo passo: esperar o commit e o PR da v71** (Adendo 66, roteiros das semanas 18 a 22). A v71 está no worktree
-   (`index.html` = `v71/ensaio.html`, `sw.js` = `v71/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no `index.html`
+4. **Próximo passo: esperar o commit e o PR da v72** (Adendo 67, revisão da legislação). A v72 está no worktree
+   (`index.html` = `v72/ensaio.html`, `sw.js` = `v72/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no `index.html`
    antes do commit, e conferir `git log` antes de começar qualquer versão nova.** Depois do commit e do PR: `git fetch` e
-   `--ff-only` na pasta principal, guardar `bak_2210/index_v71.html` (cópia do worktree) e `sw_v71.js`.
-   **Em seguida, a v72 (pedido do usuário em 15/12, para a versão seguinte à v71): revisar a legislação, porque a
-   Constituição foi atualizada recentemente, inclusive com a nova regra e o limite semanal de jornada, de aplicação
-   escalonada em 2026 e 2027 (EC 141/2026).** Abrir antes o quadro de emendas do Planalto (pelo navegador) e as leis do ano;
-   conferir o art. 37, XVI, "b" da base `leis/cf.json` ("um cargo de professor com outro de qualquer natureza") e se o
-   material acompanha. Depois, **Legislação** (links do QConcursos). **Conferir `git log` antes de instalar.**
+   `--ff-only` na pasta principal, guardar `bak_2210/index_v72.html` (cópia do worktree) e `sw_v72.js`. **Em seguida,
+   Legislação (links do QConcursos)**, como nas outras disciplinas (v60 a v69). Antes de cada versão, conferir o quadro de
+   emendas, as leis, MPs e LCs do ano no Planalto e, de vez em quando, a base inteira com o `v72/cmp_comum.js` +
+   `v72/chunks_base.js` (Adendo 67); o Regimento do TRT4 pelo portal (versão "atualizada até…"). Ofertas pendentes: o
+   contraste dos estilos antigos (`.lei-nota`, cabeçalho das tabelas, nota cinza dos quadros).
    **Onde paramos (pedido do usuário em 25/11: "Guarde onde parou para voltarmos mais tarde"):** antes da v55, a v54 tinha
    sido publicada e não havia promessa de conteúdo pendente. Para voltar, perguntar ao usuário qual destas quer, sem
    prioridade: a leitura item a item das outras disciplinas (Civil, Processo do Trabalho e Processo Civil já foram — o
@@ -7981,7 +8100,8 @@ interrompida uma vez pelo limite de uso (16/12); o estado estava no `v71/PLANO.m
      `patch_matriz_v3X.js`, DONO no `gerar_lei_seca.js` quando a linha ligar
      dois tópicos, `aplicar_v3X.js A|B`, `montar.sh`, `aviso.js` com
      `conferir_aviso.js`; o aviso aberto esperado passa a ser o de
-     "16/12/2026 — roteiro em todos os blocos das semanas 18 a 22", com "Avisos anteriores" em 60;
+     "16/12/2026 — revisão da legislação: Emendas Constitucionais 142 e 143, Código Civil, CPC e Regimento do TRT4", com
+     "Avisos anteriores" em 61;
    - **núcleo (regra da v38, Adendo 33):** refazer o levantamento sobre o
      ensaio (`node v36/gerar_aud_nucleo.js` e `node v36/aud_nucleo.js ENSAIO
      --json v3X/aud_nucleo.json`); em `nucleo_v3X.js` (cópia de
@@ -8022,7 +8142,22 @@ interrompida uma vez pelo limite de uso (16/12); o estado estava no `v71/PLANO.m
 
 ## TRABALHO EM ANDAMENTO (atualizar ao fim de cada etapa)
 
-### v71 — roteiro em todos os blocos das semanas 18 a 22 — PRONTA em 16/12/2026, esperando o commit (Adendo 66)
+### v72 — revisão da legislação (EC 142 e 143/2026, Lei 15.579, CPC, Regimento) — PRONTA em 16/12/2026, esperando o commit (Adendo 67)
+
+- **Estado:** `index.html` e `sw.js` do worktree = `v72/ensaio.html` e `v72/ensaio_sw.js` (`cmp`); cache
+  `autos-do-estudo-v72`. Entrada: `bak_2210/index_v71.html` (a v71 publicada).
+- **Fontes:** `ec142/emendas.json`, `ec142/cpc.json`, `ec142/ri48.json` (SHA-256 no navegador, no Adendo 67).
+- **Ferramentas:** `v72/cmp_comum.js` (o mesmo código no navegador e no node), `hash_base.json`, `seg_base.json`, `chunks_base.js`
+  → `chunks_base.json`, `pag_hashes.json`, `_so_base.js`, `_cc_cmp.js`, `_ri_seg.js` (comparação da base com o Planalto);
+  `quadros_cf.js`, `_varrer.js` → `varredura.txt`, `_topico.js`, `_ocorr.js` (o que as normas tocam no app); `patch_v72.js` (a
+  partir de `bak_v72/`); `perg_trocas.js`; `_faz_gera72.js` → `gera72.js` → `dados72.js` e `roteiros72.json`; `textos72.js`,
+  `aviso.js`, `aplicar_v72.js`, `montar.sh`; `_faz_conferir72.js` → `conferir72.js` (`--estragar 1..10`), `conferir_perg72.js`
+  (1..2), `conferir_textos72.js` (1..2), `conferir_aviso.js`, `_manifesto_v71.sh` → `manifesto_v71.json`, `diff_artigos72.js`
+  (1..2), `aceitos.js`, `_faz_conferir_tudo.js` → `conferir_tudo.sh`; `_gera_teste.js` + `_teste_corpo.js` → `teste_v72.js`,
+  `neg_tela.js` (1..8), `final.sh`, `_handoff.js`, `_memoria.js`.
+- **Ordem para remontar:** `bash v72/montar.sh`; `bash v72/final.sh`.
+
+### v71 — roteiro em todos os blocos das semanas 18 a 22 — PUBLICADA em 16/12/2026 pelo PR #67 (`de7247c`; commit `07059be`) (Adendo 66)
 
 - **Estado:** `index.html` e `sw.js` do worktree = `v71/ensaio.html` e `v71/ensaio_sw.js` (`cmp`); cache
   `autos-do-estudo-v71`. Entrada: `bak_2210/index_v70.html` (a v70 publicada).
