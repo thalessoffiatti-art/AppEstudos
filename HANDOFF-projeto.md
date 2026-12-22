@@ -7942,11 +7942,155 @@ quadro); os artigos da EC 142/143 fora do edital, que não entraram na base.
 
 ---
 
-# Retomada — estado em 2026-12-16, v71 publicada, v72 pronta (ler primeiro depois de compactar a conversa)
+# Adendo 68 — 2026-12-18 (links do QConcursos de Legislação com os assuntos do título, v73)
+
+## Pedido do usuário (18/12)
+"Pode prosseguir. Não me incomodo com os cinzas antigos. Mantenha como está e concentre seus esforços em garantir a
+fidedignidade do material com o edital e a legislação correspondente aplicável. Quando finalizarmos essas etapas, lembre-se de
+solicitar ampliação e aprofundamento nos blocos de informática", em resposta ao relatório da v72.
+- **Cinzas antigos:** ficam como estão; não oferecer de novo (memória `appestudos-foco-fidelidade`).
+- **Ordem combinada:** v73 = links de Legislação (a última disciplina); depois, a fidelidade do material ao edital e às leis
+  (leitura item a item das disciplinas que ainda não passaram pela conferência com prova no texto oficial); por fim, lembrar o
+  usuário de pedir a ampliação e o aprofundamento dos blocos de Informática (memória `appestudos-informatica-ampliar`).
+
+## Antes da v73
+- **A v72 foi publicada** pelo PR #68 (`82237ee`; commit `aa11edc`). A pasta principal está em ff; `bak_2210/index_v72.html` e
+  `sw_v72.js` foram guardados (`cmp` igual ao publicado). Scratchpad inteiro (476 entradas, igual à cópia).
+
+## Achados (o que estava infiel)
+- **Dez linhas da seção 6 abriam a disciplina errada.** Os blocos de Legislação das semanas 11 e 13 a 21 tinham, na linha, "Questões
+  da FCC desta disciplina no QConcursos", com a disciplina "Legislação Federal" (53) inteira — leis federais avulsas, nenhuma das
+  normas do edital.
+- **O comentário do código** (`QC_DISCIPLINA`) dizia que o QConcursos não tem assunto para a Lei 11.416 nem para o Regimento do
+  TRT4; **os roteiros das semanas 17 a 21** diziam o mesmo ("O QConcursos não separa esta norma/esta lei"). O site tem os dois:
+  Regimento = "Legislação dos Tribunais do Trabalho (TST e TRTs)" (557), assunto 18214; Lei 11.416 = "Legislação dos TRFs, STJ, STF
+  e CNJ" (558), assunto 19273 (o mesmo que o mapa de Administrativo já usava desde a v64).
+- **A barra da matéria no Material** abria "Legislação Federal" e "Direito Digital" inteiras.
+- **O tópico de assédio** (`leg-assedio`) tinha o link do assunto que junta todas as resoluções do CSJT (formato antigo).
+
+## As árvores conferidas por hash (navegador, 18/12)
+- "Legislação dos Tribunais do Trabalho" (557, 60 assuntos) e "Legislação dos TRFs, STJ, STF e CNJ" (558, 27): iguais às guardadas
+  em 08/12 (`v66/_provas_site.json`). O SHA-256 só bateu com os nomes sem espaço no fim (`trim`), como na v66.
+- Direito Digital (593) inteira: 16 assuntos (`v73/_dig_arvore.txt`, `ae851c7d…`); antes a árvore só tinha a LGPD (28004).
+- Procurados e não achados: Código de Conduta do TRT4 (nem em 557, nem em "Ética na Administração Pública", 25, que tem códigos
+  de outros órgãos); Lei 7.701; Res. CSJT 360, CNJ 351 e CNJ 400 (só os assuntos que juntam todas: 25577 e 20730; 18534).
+- A lista de disciplinas do site (`brokk …/disciplines`, 259) mostrou também a 579 (Estatuto da Pessoa com Deficiência), não usada:
+  a Lei 13.146 saiu do edital de 2026 (o bloco s11-leg é "fora").
+
+## Conferido no site (6 páginas, sem verificação de robô)
+- **Regimento do TRT4, FCC: 13 questões**, todas de provas do TRT4 (11 de 2022 e 2 de 2015), em `v73/qc_regimento_fcc.json`.
+  **Conferidas uma a uma contra a base** (`v73/qc_regimento_conferido.json`): 11 valem hoje (a alternativa certa e o artigo de
+  cada uma estão no arquivo); 2 ficaram sem resposta certa com o Assento Regimental 05/2025 (as duas Vice-Presidências):
+  a delegação da instrução dos dissídios coletivos (art. 39, VI) e a sucessão nos cargos de direção (art. 16, § 4º). Relida a
+  lista, o site marca "Desatualizada" exatamente essas duas.
+- **Resoluções do CSJT (25577 + 20730), FCC: 33 questões**; na primeira página (20, da mais nova para a mais antiga, até 2017), só 2
+  da 360/2023; as outras 13 são de 2017 ou antes. **Resoluções do CNJ (18534): 120**; na primeira página, 1 da 400 e nenhuma da
+  351. Em `v73/qc_resolucoes.json`.
+- O parâmetro `q=` (palavra-chave) no endereço não filtra: o site devolveu as 130.626 questões da FCC.
+
+## O que mudou
+### Blocos (`v73/mapa_leg.js`, 21 blocos)
+- **Regimento** (semanas 3 a 6, 16, 17 e 19): 557/18214.
+- **Lei 11.416** (semanas 1, 2 e a parte da 12): 558/19273.
+- **Lei 7.701 e organização da JT** (semana 7): a Lei 7.701 sem assunto (declarada); a organização = "Os Órgãos da Justiça do
+  Trabalho" (Processo do Trabalho, 2211).
+- **LGPD** (semanas 8 a 10): os subassuntos de Direito Digital, um por parte do título (28005; 28006 e 31728; 31727, 28007, 31729,
+  28008 e 28009), no lugar dos endereços antigos ("dig/…").
+- **Sem link (null declarado):** Código de Conduta (11 e parte da 15 e da 18), Resoluções 360, 351 e 400 (12, 13, 15, 18), as
+  alterações de 2026 do Regimento (14: as questões do site são anteriores), "questões de todas as normas" (20) e a revisão final
+  (21): o link de cada norma fica no roteiro.
+- `QC_BLOCO`: 3 trocados, 11 novos; os 7 sem assunto continuam sem linha.
+
+### Tópicos (`QC_TOPICO`)
+- `leg-trt4`: dois links, um por norma (Regimento; Lei 11.416), com o nome do assunto no site.
+- `leg-assedio` e `leg-outros`: lista vazia, de propósito. Sem a linha, a barra do `leg-outros` herdaria o link da Lei 11.416 do
+  bloco s12-leg (que aponta para ele); o `leg-assedio` perde o link antigo.
+
+### Código
+- Comentário do `QC_DISCIPLINA` reescrito. `DISCIPLINAS_QC` sem Legislação (a barra da matéria some; os tópicos têm a sua).
+- `QC_DISCIPLINA_ID` já tinha `jt:557`, `cnj:558`, `dig:593` e `dpt:11`. No `v73/qc.js`, `jt` entrou no `ORDEM_DISC`, antes de `cnj`.
+
+### Seção 6
+- 6 links trocados (LGPD e Regimento 16, 17 e 19), 7 tirados (os sem assunto) e 8 postos em linhas que não tinham (1 a 7 e 12).
+
+### Roteiros
+- **Semanas 15 e 16 (v57):** o s15-leg perde o link antigo do `leg-assedio`; o s16-leg fica como estava (o passo dele é o banco
+  do aplicativo, e o bloco já passou).
+- **Semanas 17 a 22 (`v73/gera73.js`, de `v72/gera72.js` por `v73/_faz_gera73.js`; blocos de `v73/blocos73.js`):** mudam seis.
+  - s17-leg e s19-leg: a nota "As questões do passo “Questões do aplicativo” são as do banco do aplicativo, escritas sobre o texto em
+    vigor. O QConcursos também separa esta norma (…); quando usar o link, pule as questões marcadas “Desatualizada”: o Regimento
+    mudou depois delas." e o link da sessão só do Regimento (`data-qc-v`).
+  - Variante "letra" (s17 a s20-leg): o botão do banco diz "Banco do aplicativo (as questões deste bloco):" (antes, "Se o site não
+    abrir ou as questões acabarem:", como se o QConcursos viesse primeiro).
+  - s20-leg: o parágrafo diz que o site separa só o Regimento e a Lei 11.416.
+  - s18, s20 e s21-leg: o item das Resoluções CSJT 360 e CNJ 351 diz "não separa" (o link antigo saiu).
+  - s20 e s21-leg: o item "Regimento Interno do TRT4 e Lei 11.416" deixa de dizer "não separa" e mostra os dois links.
+  - s20-da: a Lei 11.416 com o link do site (`cnj:19273`); a nota fica só com a instrução do banco do aplicativo.
+  - "Tem link" passou a ser lista não vazia (`temQc`), porque `[]` é verdadeiro em JavaScript.
+- **Aviso no 03.1:** "Atualização de 18/12/2026 — links do QConcursos de Legislação", 5 itens. O da v72 é o primeiro dos 62
+  anteriores.
+- **Não mudou:** as outras dez disciplinas (QC_BLOCO, QC_TOPICO e linhas iguais aos da v72), os quadros (pipeline da lei seca igual),
+  as questões, os cartões, as chaves `trt4:`.
+
+## Conferência
+- `v73/final.sh` (uma bateria só): `conferir_tudo.sh` com os 45 conferidores em exit 0 (`qc_v73`, `roteiros_v73`, `aviso_v73` e
+  `quadros_v73` novos; o `roteiros_v72` roda sobre a v72 publicada, base da prova por subtração; `provas_v45` e
+  `nucleo_capacidade` com as mesmas falhas declaradas da v72, por `v72/aceitos.js`).
+- `conferir_qc73.js` (3.877 afirmações, sem `qc.js`): hashes das árvores; partes literais do título; os 21 blocos de Legislação
+  (todos os que não saíram do edital); QC_BLOCO, QC_TOPICO e as 287 linhas das onze disciplinas contra a v72; nenhuma linha com
+  "Legislação Federal"; os roteiros da v57; o comentário e a `DISCIPLINAS_QC`; a tabela de disciplinas; o formato. 10 estragos.
+- `conferir_rot73.js` (36): só os seis roteiros mudam; **prova por subtração** (desfeitas as mudanças declaradas, o HTML é o da v72,
+  letra por letra); em todos os 112, "não separa" só onde não há link. 5 estragos.
+- `conferir_aviso.js` (32): cada frase contra os dados (a v72, o ensaio e as leituras do site); sobre a v72, 15 falhas (esperado).
+- `teste_v73.js`, 26 de 26: v72 → v73 com as chaves `trt4:` idênticas; `urlQcDe` do app = montador nos 250 blocos e 100 tópicos;
+  página 03; seção 6 (nenhum link para "Legislação Federal"); barras do Material (dois links no `leg-trt4`; os três sem link; a
+  barra da matéria só fora de Legislação); roteiros das semanas 17, 18, 20 (Legislação e Administrativo) e 21; geometria em 375
+  e 820 px; roteiros 15 e 16; R14 (31 links, 17 alvos dos mapas); aviso; nada gravado; console limpo.
+- Estragos de tela, 8 de 8 acusados: 557 fora da tabela do app, rótulo do Regimento trocado, a linha do s17-leg com "Legislação
+  Federal", a barra da matéria de volta, o link antigo do `leg-assedio`, o roteiro da semana 17 sem o link da sessão, o "não
+  separa" de volta na semana 21 e 61 anteriores.
+- Regressões: rolagem 17 de 17, busca e atualização certas; marca-texto sem nenhuma palavra errada com posição, em 288.175
+  palavras. Testes antigos, com as falhas esperadas: v72, 25 de 27 (a versão e o aviso); v69 (links), 20 de 22 (as mesmas).
+  Nenhum perfil do Edge sobrou; pastas `scoped_dir` em %TEMP%: 10.
+- **As fotos foram olhadas:** o roteiro da semana 17 em 375 px (nota, link do Regimento, botão do banco); a barra do tópico do
+  Regimento em 375 px (os dois links); o aviso.
+
+## Lições
+- **"O site não tem" precisa de prova.** O comentário da v32 e os roteiros da v70/v71 repetiram uma conclusão antiga (o site "não
+  separa" o Regimento e a Lei 11.416) sem reabrir a árvore; e, para não deixar a linha vazia, a seção 6 ganhou o link da disciplina
+  "Legislação Federal" inteira, que não tem as normas. Toda afirmação sobre o que o site tem ou não tem sai da árvore lida (com
+  hash) e entra no mapa como `null` declarado.
+- **`[]` é verdadeiro em JavaScript**: "tem link" é lista não vazia.
+- **Questão antiga de norma que mudou**: conferir uma a uma contra a base antes de mandar a aluna para ela; aqui o site já marcava
+  as duas que a conferência achou.
+
+## A fazer
+- **Fidelidade do material ao edital e às leis** (pedido de 18/12): a leitura item a item das disciplinas que ainda não passaram
+  (Constitucional, Administrativo, Direito do Trabalho, Direitos Humanos, Legislação, Português, Informática, Raciocínio Lógico),
+  no método do Adendo 48 (`v53/_texto.js` com prova de cobertura). Anotado para essa leitura: a frase gerada "Sem questão contada
+  nas 16 provas recentes da FCC para o cargo e em 2 das 4 provas do TRT4" (`peso()` do gerador dos roteiros) pode ser lida como
+  "sem questão em 2 das 4"; o certo é "caiu em 2 das 4 provas do TRT4".
+- **Depois:** lembrar o usuário de pedir a ampliação e o aprofundamento dos blocos de Informática.
+
+## Ferramentas (scratchpad/v73)
+- Levantamento: `_copia.js` (copia `_lista.js`, `_topicos.js`, `_linhas.js`, `_secoes.js`, `_rot.js`, `_alvo.js`,
+  `_texto_topico.js` da v69, lendo a v72), `_ri.js` (artigos e termos do Regimento na base), `_rotdiff.js` (diferenças dos
+  roteiros), `_inicio.js`.
+- Site: `_dig_arvore.txt`, `qc_regimento_fcc.json`, `qc_regimento_conferido.json`, `qc_resolucoes.json`.
+- `mapa_leg.js`; `_faz_v73.js` → `arvore_qc.json`, `qc.js` e as cópias dos mapas da v69; `blocos73.js`; `_faz_gera73.js` →
+  `gera73.js` → `dados73.js` e `roteiros73.json`; `aviso.js`; `aplicar_v73.js`; `montar.sh`.
+- `conferir_qc73.js` (`--estragar 1..10`), `conferir_rot73.js` (`1..5`), `conferir_aviso.js`, `conferir_tudo.sh`; `_gera_teste.js` +
+  `_teste_corpo.js` → `teste_v73.js`, `neg_tela.js` (1..8), `final.sh`, `_handoff.js`, `_memoria.js`.
+
+---
+
+# Retomada — estado em 2026-12-18, v72 publicada, v73 pronta (ler primeiro depois de compactar a conversa)
 
 ## COMO RETOMAR (fazer nesta ordem)
 
-1. Ler esta seção inteira, o **Adendo 67** (v72, revisão da legislação: EC 142 e 143/2026, Lei 15.579, CPC 1.041 e
+1. Ler esta seção inteira, o **Adendo 68** (v73, links do QConcursos de Legislação: dez linhas da seção 6 abriam a
+   disciplina errada; o Regimento e a Lei 11.416 têm assunto no site; as 13 questões do Regimento conferidas contra a base;
+   os pedidos de 18/12: cinzas antigos ficam, foco na fidelidade, depois lembrar Informática), o **Adendo 67** (v72, revisão da legislação: EC 142 e 143/2026, Lei 15.579, CPC 1.041 e
    1.042, Regimento até a RA 48/2026; a base comparada inteira com o Planalto de hoje), o **Adendo 66** (v71, roteiro em todos os blocos das semanas 18 a 22, 197 perguntas-chave
    novas, revisão final nas semanas 21 e 22; o que fica para a v72), o **Adendo 65** (v70, roteiro em todos os blocos da semana 17, 59 perguntas-chave novas e
    sábado de manhã livre no modo de 8 horas; o que fica para a v71), o **Adendo 64** (v69, links do QConcursos de Raciocínio Lógico-Matemático, com Matemática;
@@ -7988,7 +8132,8 @@ quadro); os artigos da EC 142/143 fora do edital, que não entraram na base.
    scratchpad entre sessões; e de novo entre 16 e 17/11, a 5ª vez; em 25/11 a 7ª, em 26–27/11 a 8ª, em 01/12 a 9ª e a 10ª, em 02/12 a 11ª e a 12ª, em 05/12 a 13ª, em 07/12 a 14ª, no meio do trabalho — ela apaga o que tem data de mais de ~7 dias,
    ver o Adendo 53), restaurar antes (`robocopy
    <ferramentas-scratchpad> <scratchpad> /E /XO` **e depois pôr a data de hoje nos arquivos**, Adendo 53) e provar com `bash
-   v72/montar.sh` + `cmp v72/ensaio.html <worktree>/index.html` (a v72 parte de `bak_2210/index_v71.html`; o
+   v73/montar.sh` + `cmp v73/ensaio.html <worktree>/index.html` (a v73 parte de `bak_2210/index_v72.html` e não mexe na base
+   `leis/`; a v72 partia de `bak_2210/index_v71.html`; o
    `v72/patch_v72.js` muda a base `leis/` e o `gerar_lei_seca.js` — para remontar a v71 ou anteriores, voltar os
    `v72/bak_v72/*_antes.*`, como faz o `v72/_manifesto_v71.sh`; `notas_stf.js`
    já tem os avisos da v53 — para remontar a v52, voltar `v53/notas_stf_v52.js`; `v49/gerar_cartoes.js` já tem o "Como"
@@ -7998,28 +8143,33 @@ quadro); os artigos da EC 142/143 fora do edital, que não entraram na base.
    (desde 26/11 ele guarda o plano da v56); o do edital está resumido no Adendo 26.
 2. Conferir o estado real antes de mexer em qualquer coisa:
    - `git status --short` e `git log --oneline -3` no worktree (em 16/11:
-     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v72 pronta, esperando o commit do usuário; último commit `07059be` (Adendo 66 = v71), publicado pelo PR #67, `de7247c`; antes, `641a273` (Adendo 65 = v70), publicado pelo PR #66, `0c016a4`; antes, `195418b` (Adendo 64 = v69; a mensagem saiu "dendo 64"), publicado pelo PR #65, `8c5de26`; antes, `e8daa7e` (Adendo 63 = v68), publicado pelo PR #64, `974d5b3`; antes, `bf72292` (Adendo 62 = v67), PR #63, `388e2c7`; antes, `d0e1f94` (Adendo 61 = v66), PR #62, `486b0a4`; antes, `464a16d` (Adendo 60 = v65), PR #61, `031b0ce`; antes, `9157dc6` (Adendo 59 = v64), PR #60, `e80754c`; antes, `f52ea1a` (Adendo 58 = v63), PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
+     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v73 pronta, esperando o commit do usuário; último commit `aa11edc` (Adendo 67 = v72), publicado pelo PR #68, `82237ee`; antes, `07059be` (Adendo 66 = v71), PR #67, `de7247c`; antes, `641a273` (Adendo 65 = v70), publicado pelo PR #66, `0c016a4`; antes, `195418b` (Adendo 64 = v69; a mensagem saiu "dendo 64"), publicado pelo PR #65, `8c5de26`; antes, `e8daa7e` (Adendo 63 = v68), publicado pelo PR #64, `974d5b3`; antes, `bf72292` (Adendo 62 = v67), PR #63, `388e2c7`; antes, `d0e1f94` (Adendo 61 = v66), PR #62, `486b0a4`; antes, `464a16d` (Adendo 60 = v65), PR #61, `031b0ce`; antes, `9157dc6` (Adendo 59 = v64), PR #60, `e80754c`; antes, `f52ea1a` (Adendo 58 = v63), PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
      pelo PR #51, `d4828cf`; antes, `0a5eb66` (Adendo 49 = v54), PR #50, `9c91db0`; antes, `2834d33` (Adendo 48 = v53), PR #49, `e92580a`; antes, `543e186` (Adendo 47 = v52), PR #48, `b8e876f`; antes, `ce0053c` (Adendo 46 = v51), PR #47, `3726087`; antes, `b3d1463` (Adendo 45 = v50), PR #46, `8055fd8`; antes, `48c42ef` (a v48 e a v49 juntas), PR #45, `cd842c4`; antes,
      `cd67ddd`, Adendo 42 = v47, publicada pelo PR #44, `b0a1958`);
    - `git fetch origin` e `git log --oneline -3 origin/main` (em 24/11 o
-     `main` estava no PR #64, `974d5b3`, e a pasta principal também, em ff desde 14/12). **O
+     `main` estava no PR #68, `82237ee`, e a pasta principal também, em ff desde 18/12). **O
      `--ff-only` do usuário só anda depois de um `git fetch`:** os worktrees
      dividem as referências com a pasta principal, e sem o fetch o
      `origin/main` local ainda aponta para o PR anterior. Fazer o fetch antes
      (ou indicar `git -C <raiz> pull --ff-only origin main`);
    - site publicado: `curl -sS https://thalessoffiatti-art.github.io/AppEstudos/sw.js | grep "const CACHE"`
-     (em 14/12: `autos-do-estudo-v68`, publicada pelo PR #64);
+     (em 18/12: `autos-do-estudo-v72`, publicada pelo PR #68);
    - `node versao.js INDEX SW` no scratchpad (meta `versao-app` = `CACHE`).
 3. Ver se o usuário já respondeu às decisões pendentes (abaixo e no Adendo
    32). Não aplicar nenhuma delas sem a resposta.
-4. **Próximo passo: esperar o commit e o PR da v72** (Adendo 67, revisão da legislação). A v72 está no worktree
-   (`index.html` = `v72/ensaio.html`, `sw.js` = `v72/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no `index.html`
-   antes do commit, e conferir `git log` antes de começar qualquer versão nova.** Depois do commit e do PR: `git fetch` e
-   `--ff-only` na pasta principal, guardar `bak_2210/index_v72.html` (cópia do worktree) e `sw_v72.js`. **Em seguida,
-   Legislação (links do QConcursos)**, como nas outras disciplinas (v60 a v69). Antes de cada versão, conferir o quadro de
-   emendas, as leis, MPs e LCs do ano no Planalto e, de vez em quando, a base inteira com o `v72/cmp_comum.js` +
-   `v72/chunks_base.js` (Adendo 67); o Regimento do TRT4 pelo portal (versão "atualizada até…"). Ofertas pendentes: o
-   contraste dos estilos antigos (`.lei-nota`, cabeçalho das tabelas, nota cinza dos quadros).
+4. **Próximo passo: esperar o commit e o PR da v73** (Adendo 68, links do QConcursos de Legislação). A v73 está no worktree
+   (`index.html` = `v73/ensaio.html`, `sw.js` = `v73/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no `index.html` antes do
+   commit, e conferir `git log` antes de começar qualquer versão nova.** Depois do commit e do PR: `git fetch` e `--ff-only` na
+   pasta principal, guardar `bak_2210/index_v73.html` (cópia do worktree) e `sw_v73.js`. **Em seguida, a fidelidade do material
+   ao edital e às leis** (Adendo 68, "A fazer").
+   **Pedidos do usuário de 18/12:** (a) os cinzas antigos (contraste de `.lei-nota`, cabeçalho das tabelas, nota dos quadros)
+   ficam como estão — não oferecer de novo; (b) concentrar o esforço na fidelidade do material ao edital e à legislação
+   aplicável; (c) **quando terminarem os links de Legislação e a conferência de fidelidade, lembrar o usuário de pedir a
+   ampliação e o aprofundamento dos blocos de Informática** (não começar antes). Ordem combinada: v73 = links de Legislação;
+   depois, a leitura item a item das disciplinas que ainda não passaram pela conferência com prova no texto oficial (já
+   passaram Civil, Processo do Trabalho e Processo Civil — Adendos 47 e 48); por fim, o lembrete de Informática.
+   Antes de cada versão, conferir o quadro de emendas, as leis, MPs e LCs do ano no Planalto e, de vez em quando, a base
+   inteira com o `v72/cmp_comum.js` + `v72/chunks_base.js` (Adendo 67); o Regimento do TRT4 pelo portal (versão "atualizada até…").
    **Onde paramos (pedido do usuário em 25/11: "Guarde onde parou para voltarmos mais tarde"):** antes da v55, a v54 tinha
    sido publicada e não havia promessa de conteúdo pendente. Para voltar, perguntar ao usuário qual destas quer, sem
    prioridade: a leitura item a item das outras disciplinas (Civil, Processo do Trabalho e Processo Civil já foram — o
@@ -8100,8 +8250,7 @@ quadro); os artigos da EC 142/143 fora do edital, que não entraram na base.
      `patch_matriz_v3X.js`, DONO no `gerar_lei_seca.js` quando a linha ligar
      dois tópicos, `aplicar_v3X.js A|B`, `montar.sh`, `aviso.js` com
      `conferir_aviso.js`; o aviso aberto esperado passa a ser o de
-     "16/12/2026 — revisão da legislação: Emendas Constitucionais 142 e 143, Código Civil, CPC e Regimento do TRT4", com
-     "Avisos anteriores" em 61;
+     "18/12/2026 — links do QConcursos de Legislação", com "Avisos anteriores" em 62;
    - **núcleo (regra da v38, Adendo 33):** refazer o levantamento sobre o
      ensaio (`node v36/gerar_aud_nucleo.js` e `node v36/aud_nucleo.js ENSAIO
      --json v3X/aud_nucleo.json`); em `nucleo_v3X.js` (cópia de
@@ -8142,7 +8291,19 @@ quadro); os artigos da EC 142/143 fora do edital, que não entraram na base.
 
 ## TRABALHO EM ANDAMENTO (atualizar ao fim de cada etapa)
 
-### v72 — revisão da legislação (EC 142 e 143/2026, Lei 15.579, CPC, Regimento) — PRONTA em 16/12/2026, esperando o commit (Adendo 67)
+### v73 — links do QConcursos de Legislação — PRONTA em 18/12/2026, esperando o commit (Adendo 68)
+
+- **Estado:** `index.html` e `sw.js` do worktree = `v73/ensaio.html` e `v73/ensaio_sw.js` (`cmp`); cache
+  `autos-do-estudo-v73`. Entrada: `bak_2210/index_v72.html` (a v72 publicada).
+- **Fontes do site:** `v73/_dig_arvore.txt` (593, SHA-256 `ae851c7d…`), 557 de `v66/_provas_site.json` (`76ac86e2…`, relida em
+  18/12), `v73/qc_regimento_fcc.json` + `qc_regimento_conferido.json` (as 13 do Regimento), `v73/qc_resolucoes.json`.
+- **Ferramentas:** `mapa_leg.js`, `_faz_v73.js` → `arvore_qc.json` + `qc.js` + mapas da v69; `blocos73.js`, `_faz_gera73.js` →
+  `gera73.js` → `dados73.js`; `aviso.js`, `aplicar_v73.js`, `montar.sh`; `conferir_qc73.js` (1..10), `conferir_rot73.js` (1..5),
+  `conferir_aviso.js`, `conferir_tudo.sh`; `_gera_teste.js` + `_teste_corpo.js` → `teste_v73.js`, `neg_tela.js` (1..8),
+  `final.sh`, `_handoff.js`, `_memoria.js`.
+- **Ordem para remontar:** `bash v73/montar.sh`; `bash v73/final.sh`.
+
+### v72 — revisão da legislação (EC 142 e 143/2026, Lei 15.579, CPC, Regimento) — PUBLICADA em 18/12/2026 pelo PR #68 (`82237ee`; commit `aa11edc`) (Adendo 67)
 
 - **Estado:** `index.html` e `sw.js` do worktree = `v72/ensaio.html` e `v72/ensaio_sw.js` (`cmp`); cache
   `autos-do-estudo-v72`. Entrada: `bak_2210/index_v71.html` (a v71 publicada).
