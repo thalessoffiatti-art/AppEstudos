@@ -8084,11 +8084,85 @@ solicitar ampliação e aprofundamento nos blocos de informática", em resposta 
 
 ---
 
-# Retomada — estado em 2026-12-18, v72 publicada, v73 pronta (ler primeiro depois de compactar a conversa)
+# Adendo 69 — 2026-12-22 (fidelidade do material ao edital de 2026 e às leis: oito disciplinas; Lei 15.371/2026, v74)
+
+## Pedido do usuário
+18/12: "concentre seus esforços em garantir a fidedignidade do material com o edital e a legislação correspondente aplicável.
+Quando finalizarmos essas etapas, lembre-se de solicitar ampliação e aprofundamento nos blocos de informática". 22/12: "Pode
+prosseguir". Com Civil, Processo do Trabalho e Processo Civil já conferidos (Adendos 47 e 48), faltavam oito disciplinas:
+Constitucional, Administrativo, Direito do Trabalho, Direitos Humanos, Legislação, Português, Informática e Raciocínio Lógico.
+Todas nesta versão.
+
+## Antes da v74
+- **A v73 foi publicada** em 22/12 pelo PR #69 (`6053141`; commit `d6ff29b`). Pasta principal em ff; `bak_2210/index_v73.html` e
+  `sw_v73.js` guardados. Scratchpad limpo de novo entre 18 e 22/12 (16ª vez); restaurado da cópia.
+
+## O achado principal: Lei 15.371/2026 (licença-paternidade)
+- Publicada em 31/03/2026, **em vigor em 1º/01/2027, antes da prova** (art. 14). O aplicativo não a citava em lugar nenhum.
+- **Por que as conferências anteriores não viram:** a CLT compilada do Planalto ainda mostra o texto antigo; só o cabeçalho tem
+  "(Vide Lei nº 15.371, de 2026) Vigência". **Lição: ao comparar a base com o Planalto, ler também os "Vide Lei … Vigência" do
+  cabeçalho e abrir cada lei com efeito futuro.**
+- **A mesma busca nas 47 páginas do Planalto que o aplicativo usa** (22/12, no navegador, notas "Vide/Redação dada/Incluído … 2025 a 2027
+  … Vigência"): além da 15.371, só a **Lei 15.479/2026** (CPC, arts. 196, 529-A e 913, transferência automática de alimentos), que entra
+  em vigor um ano depois da publicação (DOU de 30/07/2026), **depois da prova**: não entra. A Lei 15.371 também muda a Lei 8.213 (arts. 28,
+  71-B, 72, 73-A a 73-H e 80), e as MPs 1.336 (Lei 8.036, art. 9º-C) e 1.355 (Lei 8.213, art. 115) já perderam a vigência: nenhum desses
+  artigos está no aplicativo. A Lei 15.484 (CPC) já está na base desde a v72.
+- Base: `leis/L15371.json` (arts. 1º a 5º e 11 a 14) e `leis/clt.json` com 13 trocas (arts. 131, 134, 391-A, 392, 392-A, 392-B,
+  392-D novo, 393 e 473), registradas em `leis/CORRECOES.json`. O art. 592 (contribuição sindical) ficou de fora de propósito.
+- Quadros Lei seca: mudaram 4 (`dt-seguranca`, `dt-teletrabalho`, `dt-alteracao`, `dt-remuneracao`), com uma nota que diz a data de
+  vigência e o texto que vale até 31/12/2026.
+- **Seção nova** no `dt-seguranca` (539 palavras, 9,8 min a 55 por minuto): 10 dias em 2027, garantia até 1 mês depois do fim, aviso
+  de 30 dias, 1/3 a mais em caso de deficiência, internação, adoção, e a diferença para o servidor (Lei 8.112, art. 208: 5 dias).
+- **Quando ler:** segunda, 04/01, das 15h03 às 15h17, no primeiro ciclo do `s19-dt`. O roteiro diz "Só hoje: leia primeiro a seção…";
+  a leitura cabe no passo que já existia, sem tomar tempo das questões.
+
+## Correções (`v74/correcoes.js`: 58 trechos em 31 tópicos; 23 com erro de conteúdo, listados no aviso)
+Cada uma tem prova no texto oficial (`conferir.js`): base `leis/`, `fontes_web.json` (Leis 8.239 e 9.649, CPP 438, Decretos 4.738,
+9.522 e 10.932, Declaração de 1789 e as redações antigas da CLT), `tst_portal.json` (situação dos enunciados no portal do TST em
+22/12) e o Anexo II do edital, cargo 01. Os 23 erros estão no aviso do 03.1. Os outros 35 são frases do tempo do edital de 2022,
+súmulas canceladas citadas como vigentes, artigo que faltava ou texto da lei parafraseado com força diferente.
+
+## Fora dos tópicos (`v74/paginas.js`: 32 trocas)
+- **Página 06:** a tabela dos simulados parava na semana 13 e listava como reserva provas que já são simulado; agora é a do
+  `SIM_REAL` (17 provas, semanas 5 a 21) e a única reserva é a do `SIM_RESERVA`.
+- **Páginas 03, 03.1 e 07:** edital nº 01/2026 no lugar do modelo do TRT-15 e do "quando o edital sair"; o que ainda pode mudar até a
+  prova (Regimento e valores da Lei 14.133 para 2027).
+- **Aberturas** de Informática, Direitos Humanos e Legislação; selos do `info-hist` ("registro até 2015") e do `dt-ctps` ("No edital de
+  2022 · 0/4 provas"; o programa do cargo 01 de 2026 não pede CTPS).
+- **Questões do banco:** três tinham os mesmos erros do material (DA45, DT37, DT80); texto corrigido, mesma letra.
+- **Roteiros:** "sem questão contada … e em N das 4 provas" virou "…; caiu em N das 4 provas" (9 vezes).
+
+## Decisões
+- A recusa de obrigação a todos imposta (CF, art. 15, IV) continua em "suspensão", como na pergunta-chave; o texto agora dá a base
+  legal e diz que há divergência na doutrina.
+- Nenhum bloco, horário, id, âncora ou chave `trt4:` mudou. Os cinzas antigos ficaram como estão.
+
+## Conferência
+- `v74/conferir.js` (58 correções, 11 provas da seção, 32 trocas; 5 estragos acusados), `v74/conferir74.js` (segundo leitor, 162
+  afirmações), `v74/conferir_aviso.js` (22), `v74/diff_artigos74.js` (8 artigos mudados + o 392-D; 2 estragos acusados),
+  `v74/_caixas.js`. Bateria: 50 conferidores com exit 0, em três partes ao mesmo tempo (cerca de 1 min 15 s).
+- Dois conferidores antigos passaram a rodar sobre a v73 (`v74/entrada_v73.html`), porque provam textos que a v74 corrige:
+  `conferir_textos72.js` e `conferir_rot73.js`; o `diff_artigos72.js` compara com o manifesto congelado da v73.
+- Tela (Edge sem interface, `bash v74/final.sh`, três filas, cerca de 6 min): `teste_v74.js` 23/23 (grifo em trecho corrigido fica guardado
+  como "não achado"; a seção nova em 1280, 820 e 375 px; o passo das 15h03 de 04/01; a tabela da página 06; as três questões; o aviso com
+  os 23 pontos); os 6 estragos acusados; rolagem 17/17, busca, marca-texto e atualização sem erro; nos testes da v69, da v72 e da v73 só
+  falham o número da versão e o aviso aberto, que mudam sempre.
+- Dois consertos vistos nas fotos: "Só hoje:" em `<strong>` (o `<b>` dentro do passo do roteiro quebra a linha) e aspas curvas em
+  "Válidas" na página 06.
+
+## A fazer
+- **Lembrar o usuário de pedir a ampliação e o aprofundamento de Informática** (o que entra, quanto, em que semanas). Não começar antes.
+- No fim de dezembro, conferir se saiu o decreto com os valores da Lei 14.133 para 2027 (o de 2025 foi o Decreto 12.807, de 29/12).
+
+
+---
+
+# Retomada — estado em 2026-12-22, v73 publicada, v74 pronta (ler primeiro depois de compactar a conversa)
 
 ## COMO RETOMAR (fazer nesta ordem)
 
-1. Ler esta seção inteira, o **Adendo 68** (v73, links do QConcursos de Legislação: dez linhas da seção 6 abriam a
+1. Ler esta seção inteira, o **Adendo 69** (v74, fidelidade ao edital e às leis nas oito disciplinas que faltavam; Lei 15.371/2026,
+   licença-paternidade, em vigor em 1º/01/2027; modelo para correção com prova + lei nova na base), o **Adendo 68** (v73, links do QConcursos de Legislação: dez linhas da seção 6 abriam a
    disciplina errada; o Regimento e a Lei 11.416 têm assunto no site; as 13 questões do Regimento conferidas contra a base;
    os pedidos de 18/12: cinzas antigos ficam, foco na fidelidade, depois lembrar Informática), o **Adendo 67** (v72, revisão da legislação: EC 142 e 143/2026, Lei 15.579, CPC 1.041 e
    1.042, Regimento até a RA 48/2026; a base comparada inteira com o Planalto de hoje), o **Adendo 66** (v71, roteiro em todos os blocos das semanas 18 a 22, 197 perguntas-chave
@@ -8132,8 +8206,9 @@ solicitar ampliação e aprofundamento nos blocos de informática", em resposta 
    scratchpad entre sessões; e de novo entre 16 e 17/11, a 5ª vez; em 25/11 a 7ª, em 26–27/11 a 8ª, em 01/12 a 9ª e a 10ª, em 02/12 a 11ª e a 12ª, em 05/12 a 13ª, em 07/12 a 14ª, no meio do trabalho — ela apaga o que tem data de mais de ~7 dias,
    ver o Adendo 53), restaurar antes (`robocopy
    <ferramentas-scratchpad> <scratchpad> /E /XO` **e depois pôr a data de hoje nos arquivos**, Adendo 53) e provar com `bash
-   v73/montar.sh` + `cmp v73/ensaio.html <worktree>/index.html` (a v73 parte de `bak_2210/index_v72.html` e não mexe na base
-   `leis/`; a v72 partia de `bak_2210/index_v71.html`; o
+   v74/montar.sh` + `cmp v74/ensaio.html <worktree>/index.html` (a v74 parte de `bak_2210/index_v73.html`; o `v74/patch_v74.js` muda a base
+   `leis/`, o `gerar_lei_seca.js` e outros quatro scripts, sempre a partir de `v74/bak_v74/*_antes.*` — para remontar a v73, voltar
+   esses arquivos; a v73 parte de `bak_2210/index_v72.html` e não mexe na base `leis/`; a v72 partia de `bak_2210/index_v71.html`; o
    `v72/patch_v72.js` muda a base `leis/` e o `gerar_lei_seca.js` — para remontar a v71 ou anteriores, voltar os
    `v72/bak_v72/*_antes.*`, como faz o `v72/_manifesto_v71.sh`; `notas_stf.js`
    já tem os avisos da v53 — para remontar a v52, voltar `v53/notas_stf_v52.js`; `v49/gerar_cartoes.js` já tem o "Como"
@@ -8143,31 +8218,31 @@ solicitar ampliação e aprofundamento nos blocos de informática", em resposta 
    (desde 26/11 ele guarda o plano da v56); o do edital está resumido no Adendo 26.
 2. Conferir o estado real antes de mexer em qualquer coisa:
    - `git status --short` e `git log --oneline -3` no worktree (em 16/11:
-     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v73 pronta, esperando o commit do usuário; último commit `aa11edc` (Adendo 67 = v72), publicado pelo PR #68, `82237ee`; antes, `07059be` (Adendo 66 = v71), PR #67, `de7247c`; antes, `641a273` (Adendo 65 = v70), publicado pelo PR #66, `0c016a4`; antes, `195418b` (Adendo 64 = v69; a mensagem saiu "dendo 64"), publicado pelo PR #65, `8c5de26`; antes, `e8daa7e` (Adendo 63 = v68), publicado pelo PR #64, `974d5b3`; antes, `bf72292` (Adendo 62 = v67), PR #63, `388e2c7`; antes, `d0e1f94` (Adendo 61 = v66), PR #62, `486b0a4`; antes, `464a16d` (Adendo 60 = v65), PR #61, `031b0ce`; antes, `9157dc6` (Adendo 59 = v64), PR #60, `e80754c`; antes, `f52ea1a` (Adendo 58 = v63), PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
+     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v74 pronta, esperando o commit do usuário; último commit `d6ff29b` (Adendo 68 = v73), publicado pelo PR #69, `6053141`; antes, `aa11edc` (Adendo 67 = v72), PR #68, `82237ee`; antes, `07059be` (Adendo 66 = v71), PR #67, `de7247c`; antes, `641a273` (Adendo 65 = v70), publicado pelo PR #66, `0c016a4`; antes, `195418b` (Adendo 64 = v69; a mensagem saiu "dendo 64"), publicado pelo PR #65, `8c5de26`; antes, `e8daa7e` (Adendo 63 = v68), publicado pelo PR #64, `974d5b3`; antes, `bf72292` (Adendo 62 = v67), PR #63, `388e2c7`; antes, `d0e1f94` (Adendo 61 = v66), PR #62, `486b0a4`; antes, `464a16d` (Adendo 60 = v65), PR #61, `031b0ce`; antes, `9157dc6` (Adendo 59 = v64), PR #60, `e80754c`; antes, `f52ea1a` (Adendo 58 = v63), PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
      pelo PR #51, `d4828cf`; antes, `0a5eb66` (Adendo 49 = v54), PR #50, `9c91db0`; antes, `2834d33` (Adendo 48 = v53), PR #49, `e92580a`; antes, `543e186` (Adendo 47 = v52), PR #48, `b8e876f`; antes, `ce0053c` (Adendo 46 = v51), PR #47, `3726087`; antes, `b3d1463` (Adendo 45 = v50), PR #46, `8055fd8`; antes, `48c42ef` (a v48 e a v49 juntas), PR #45, `cd842c4`; antes,
      `cd67ddd`, Adendo 42 = v47, publicada pelo PR #44, `b0a1958`);
    - `git fetch origin` e `git log --oneline -3 origin/main` (em 24/11 o
-     `main` estava no PR #68, `82237ee`, e a pasta principal também, em ff desde 18/12). **O
+     `main` estava no PR #69, `6053141`, e a pasta principal também, em ff desde 22/12). **O
      `--ff-only` do usuário só anda depois de um `git fetch`:** os worktrees
      dividem as referências com a pasta principal, e sem o fetch o
      `origin/main` local ainda aponta para o PR anterior. Fazer o fetch antes
      (ou indicar `git -C <raiz> pull --ff-only origin main`);
    - site publicado: `curl -sS https://thalessoffiatti-art.github.io/AppEstudos/sw.js | grep "const CACHE"`
-     (em 18/12: `autos-do-estudo-v72`, publicada pelo PR #68);
+     (em 22/12: `autos-do-estudo-v73`, publicada pelo PR #69);
    - `node versao.js INDEX SW` no scratchpad (meta `versao-app` = `CACHE`).
 3. Ver se o usuário já respondeu às decisões pendentes (abaixo e no Adendo
    32). Não aplicar nenhuma delas sem a resposta.
-4. **Próximo passo: esperar o commit e o PR da v73** (Adendo 68, links do QConcursos de Legislação). A v73 está no worktree
-   (`index.html` = `v73/ensaio.html`, `sw.js` = `v73/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no `index.html` antes do
-   commit, e conferir `git log` antes de começar qualquer versão nova.** Depois do commit e do PR: `git fetch` e `--ff-only` na
-   pasta principal, guardar `bak_2210/index_v73.html` (cópia do worktree) e `sw_v73.js`. **Em seguida, a fidelidade do material
-   ao edital e às leis** (Adendo 68, "A fazer").
+4. **Próximo passo: esperar o commit e o PR da v74** (Adendo 69). A v74 está no worktree (`index.html` = `v74/ensaio.html`, `sw.js` =
+   `v74/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no `index.html` antes do commit, e conferir `git log` antes de começar
+   qualquer versão nova.** Depois do commit e do PR: `git fetch` e `--ff-only` na pasta principal, guardar `bak_2210/index_v74.html` e
+   `sw_v74.js`. **Com a v74, os links e a fidelidade estão fechados: a próxima versão é a ampliação de Informática, mas só depois que o
+   usuário pedir e disser o que quer** (o lembrete foi feito no relatório da v74).
    **Pedidos do usuário de 18/12:** (a) os cinzas antigos (contraste de `.lei-nota`, cabeçalho das tabelas, nota dos quadros)
    ficam como estão — não oferecer de novo; (b) concentrar o esforço na fidelidade do material ao edital e à legislação
    aplicável; (c) **quando terminarem os links de Legislação e a conferência de fidelidade, lembrar o usuário de pedir a
    ampliação e o aprofundamento dos blocos de Informática** (não começar antes). Ordem combinada: v73 = links de Legislação;
-   depois, a leitura item a item das disciplinas que ainda não passaram pela conferência com prova no texto oficial (já
-   passaram Civil, Processo do Trabalho e Processo Civil — Adendos 47 e 48); por fim, o lembrete de Informática.
+   v74 = a leitura item a item das disciplinas que ainda não tinham passado pela conferência com prova no texto oficial (Civil,
+   Processo do Trabalho e Processo Civil já tinham passado — Adendos 47 e 48); por fim, o lembrete de Informática.
    Antes de cada versão, conferir o quadro de emendas, as leis, MPs e LCs do ano no Planalto e, de vez em quando, a base
    inteira com o `v72/cmp_comum.js` + `v72/chunks_base.js` (Adendo 67); o Regimento do TRT4 pelo portal (versão "atualizada até…").
    **Onde paramos (pedido do usuário em 25/11: "Guarde onde parou para voltarmos mais tarde"):** antes da v55, a v54 tinha
@@ -8250,7 +8325,7 @@ solicitar ampliação e aprofundamento nos blocos de informática", em resposta 
      `patch_matriz_v3X.js`, DONO no `gerar_lei_seca.js` quando a linha ligar
      dois tópicos, `aplicar_v3X.js A|B`, `montar.sh`, `aviso.js` com
      `conferir_aviso.js`; o aviso aberto esperado passa a ser o de
-     "18/12/2026 — links do QConcursos de Legislação", com "Avisos anteriores" em 62;
+     "22/12/2026 — licença-paternidade e revisão do material com o edital e as leis", com "Avisos anteriores" em 63;
    - **núcleo (regra da v38, Adendo 33):** refazer o levantamento sobre o
      ensaio (`node v36/gerar_aud_nucleo.js` e `node v36/aud_nucleo.js ENSAIO
      --json v3X/aud_nucleo.json`); em `nucleo_v3X.js` (cópia de
@@ -8291,7 +8366,20 @@ solicitar ampliação e aprofundamento nos blocos de informática", em resposta 
 
 ## TRABALHO EM ANDAMENTO (atualizar ao fim de cada etapa)
 
-### v73 — links do QConcursos de Legislação — PRONTA em 18/12/2026, esperando o commit (Adendo 68)
+### v74 — fidelidade ao edital de 2026 e às leis (oito disciplinas) — PRONTA em 22/12/2026, esperando o commit (Adendo 69)
+
+- **Estado:** `index.html` e `sw.js` do worktree = `v74/ensaio.html` e `v74/ensaio_sw.js` (`cmp`); cache `autos-do-estudo-v74`.
+  Entrada: `bak_2210/index_v73.html`.
+- **Leitura:** `_texto.js`, `_html.js`, `_ler.js`, `_a.js`, `_faixa.js`, `_varre_edital.js`, `_paginas.js`, `_tst.js` → `tst_portal.json`; achados em
+  `ACHADOS.md`.
+- **Montagem:** `patch_v74.js` (base e gerador), `_faz_fontes.js` → `fontes_web.json`, `correcoes.js`, `secao.js`, `paginas.js`, `aviso.js`,
+  `aplicar_v74.js`, `montar.sh`.
+- **Conferência:** `_faz_conferir.js` → `conferir.js`, `conferir74.js`, `conferir_aviso.js`, `diff_artigos74.js`, `_caixas.js`,
+  `_faz_conferir_tudo.js` → `conferir_tudo.sh [ARQ] [PARTE 1..3]`; `_gera_teste.js` + `_teste_corpo.js` → `teste_v74.js` (porta em PORTA),
+  `neg_tela.js` (1..6), `final.sh` (três filas do Edge ao mesmo tempo, cerca de 6 min).
+- **Ordem para remontar:** `bash v74/montar.sh`; as três partes do `conferir_tudo.sh`; `bash v74/final.sh`.
+
+### v73 — links do QConcursos de Legislação — PUBLICADA em 22/12/2026 pelo PR #69 (`6053141`; commit `d6ff29b`) (Adendo 68)
 
 - **Estado:** `index.html` e `sw.js` do worktree = `v73/ensaio.html` e `v73/ensaio_sw.js` (`cmp`); cache
   `autos-do-estudo-v73`. Entrada: `bak_2210/index_v72.html` (a v72 publicada).
