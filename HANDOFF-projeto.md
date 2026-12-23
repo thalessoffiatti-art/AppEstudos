@@ -8287,11 +8287,84 @@ precisão do conteúdo."
 
 ---
 
-# Retomada — estado em 2026-12-22, v75 publicada, v76 pronta (ler primeiro depois de compactar a conversa)
+# Adendo 72 — 2026-12-23 (Office 365 completo: Word, PowerPoint, Outlook e Excel, 12 questões, v77)
+
+## Pedido do usuário
+23/12, de manhã, depois de publicar a v76: "Pode prosseguir com a ampliação do Office sugerida."
+
+## Antes da v77
+- **A v76 foi publicada** em 23/12 pelo PR #72 (`9093ced`; commit `1ac3417`). Pasta principal em ff; `bak_2210/index_v76.html` e
+  `sw_v76.js` guardados.
+- **O que faltava no tópico `info-office`, contra o edital** ("edição de textos, planilhas, agenda e apresentações: … Microsoft Office 365"): os
+  comandos do Word, as funções e os comandos do Excel, os efeitos do PowerPoint e o envio de mensagens no Outlook. Salvamento
+  Automático, Controlar Alterações, referências de célula e Modo do Apresentador já estavam lá.
+
+## O que entrou
+- **Leitura nova no fim de `info-office`, em duas partes** (55 palavras por minuto, junto com a leitura que já estava marcada no dia):
+  - **Parte 1 (434 palavras), começa em "Word: onde fica cada comando":** Word (colunas, notas, legenda, sumário, títulos numerados, pincel,
+    substituir, SmartArt, mala direta, quebra de página × quebra de seção); teclas do Word e do Excel em português; PowerPoint (transição,
+    animação, slide mestre, apresentar, slide oculto); Outlook (Cco, responder e encaminhar, regras, assinatura).
+  - **Parte 2 (416 palavras), começa em "Excel: funções, contas e erros":** dez linhas de funções, ordem das contas, célula de outra planilha, cinco
+    erros, onde fica cada comando, filtrar × remover duplicatas.
+- **Quando ler:** parte 1 na terça, 29/12 (`s18-info`), depois da de Windows; parte 2 na terça, 05/01 (`s19-info`), depois da de Redes. 45 min, como antes:
+  - 29/12: 1 preparar + 18 leitura (948 palavras) + 6 perguntas-chave + 18 (2 questões de Workspace, 2 de Office e 2 de Windows) + 2 fechar.
+  - 05/01: 1 + 18 leitura (980 palavras) + 6 perguntas-chave + 18 (4 de Redes e 2 de Excel) + 2.
+  - Nos dois dias eram 12 min de leitura e 8 questões. Sai prática de Workspace em 29/12 (de 4 para 2) e de Redes em 05/01 (de 8 para 4).
+- **12 questões** (IF60 a IF71), 6 de cada parte, depois da IF59. Letras A a E: 3, 3, 2, 2, 2. Banco: 766 → 778; Informática, 71; Office, 18.
+- **14 perguntas-chave novas** (7 por parte), só nos roteiros de `s18` a `s20`. A pergunta de uma parte nunca aparece antes da leitura dela.
+- **Botão "Abrir as 2 questões de hoje"** (`data-q-ids`, o mesmo mecanismo da v76) nos dois roteiros. O gerador passou a aceitar mais de uma leitura
+  no mesmo bloco (`leitura.tops`).
+- **Título de 05/01:** "Redes, navegadores, busca e Excel — leitura nova e questões". Na linha da semana 19: o item do edital e o assunto Excel no
+  link do QConcursos (`QC_BLOCO['s19-info']` + 20771). Semana 19 no item da página 02.
+
+## Uma correção no texto antigo
+O tópico dizia "Salvar manualmente continua possível, com CTRL+S". **No Word e no Excel em português, quem salva é Ctrl+B; Ctrl+S põe
+sublinhado** (páginas oficiais de atalhos dos dois programas). Era a única ocorrência. Para o PowerPoint, o texto não diz tecla de salvar: a página
+oficial dele mistura teclas do inglês.
+
+## Fórmula comprida no celular
+A alternativa `=SOMASES(…)` da IF66 não quebrava a linha e alargava a página de 375 para 424 px. Agora, ao desenhar a alternativa, a linha pode
+quebrar depois de cada ";" colado a outro caractere (`<wbr>`; o texto copiado não muda). Das questões antigas, só a IF44 tem fórmula assim, e ela já
+cabia. **O teste não via o defeito** porque comparava com `innerWidth`, que cresce junto com a página: agora compara com a largura pedida. Depois
+de um acerto, o `innerWidth` fica em 402 por causa da animação do carimbo, também na v76; a página não anda de lado, e nada foi mudado.
+
+## Decisões
+- **12/01, 19/01 e 26/01 ficam como na v76.** Mudam só as perguntas-chave guardadas de 12/01 e o número de questões de Office no banco.
+- **Alguns pontos ficaram fora** porque caem em provas que ainda serão simuladas ou na prova reserva (regra "PISTA DE SIMULADO"). Este arquivo não diz
+  quais; estão no filtro `FORA` do `v77/conferir77.js`. **Perguntar depois de 23/01 se entram.**
+- **O que entrou veio do edital e de questões reais da FCC** (QConcursos, 5 páginas, 66 questões de 2021 a 2025), nunca do banco do aplicativo.
+- Nenhum id antigo, âncora, chave `trt4:`, quadro Lei seca, `PERG_CHAVE`, `QC_TOPICO` ou `FCC_RECENTE` mudou.
+
+## Conferência
+- **Fontes:** 53 páginas do Suporte da Microsoft em português, lidas em memória, sem salvar cópia; 122 trechos conferidos ao vivo, letra por
+  letra (`v77/_fontes.js` → `fontes_web.json`). **O site bloqueou (403) os pedidos em lote** às 10h33 e voltou a responder às 10h36: desde então,
+  uma página por vez, com 5 s de pausa, parando no primeiro 403 (`v77/ms.js`).
+- `v77/conferir77.js` (108 provas; cada frase do texto tem prova; as contas são refeitas; 6 estragos acusados), `v77/conferir_questoes.js` (12 questões,
+  48 trechos), `v77/conferir_rot77.js` (segundo leitor dos roteiros, 685 conferências; 8 estragos acusados), `v77/conferir_aviso.js` (31 afirmações). O
+  `montar.sh` prova que, desfeitas as 17 trocas, o arquivo volta a ser a v76.
+- **Rodada de controle do gerador:** os 112 roteiros saem iguais aos da v76. `s17-info` e `s19-dt` continuam com emenda feita à mão: o
+  `aplicar_v77.js` troca só `s18` a `s22-info`.
+- **Bateria:** 65 conferidores com exit 0 (sete ao mesmo tempo, 77 s).
+- **Tela (Edge sem interface):** `v77/teste_v77.js` 46/46, em três partes ao mesmo tempo (65 s): v76 → v77 com as chaves `trt4:` iguais e dois grifos que
+  continuam pintados; as duas partes em 1280, 820 e 375 px; os dois links e o botão nos dias 29/12 e 05/01; Voltar ao mesmo ponto do roteiro; o
+  diálogo do simuladão; as 12 questões, também em 375 px; as páginas 02 e 03; o aviso.
+- **Os 7 estragos de tela são acusados**, cada um só onde devia.
+- **Regressões:** rolagem 17/17, busca, marca-texto e atualização sem erro. Nos testes antigos só falha o que mudou de propósito: o número da versão e
+  o aviso aberto (v49, v69, v72 a v76), o link do QConcursos de `s18` e `s19-info` (v69 e v73), a leitura de 18 min e as cotas de 29/12 e 05/01
+  (v75), a semana 19 na página 02 e o número de botões do dia (v76).
+
+## A fazer
+- No fim de dezembro, conferir se saiu o decreto com os valores da Lei 14.133 para 2027 (o de 2025 foi o Decreto 12.807, de 29/12).
+- Depois de 23/01, perguntar se os pontos que ficaram fora (v75 a v77) entram.
+
+---
+
+# Retomada — estado em 2026-12-23, v76 publicada, v77 pronta (ler primeiro depois de compactar a conversa)
 
 ## COMO RETOMAR (fazer nesta ordem)
 
-1. Ler esta seção inteira, o **Adendo 71** (v76, Google Workspace completo: duas leituras novas, em 12/01 e 19/01, 16 questões, botão "Abrir as 4
+1. Ler esta seção inteira, o **Adendo 72** (v77, Office completo: leituras de 29/12 e 05/01, 12 questões, Ctrl+B × Ctrl+S, fórmula que quebra no
+   celular; o teste de largura compara com a largura pedida, nunca com `innerWidth`), o **Adendo 71** (v76, Google Workspace completo: duas leituras novas, em 12/01 e 19/01, 16 questões, botão "Abrir as 4
    questões de hoje", exceção à regra de 16/01), o **Adendo 70** (v75, Informática: leitura nova de Windows e de Redes, 25 questões, contagem das 16 provas corrigida; a
    reserva TRT-7 2024 também é pista de simulado; modelo para leitura nova dentro de um bloco de revisão), o **Adendo 69** (v74, fidelidade ao edital e às leis nas oito disciplinas que faltavam; Lei 15.371/2026,
    licença-paternidade, em vigor em 1º/01/2027; modelo para correção com prova + lei nova na base), o **Adendo 68** (v73, links do QConcursos de Legislação: dez linhas da seção 6 abriam a
@@ -8338,7 +8411,7 @@ precisão do conteúdo."
    scratchpad entre sessões; e de novo entre 16 e 17/11, a 5ª vez; em 25/11 a 7ª, em 26–27/11 a 8ª, em 01/12 a 9ª e a 10ª, em 02/12 a 11ª e a 12ª, em 05/12 a 13ª, em 07/12 a 14ª, no meio do trabalho — ela apaga o que tem data de mais de ~7 dias,
    ver o Adendo 53), restaurar antes (`robocopy
    <ferramentas-scratchpad> <scratchpad> /E /XO` **e depois pôr a data de hoje nos arquivos**, Adendo 53) e provar com `bash
-   v76/montar.sh` + `cmp v76/ensaio.html <worktree>/index.html` (a v76 parte de `bak_2210/index_v75.html` e não mexe na base `leis/`; a v75 parte de `bak_2210/index_v74.html` e não mexe na base `leis/`; a v74 parte de `bak_2210/index_v73.html`; o `v74/patch_v74.js` muda a base
+   v77/montar.sh` + `cmp v77/ensaio.html <worktree>/index.html` (a v77 parte de `bak_2210/index_v76.html` e não mexe na base `leis/`; a v76 parte de `bak_2210/index_v75.html` e não mexe na base `leis/`; a v75 parte de `bak_2210/index_v74.html` e não mexe na base `leis/`; a v74 parte de `bak_2210/index_v73.html`; o `v74/patch_v74.js` muda a base
    `leis/`, o `gerar_lei_seca.js` e outros quatro scripts, sempre a partir de `v74/bak_v74/*_antes.*` — para remontar a v73, voltar
    esses arquivos; a v73 parte de `bak_2210/index_v72.html` e não mexe na base `leis/`; a v72 partia de `bak_2210/index_v71.html`; o
    `v72/patch_v72.js` muda a base `leis/` e o `gerar_lei_seca.js` — para remontar a v71 ou anteriores, voltar os
@@ -8350,26 +8423,26 @@ precisão do conteúdo."
    (desde 26/11 ele guarda o plano da v56); o do edital está resumido no Adendo 26.
 2. Conferir o estado real antes de mexer em qualquer coisa:
    - `git status --short` e `git log --oneline -3` no worktree (em 16/11:
-     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v76 pronta, esperando o commit do usuário; último commit `f497537` (Adendo 70 = v75), publicado pelo PR #71, `da10660`; antes, `27b6fce` (Adendo 69 = v74), PR #70, `4617925`; antes, `d6ff29b` (Adendo 68 = v73), PR #69, `6053141`; antes, `aa11edc` (Adendo 67 = v72), PR #68, `82237ee`; antes, `07059be` (Adendo 66 = v71), PR #67, `de7247c`; antes, `641a273` (Adendo 65 = v70), publicado pelo PR #66, `0c016a4`; antes, `195418b` (Adendo 64 = v69; a mensagem saiu "dendo 64"), publicado pelo PR #65, `8c5de26`; antes, `e8daa7e` (Adendo 63 = v68), publicado pelo PR #64, `974d5b3`; antes, `bf72292` (Adendo 62 = v67), PR #63, `388e2c7`; antes, `d0e1f94` (Adendo 61 = v66), PR #62, `486b0a4`; antes, `464a16d` (Adendo 60 = v65), PR #61, `031b0ce`; antes, `9157dc6` (Adendo 59 = v64), PR #60, `e80754c`; antes, `f52ea1a` (Adendo 58 = v63), PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
+     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v77 pronta, esperando o commit do usuário; último commit `1ac3417` (Adendo 71 = v76), publicado pelo PR #72, `9093ced`; antes, `f497537` (Adendo 70 = v75), PR #71, `da10660`; antes, `27b6fce` (Adendo 69 = v74), PR #70, `4617925`; antes, `d6ff29b` (Adendo 68 = v73), PR #69, `6053141`; antes, `aa11edc` (Adendo 67 = v72), PR #68, `82237ee`; antes, `07059be` (Adendo 66 = v71), PR #67, `de7247c`; antes, `641a273` (Adendo 65 = v70), publicado pelo PR #66, `0c016a4`; antes, `195418b` (Adendo 64 = v69; a mensagem saiu "dendo 64"), publicado pelo PR #65, `8c5de26`; antes, `e8daa7e` (Adendo 63 = v68), publicado pelo PR #64, `974d5b3`; antes, `bf72292` (Adendo 62 = v67), PR #63, `388e2c7`; antes, `d0e1f94` (Adendo 61 = v66), PR #62, `486b0a4`; antes, `464a16d` (Adendo 60 = v65), PR #61, `031b0ce`; antes, `9157dc6` (Adendo 59 = v64), PR #60, `e80754c`; antes, `f52ea1a` (Adendo 58 = v63), PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
      pelo PR #51, `d4828cf`; antes, `0a5eb66` (Adendo 49 = v54), PR #50, `9c91db0`; antes, `2834d33` (Adendo 48 = v53), PR #49, `e92580a`; antes, `543e186` (Adendo 47 = v52), PR #48, `b8e876f`; antes, `ce0053c` (Adendo 46 = v51), PR #47, `3726087`; antes, `b3d1463` (Adendo 45 = v50), PR #46, `8055fd8`; antes, `48c42ef` (a v48 e a v49 juntas), PR #45, `cd842c4`; antes,
      `cd67ddd`, Adendo 42 = v47, publicada pelo PR #44, `b0a1958`);
    - `git fetch origin` e `git log --oneline -3 origin/main` (em 24/11 o
-     `main` estava no PR #71, `da10660`, e a pasta principal também, em ff desde 22/12). **O
+     `main` estava no PR #72, `9093ced`, e a pasta principal também, em ff desde 23/12). **O
      `--ff-only` do usuário só anda depois de um `git fetch`:** os worktrees
      dividem as referências com a pasta principal, e sem o fetch o
      `origin/main` local ainda aponta para o PR anterior. Fazer o fetch antes
      (ou indicar `git -C <raiz> pull --ff-only origin main`);
    - site publicado: `curl -sS https://thalessoffiatti-art.github.io/AppEstudos/sw.js | grep "const CACHE"`
-     (em 22/12, às 21h45: `autos-do-estudo-v75`, publicada pelo PR #71);
+     (em 23/12, às 10h30: `autos-do-estudo-v76`, publicada pelo PR #72);
    - `node versao.js INDEX SW` no scratchpad (meta `versao-app` = `CACHE`).
 3. Ver se o usuário já respondeu às decisões pendentes (abaixo e no Adendo
    32). Não aplicar nenhuma delas sem a resposta.
-4. **Próximo passo: esperar o commit e o PR da v76** (Adendo 71). A v76 está no worktree (`index.html` = `v76/ensaio.html`, `sw.js` =
-   `v76/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no `index.html` antes do commit, e conferir `git log` antes de começar
-   qualquer versão nova. Publicar antes de terça, 12/01, 17h25**, o primeiro bloco que muda. Depois do commit e do PR: `git fetch` e
-   `--ff-only` na pasta principal, guardar `bak_2210/index_v76.html` e `sw_v76.js`. **Não há versão seguinte pedida.** Ficam para depois:
+4. **Próximo passo: esperar o commit e o PR da v77** (Adendo 72). A v77 está no worktree (`index.html` = `v77/ensaio.html`, `sw.js` =
+   `v77/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no `index.html` antes do commit, e conferir `git log` antes de começar
+   qualquer versão nova. Publicar antes de terça, 29/12, 17h25**, o primeiro bloco que muda. Depois do commit e do PR: `git fetch` e
+   `--ff-only` na pasta principal, guardar `bak_2210/index_v77.html` e `sw_v77.js`. **Não há versão seguinte pedida.** Ficam para depois:
    o decreto com os valores da Lei 14.133 para 2027 (sai no fim de dezembro) e, depois de 23/01, perguntar se os pontos que ficaram fora
-   (v75 e v76) por causa dos simulados e da prova reserva entram.
+   (v75 a v77) por causa dos simulados e da prova reserva entram.
    **Pedidos do usuário de 18/12:** (a) os cinzas antigos (contraste de `.lei-nota`, cabeçalho das tabelas, nota dos quadros)
    ficam como estão — não oferecer de novo; (b) concentrar o esforço na fidelidade do material ao edital e à legislação
    aplicável; (c) **quando terminarem os links de Legislação e a conferência de fidelidade, lembrar o usuário de pedir a
@@ -8458,7 +8531,7 @@ precisão do conteúdo."
      `patch_matriz_v3X.js`, DONO no `gerar_lei_seca.js` quando a linha ligar
      dois tópicos, `aplicar_v3X.js A|B`, `montar.sh`, `aviso.js` com
      `conferir_aviso.js`; o aviso aberto esperado passa a ser o de
-     "22/12/2026 — Google Workspace: duas leituras novas, em 12/01 e 19/01, e 16 questões novas", com "Avisos anteriores" em 65;
+     "23/12/2026 — Office 365: duas leituras novas, em 29/12 e 05/01, e 12 questões novas", com "Avisos anteriores" em 66;
    - **núcleo (regra da v38, Adendo 33):** refazer o levantamento sobre o
      ensaio (`node v36/gerar_aud_nucleo.js` e `node v36/aud_nucleo.js ENSAIO
      --json v3X/aud_nucleo.json`); em `nucleo_v3X.js` (cópia de
@@ -8499,7 +8572,21 @@ precisão do conteúdo."
 
 ## TRABALHO EM ANDAMENTO (atualizar ao fim de cada etapa)
 
-### v76 — Google Workspace completo — PRONTA em 22/12/2026, esperando o commit (Adendo 71)
+### v77 — Office completo — PRONTA em 23/12/2026, esperando o commit (Adendo 72)
+
+- **Estado:** `index.html` e `sw.js` do worktree = `v77/ensaio.html` e `v77/ensaio_sw.js` (`cmp`); cache `autos-do-estudo-v77`.
+  Entrada: `bak_2210/index_v76.html` (cópia de trabalho: `v77/entrada_v76.html`).
+- **Conteúdo:** `conteudo.js` (as duas partes; `TETO` por parte), `ms.js` (lê a Microsoft uma página por vez, 5 s de pausa, para no primeiro 403),
+  `_fontes.js` (`--so id,id` relê só algumas) → `fontes_web.json`, `provas.js`, `fontes.js`, `questoes.js` (com `DIA`), `perg.js`, `dados_info.js`.
+  `_fora.md` é só para o Claude: não citar o conteúdo dele em texto que o usuário leia.
+- **Montagem:** `blocos77.js`, `_faz_gera77.js` → `gera77.js` (`leitura.tops`: mais de uma leitura no bloco) → `rec77.json` e `roteiros77.json`,
+  `paginas.js`, `aviso.js`, `_faz_aplicar.js` → `aplicar_v77.js`, `montar.sh` (13 s).
+- **Conferência:** `_faz_conferir77.js` → `conferir77.js`, `conferir_questoes.js`, `conferir_rot77.js`, `conferir_aviso.js`; `_faz_conferir_tudo.js` →
+  `conferir_tudo.sh [ARQ] [N]` (65 conferidores); `_gera_teste.js` + `_teste_corpo.js` → `teste_v77.js` (PORTA e PARTE 1..3), `teste.sh` (cerca de
+  65 s), `neg_tela.js` (1..7), `final.sh` (estragos e regressões numa fila de três Edge).
+- **Ordem para remontar:** `bash v77/montar.sh`; `bash v77/conferir_tudo.sh`; `bash v77/teste.sh`; `bash v77/final.sh`.
+
+### v76 — Google Workspace completo — PUBLICADA em 23/12/2026 pelo PR #72 (`9093ced`; commit `1ac3417`) (Adendo 71)
 
 - **Estado:** `index.html` e `sw.js` do worktree = `v76/ensaio.html` e `v76/ensaio_sw.js` (`cmp`); cache `autos-do-estudo-v76`.
   Entrada: `bak_2210/index_v75.html` (cópia de trabalho: `v76/entrada_v75.html`).
