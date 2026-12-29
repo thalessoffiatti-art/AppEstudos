@@ -8359,11 +8359,147 @@ de um acerto, o `innerWidth` fica em 402 por causa da animação do carimbo, tam
 
 ---
 
-# Retomada — estado em 2026-12-23, v76 publicada, v77 pronta (ler primeiro depois de compactar a conversa)
+# Adendo 73 — 2026-12-28 (Súmula 340 do TST e OJ 397 da SDI-1 na página 04.2 e no material, v78)
+
+## Pedido do usuário
+28/12: "Não localizei a Súmula 340 do TST no material (módulo 04.2). Pode me dizer o porquê?" Depois da resposta: "Pode prosseguir com a v78 e,
+depois, com a comparação".
+
+## O que faltava e por quê
+- A 04.2 é uma seleção feita pelas 4 provas do TRT4 e pelos temas do plano. Nenhuma das 4 fala de comissionista, e o item do edital sobre súmulas e OJs
+  do TST foi dado como coberto sem comparação súmula a súmula. As conferências só olhavam o que já estava na página.
+- A Súmula 340 está em vigor, e a FCC a cobrou em provas de TRT de 2008 a 2023. A OJ 397 da SDI-1 (salário fixo mais comissão) também faltava.
+- O app já tinha a **Súmula 340 do STF** (bens públicos), que é outra. O texto novo diz sempre "do TST".
+
+## O que entrou
+- **04.2:** dois cartões, `TST-S-340` e `TST-OJ1-397` (294 → 296 enunciados), prioridade 2, bloco `s18-dt`, âncora `dt-jornada`. Texto oficial inteiro,
+  com o trema de "cinqüenta", como no portal e no livro. A nota traz só trocas vistas em questões reais da FCC.
+- **Material:** em `dt-jornada`, a seção "Horas extras de quem ganha comissão", entre a caixa do art. 59 e "Intervalos" (275 palavras, 5 minutos): as duas
+  caixas com link para a 04.2, um exemplo de conta e a caixa "As trocas da banca". Em `dt-remuneracao`, uma frase com o link, depois do art. 457.
+- **Roteiro `s18-dt`, quarta, 30/12:** no segundo ciclo (jornada), o passo das 17h23 às 17h37 passa a se chamar "Ler o trecho novo e o que errou" e começa pela
+  seção nova, com o link. Horários, 120 minutos e 24 questões iguais. O gerador passou a aceitar um trecho novo em um ciclo do P17 (`{ novo }`).
+- **Revisões de origem 18** (R2 de 01/01, R7 de 04/01, R14 de 12/01 e R30 de 27/01): a lista fechada "Toda a semana 18" ganhou a linha dos enunciados da semana,
+  no formato das outras. Traz os 7 que o link abre: os dois novos e os cinco de Civil. Continua sem ser tarefa do dia.
+
+## Uma correção na 04.2
+Desde a semana 13, o horário dos enunciados é só da releitura dos de prioridade 1 (P15-F). Mas 14 cartões de prioridade 2 das semanas 13, 15 e 19 ainda diziam
+"P15 de quarta, 18h30–18h45" ou horário parecido. `slotDoBloco` agora devolve vazio da semana 13 em diante, e a linha diz "leia junto com o tópico". A faixa do
+filtro também não termina mais com um "·" solto (acontecia em Civil).
+
+## Decisões
+- **Da remuneração por produção e de outras situações parecidas, nada entrou:** só as duas que o usuário aprovou. O resto fica para a comparação (v79).
+- **Divisor do exemplo:** 200 horas trabalhadas no mês. O número 220 não aparece, por causa da EC 141/2026.
+- **O julgado sobre caminhoneiro pago por carga** (SDI-1, 2024, por maioria) ficou fora: não é súmula, OJ nem tese vinculante.
+- O cabeçalho da 04.2 agora diz que os textos do TST foram conferidos em 28/12/2026, com a tabela de teses de 16/12/2026. O critério da seleção e a linha do
+  edital na página 02 ficam para a v79.
+- `QUESTOES`, `CRONOGRAMA`, `NUCLEO`, `PERG_CHAVE`, simulados, links do QConcursos, quadros Lei seca e chaves `trt4:` não mudaram.
+
+## Conferência
+- **Fontes:** portal de jurisprudência do TST e livro de súmulas do usuário, com texto idêntico; CLT da base; notícia do TST de 30/04/2018 (por que só o
+  adicional); quatro questões da FCC relidas no QConcursos em 28/12 (TRT-23 de 2011 e de 2016; TRT-12, técnico e oficial, de 2023).
+- **Portal do TST hoje:** 463 súmulas, 709 OJs e 226 teses. Os 163 cartões e as 15 caixas do app estão iguais (`juris_1210/conferir_juris_tst.js`). O portal corrigiu
+  um erro de digitação dele na Súmula 378, III; o app já tinha o texto certo.
+- `v78/conferir78.js` (texto e cartões, 121 conferências, 8 estragos acusados), `v78/conferir_rot78.js` (segundo leitor do roteiro, das revisões e da 04.2, 39
+  conferências, com a comparação linha por linha entre as duas versões; 8 estragos), `v78/conferir_aviso.js` (32 afirmações). O `montar.sh` prova que,
+  desfeitas as 12 trocas, o arquivo volta a ser a v77.
+- **Rodada de controle do gerador:** os 112 roteiros saem iguais aos da v77. `s17-info` e `s19-dt` do app têm emenda feita à mão: o `aplicar_v78.js` só
+  troca o `s18-dt`.
+- **Bateria:** 70 conferidores com exit 0.
+- **Tela (Edge sem interface):** 60 conferências, 0 falhas (`v78/teste_v78.js`, 3 partes), em 1280 e 375 px, e a seção também em 820: a seção e as caixas no lugar, sem
+  vazar; os links de ida e volta; os cartões, a busca e os filtros da 04.2; o passo de 30/12; a linha dos enunciados nas quatro revisões, com a data de
+  cada uma; o aviso; e, da v77 para a v78, bloco marcado, três grifos e chaves `trt4:` idênticos. Não testado: tema escuro.
+- **Estragos de tela:** sete páginas estragadas de propósito, cada uma nas três partes: as sete foram acusadas, na parte prevista.
+- **Regressões:** testes da v49, v69, v72 a v77, busca, marca-texto, atualização e rolagem, com as falhas já esperadas (número da versão, aviso mais
+  novo e quadros que a v74 a v77 mudaram). Na fila, dois testes sortearam a mesma porta do Edge e um entrou na página do outro; não era defeito do app.
+  Conserto na origem: `cdp.js` agora usa a porta que o Windows escolhe (`--remote-debugging-port=0`). Os dois foram refeitos juntos: 20 certos e 0 falhas
+  no da v77 (parte 2), "erros: []" no das marcas.
+
+## A fazer
+- **v79, a comparação** (aprovada em 28/12): as outras 214 súmulas do TST em vigor que estão fora da 04.2, as OJs e as teses vinculantes, contra as questões
+  reais da FCC. Trazer só o que a banca cobra. Instalar só depois do commit da v78.
+- A partir de 30/12, conferir se saiu o decreto com os valores da Lei 14.133 para 2027.
+- Depois de 23/01, perguntar se os pontos de Informática que ficaram fora (v75 a v77) entram.
+
+---
+
+# Adendo 74 — 2026-12-29 (página 04.2 comparada com as provas da FCC: 123 enunciados do TST que faltavam, v79)
+
+## Pedido do usuário
+28/12: "Pode prosseguir com a v78 e, depois, com a comparação". O combinado: comparar com as provas da FCC as súmulas do TST em vigor que estavam fora da 04.2, as
+OJs e as teses vinculantes, e trazer só o que a banca cobra. O trabalho é de 28/12. Em 29/12, com o resultado na mão: "Pode instalar a v79 por cima da v78". Por isso a v78
+(Adendo 73) e a v79 vão num commit só, e a data do aviso da v79 é 29/12. O aviso de 28/12 não chega a aparecer sozinho: o de 29/12 manda lê-lo antes do bloco de Direito do
+Trabalho de quarta, 30/12, às 16h40.
+
+## O que foi lido
+- **QConcursos, só FCC, Direito do Trabalho e Processo do Trabalho, de 2022 a 2026:** 743 questões de 67 provas. Outras 95, das provas ainda por simular (OJAF da
+  TRT-20, TRT-6, TRT-1 e TRT-2) e da reserva (TRT-7), ficaram escondidas dentro da página: só o número chegou à leitura. Podem ser lidas depois de cada simulado.
+- **As 4 provas do TRT4:** nenhuma questão delas cobra enunciado que estivesse fora da 04.2. A lacuna estava nas provas dos outros tribunais.
+- **Teses vinculantes:** as 226 da tabela do TST de 16/12/2026. Das 57 que reafirmam súmula ou OJ, 29 reafirmavam enunciado que estava fora.
+- **O gabarito não aparece no site.** Se o enunciado decidiu a certa ou estava numa errada é conclusão da leitura (texto oficial e lei contra as alternativas). O aviso diz isso.
+
+## O corte
+129 enunciados novos apareceram nas questões. A regra (`v79/conta.js`):
+- **52 com horário (prioridade 2):** decidiram a certa numa prova de Analista Judiciário — Área Judiciária, ou apareceram em duas ou mais questões de TRT. Para as teses,
+  que são de 2025 em diante, contam todas as provas da FCC de 2025 e de 2026 (uma certa, ou duas questões).
+- **71 de consulta (prioridade 3, sem bloco):** decidiram a certa em outra prova da FCC, ou apareceram uma vez, numa alternativa errada de TRT.
+- **6 fora:** só em alternativa errada de prova que não é de TRT (Súmulas 435 e 438, OJs 199 e 334 da SDI-1, OJs 20 e 32 da SDC).
+- Os mais cobrados: Súmulas 266 e 442 (5 questões de TRT cada uma), 262 e 47 (4 cada uma).
+
+## O que entrou
+- **04.2:** 296 → 419 enunciados. Texto do portal do TST, igual ao do livro do usuário. Declarado: sem o "(ex-OJ …)"; quatro súmulas só com os itens cobrados (25, 298,
+  308 e 385, com a linha "Transcritos aqui só…"); a **Súmula 397 pela redação do livro** (Res. 208/2016), porque o portal ainda mostra a de antes, com o CPC de 1973.
+  Um parágrafo por item e por letra, nas quebras de linha do portal ou do livro (nos cartões antigos, a letra continua dentro do item).
+  Situação: 127, 451 e OJ 388 "alterada" (a CLT ou o STF mudaram a regra); **OJ 153 da SDI-2 "superada"** pela tese 75. Treze trazem o selo "Reafirmada como tese vinculante".
+- **As notas "Como a banca cobra"** dizem só o que foi visto nas alternativas. Depois de escritas, as 123 foram relidas ao lado das questões: 17 foram corrigidas ou
+  completadas (a pior, a da tese 267, atribuía à FCC o contrário do que ela escreveu).
+- **Quando se leem os 52:** semanas 19 e 20 (04, 05, 06, 11, 12 e 13/01), nos 15 minutos de enunciados de segunda, terça e quarta, pelo P15. Blocos `s19-dpt`, `s19-dpt2`, `s19-dt`,
+  `s20-dpt`, `s20-dt2` e `s20-dt` (`dpt2` e `dt2` são as sessões de terça e não existem no Cronograma). De 545 a 815 palavras por sessão, até 14,8 minutos a 55 palavras por
+  minuto; nas semanas 4 a 12, as segundas e quartas iam de 138 a 1.883. Nenhuma sessão mistura as duas disciplinas. O que faltar na semana 20 se lê na 21.
+- **A releitura dos de prioridade 1 (P15-F) para nessas duas semanas** e volta em 18/01. Textos ajustados: cartão da semana, grade do recesso, P15, R2, R7 e R30.
+- **Revisões de origem 19 e 20:** a lista fechada "Toda a semana" traz os 27 e os 26 enunciados.
+- Notas das Súmulas 128 (teses 146 e 267) e 244 (teses 119 e 134); oito questões do banco ligadas aos cartões novos (só o campo `jur`); critério da 04.2; as duas linhas do
+  edital sobre súmulas e OJs do TST, na página 02, apontam para a 04.2 e para as semanas 19 e 20.
+
+## Uma correção: a quinta da P15-F
+Desde a semana 13, o cartão mandava abrir na quinta a lista de prioridade 1 de Legislação, que está **vazia** (a matéria só tem um enunciado, de prioridade 2). O teste de tela
+achou. Agora o cartão diz "Nenhum. Legislação não tem enunciado de prioridade 1: comece o bloco direto pela norma", a grade de quinta diz o mesmo, e a frase das revisões da
+semana 18 em diante diz "de segunda a quarta". As das semanas 13 a 17, já estudadas, ficam como estavam.
+
+## O que não muda
+Material, quadros Lei seca, roteiros, Cronograma, núcleo, perguntas-chave, simulados, Raio-X, links do QConcursos, horários, número de questões e chaves `trt4:`.
+
+## Conferência
+- `v79/conferir79.js`: 2.523 conferências (texto oficial, linhas do texto, forma igual à dos irmãos, regra do corte refeita, aspas das notas, horários calculados pelas funções
+  do próprio app, frases, ligações); onze estragos acusados. `v79/conferir_aviso.js`: 44 afirmações. `v79/_refs.js`: 31 remissões das notas relidas ao lado do texto citado.
+- `montar.sh` prova que, desfeitas as 38 trocas, o arquivo volta a ser a v78, e que nenhum quadro mudou.
+- **Bateria:** 73 conferidores com exit 0, repetida em 29/12 no arquivo definitivo (só quatro linhas diferem do arquivo testado em 28/12: três datas e a frase do aviso). O `v49/conferir_cartoes.js` aceitou as linhas novas das revisões sem ajuste.
+- **Tela (Edge sem interface):** 119 conferências, 0 falhas (`v79/teste_v79.js`, 7 partes, em 1280, 820 e 375 px): as seis sessões, do cartão da semana à lista aberta; os 123 cartões com texto,
+  nota e selos, sem vazar; a grade, o P15, a R2 e a R7; as nove revisões; a busca; as oito questões ligadas, ida e volta; a página 02; o aviso, que manda ler o de 28/12, e este abrindo no item de quarta; e, da v78 para a v79, dois grifos, um bloco marcado, uma
+  questão respondida e as chaves `trt4:` idênticos. Não testado: tema escuro. Numa rodada, um clique do teste não acertou a caixinha na página da v78: o teste agora confere o que está
+  debaixo do ponto antes de clicar.
+- **Estragos de tela:** nove páginas estragadas de propósito, todas acusadas, na parte prevista (`v79/neg_tela.js`).
+- **Regressões:** testes da v49, v69 e v72 a v78, busca, marca-texto, atualização e rolagem, com as falhas já esperadas (número da versão, aviso mais novo, a contagem de 296 enunciados e o que a v75 a
+  v77 mudaram de propósito); nenhuma nova. Em 29/12, a fila inteira (38 trabalhos, 13 minutos) deu o mesmo resultado no arquivo definitivo.
+- **Atualização direta da v77 para a v79**, que é o caminho real, porque a v78 não saiu sozinha: 66 blocos marcados e as 5 chaves gravadas, idênticos.
+- **Portal do TST, lido ao vivo em 28/12 e de novo em 29/12:** 463 súmulas, 709 OJs e 226 teses; 286 cartões e 15 caixas do app conferidos, nenhum problema. O `juris_1210/conferir_juris_tst.js`
+  mudou: aceita uma peça por linha oficial, exige que juntas cubram o item inteiro, lê vários arquivos numa vez só; cinco estragos acusados. Foi ele que mostrou a OJ 225 com a
+  abertura e os itens grudados; também estavam assim as letras das Súmulas 337, 353 e 402 e o cabeçalho da OJ 95.
+- **Tempo no celular simulado** (processador 4 vezes mais lento): mostrar a 04.2 inteira passou de 1,3 s (296 cartões) para 1,8 s (419); filtrar uma semana leva 0,2 s.
+
+## A fazer
+- A partir de 30/12, conferir se saiu o decreto com os valores da Lei 14.133 para 2027.
+- Depois de cada simulado (02, 09, 16 e 23/01), a prova sai do segredo: ver se ela cobra enunciado que ainda esteja fora. Conteúdo novo só até 16/01.
+- Depois de 23/01, perguntar se os pontos de Informática que ficaram fora (v75 a v77) entram.
+
+---
+
+# Retomada — estado em 2026-12-29, v77 publicada, v78 e v79 prontas num commit só (ler primeiro depois de compactar a conversa)
 
 ## COMO RETOMAR (fazer nesta ordem)
 
-1. Ler esta seção inteira, o **Adendo 72** (v77, Office completo: leituras de 29/12 e 05/01, 12 questões, Ctrl+B × Ctrl+S, fórmula que quebra no
+1. Ler esta seção inteira, o **Adendo 74** (v79, a 04.2 comparada com as provas da FCC de 2022 a 2026: 123 enunciados do TST; a regra do corte; enunciados novos nos
+   horários da P15-F nas semanas 19 e 20; a quinta da P15-F estava vazia), o **Adendo 73** (v78, Súmula 340 do TST e OJ 397 na 04.2 e no material; por que faltavam; trecho novo dentro de um ciclo do
+   P17), o **Adendo 72** (v77, Office completo: leituras de 29/12 e 05/01, 12 questões, Ctrl+B × Ctrl+S, fórmula que quebra no
    celular; o teste de largura compara com a largura pedida, nunca com `innerWidth`), o **Adendo 71** (v76, Google Workspace completo: duas leituras novas, em 12/01 e 19/01, 16 questões, botão "Abrir as 4
    questões de hoje", exceção à regra de 16/01), o **Adendo 70** (v75, Informática: leitura nova de Windows e de Redes, 25 questões, contagem das 16 provas corrigida; a
    reserva TRT-7 2024 também é pista de simulado; modelo para leitura nova dentro de um bloco de revisão), o **Adendo 69** (v74, fidelidade ao edital e às leis nas oito disciplinas que faltavam; Lei 15.371/2026,
@@ -8411,7 +8547,7 @@ de um acerto, o `innerWidth` fica em 402 por causa da animação do carimbo, tam
    scratchpad entre sessões; e de novo entre 16 e 17/11, a 5ª vez; em 25/11 a 7ª, em 26–27/11 a 8ª, em 01/12 a 9ª e a 10ª, em 02/12 a 11ª e a 12ª, em 05/12 a 13ª, em 07/12 a 14ª, no meio do trabalho — ela apaga o que tem data de mais de ~7 dias,
    ver o Adendo 53), restaurar antes (`robocopy
    <ferramentas-scratchpad> <scratchpad> /E /XO` **e depois pôr a data de hoje nos arquivos**, Adendo 53) e provar com `bash
-   v77/montar.sh` + `cmp v77/ensaio.html <worktree>/index.html` (a v77 parte de `bak_2210/index_v76.html` e não mexe na base `leis/`; a v76 parte de `bak_2210/index_v75.html` e não mexe na base `leis/`; a v75 parte de `bak_2210/index_v74.html` e não mexe na base `leis/`; a v74 parte de `bak_2210/index_v73.html`; o `v74/patch_v74.js` muda a base
+   v79/montar.sh` + `cmp v79/ensaio.html <worktree>/index.html` (a v79 parte de `v78/ensaio.html` e não mexe na base `leis/`; a v78 parte de `bak_2210/index_v77.html` e não mexe na base `leis/`; a v77 parte de `bak_2210/index_v76.html` e não mexe na base `leis/`; a v76 parte de `bak_2210/index_v75.html` e não mexe na base `leis/`; a v75 parte de `bak_2210/index_v74.html` e não mexe na base `leis/`; a v74 parte de `bak_2210/index_v73.html`; o `v74/patch_v74.js` muda a base
    `leis/`, o `gerar_lei_seca.js` e outros quatro scripts, sempre a partir de `v74/bak_v74/*_antes.*` — para remontar a v73, voltar
    esses arquivos; a v73 parte de `bak_2210/index_v72.html` e não mexe na base `leis/`; a v72 partia de `bak_2210/index_v71.html`; o
    `v72/patch_v72.js` muda a base `leis/` e o `gerar_lei_seca.js` — para remontar a v71 ou anteriores, voltar os
@@ -8423,24 +8559,25 @@ de um acerto, o `innerWidth` fica em 402 por causa da animação do carimbo, tam
    (desde 26/11 ele guarda o plano da v56); o do edital está resumido no Adendo 26.
 2. Conferir o estado real antes de mexer em qualquer coisa:
    - `git status --short` e `git log --oneline -3` no worktree (em 16/11:
-     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v77 pronta, esperando o commit do usuário; último commit `1ac3417` (Adendo 71 = v76), publicado pelo PR #72, `9093ced`; antes, `f497537` (Adendo 70 = v75), PR #71, `da10660`; antes, `27b6fce` (Adendo 69 = v74), PR #70, `4617925`; antes, `d6ff29b` (Adendo 68 = v73), PR #69, `6053141`; antes, `aa11edc` (Adendo 67 = v72), PR #68, `82237ee`; antes, `07059be` (Adendo 66 = v71), PR #67, `de7247c`; antes, `641a273` (Adendo 65 = v70), publicado pelo PR #66, `0c016a4`; antes, `195418b` (Adendo 64 = v69; a mensagem saiu "dendo 64"), publicado pelo PR #65, `8c5de26`; antes, `e8daa7e` (Adendo 63 = v68), publicado pelo PR #64, `974d5b3`; antes, `bf72292` (Adendo 62 = v67), PR #63, `388e2c7`; antes, `d0e1f94` (Adendo 61 = v66), PR #62, `486b0a4`; antes, `464a16d` (Adendo 60 = v65), PR #61, `031b0ce`; antes, `9157dc6` (Adendo 59 = v64), PR #60, `e80754c`; antes, `f52ea1a` (Adendo 58 = v63), PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
+     `M HANDOFF-projeto.md`, `M index.html`, `M sw.js` = a v78 e a v79 prontas, num commit só, esperando o commit do usuário; último commit `03fcdc0` (Adendo 72 = v77), publicado pelo PR #73, `39ab8e2`; antes, `1ac3417` (Adendo 71 = v76), PR #72, `9093ced`; antes, `f497537` (Adendo 70 = v75), PR #71, `da10660`; antes, `27b6fce` (Adendo 69 = v74), PR #70, `4617925`; antes, `d6ff29b` (Adendo 68 = v73), PR #69, `6053141`; antes, `aa11edc` (Adendo 67 = v72), PR #68, `82237ee`; antes, `07059be` (Adendo 66 = v71), PR #67, `de7247c`; antes, `641a273` (Adendo 65 = v70), publicado pelo PR #66, `0c016a4`; antes, `195418b` (Adendo 64 = v69; a mensagem saiu "dendo 64"), publicado pelo PR #65, `8c5de26`; antes, `e8daa7e` (Adendo 63 = v68), publicado pelo PR #64, `974d5b3`; antes, `bf72292` (Adendo 62 = v67), PR #63, `388e2c7`; antes, `d0e1f94` (Adendo 61 = v66), PR #62, `486b0a4`; antes, `464a16d` (Adendo 60 = v65), PR #61, `031b0ce`; antes, `9157dc6` (Adendo 59 = v64), PR #60, `e80754c`; antes, `f52ea1a` (Adendo 58 = v63), PR #59, `83afa0b`; antes, `a546d3d` (Adendo 57 = v62), PR #58, `d388e81`; antes, `36ff358` (Adendo 56 = v61), PR #57, `0ad219e`; antes, `539a633` (Adendo 55 = v60), PR #56, `efe25b3`; antes, `48a9e39` (Adendo 54 = v59), PR #55, `f9e2dd0`; antes, `9035f37` (Adendo 53 = v58), PR #54, `f280d2d`; antes, `4f5ddc5` (Adendo 52 = v57), PR #53, `aeaaa30`; antes, `5061a90` (Adendo 51 = v56), PR #52, `631bb20`; antes, `60781ef` (Adendo 50 = v55), publicado
      pelo PR #51, `d4828cf`; antes, `0a5eb66` (Adendo 49 = v54), PR #50, `9c91db0`; antes, `2834d33` (Adendo 48 = v53), PR #49, `e92580a`; antes, `543e186` (Adendo 47 = v52), PR #48, `b8e876f`; antes, `ce0053c` (Adendo 46 = v51), PR #47, `3726087`; antes, `b3d1463` (Adendo 45 = v50), PR #46, `8055fd8`; antes, `48c42ef` (a v48 e a v49 juntas), PR #45, `cd842c4`; antes,
      `cd67ddd`, Adendo 42 = v47, publicada pelo PR #44, `b0a1958`);
    - `git fetch origin` e `git log --oneline -3 origin/main` (em 24/11 o
-     `main` estava no PR #72, `9093ced`, e a pasta principal também, em ff desde 23/12). **O
+     `main` estava no PR #73, `39ab8e2`, e a pasta principal também, em ff desde 23/12). **O
      `--ff-only` do usuário só anda depois de um `git fetch`:** os worktrees
      dividem as referências com a pasta principal, e sem o fetch o
      `origin/main` local ainda aponta para o PR anterior. Fazer o fetch antes
      (ou indicar `git -C <raiz> pull --ff-only origin main`);
    - site publicado: `curl -sS https://thalessoffiatti-art.github.io/AppEstudos/sw.js | grep "const CACHE"`
-     (em 23/12, às 10h30: `autos-do-estudo-v76`, publicada pelo PR #72);
+     (em 23/12, às 14h54: `autos-do-estudo-v77`, publicada pelo PR #73; o `index.html` do site é igual ao do commit);
    - `node versao.js INDEX SW` no scratchpad (meta `versao-app` = `CACHE`).
 3. Ver se o usuário já respondeu às decisões pendentes (abaixo e no Adendo
    32). Não aplicar nenhuma delas sem a resposta.
-4. **Próximo passo: esperar o commit e o PR da v77** (Adendo 72). A v77 está no worktree (`index.html` = `v77/ensaio.html`, `sw.js` =
-   `v77/ensaio_sw.js`, conferidos com `cmp`). **Não mexer no `index.html` antes do commit, e conferir `git log` antes de começar
-   qualquer versão nova. Publicar antes de terça, 29/12, 17h25**, o primeiro bloco que muda. Depois do commit e do PR: `git fetch` e
-   `--ff-only` na pasta principal, guardar `bak_2210/index_v77.html` e `sw_v77.js`. **Não há versão seguinte pedida.** Ficam para depois:
+4. **Próximo passo: esperar o commit e o PR da v78 e da v79, que vão juntas** (Adendos 73 e 74; o usuário escolheu um commit só). Estão no worktree (`index.html` = `v79/ensaio.html`,
+   `sw.js` = `v79/ensaio_sw.js`, conferidos com `cmp`). **Publicar antes de quarta, 30/12, 16h40** (bloco `s18-dt`, que lê a seção nova da v78). **Não mexer no
+   `index.html` antes do commit, e conferir `git log` antes de instalar qualquer versão nova.** Depois do commit e do PR: `git fetch` e `--ff-only` na pasta principal, guardar
+   `bak_2210/index_v79.html` e `sw_v79.js`. Enunciado cobrado só em prova que ainda vai ser simulada (OJAF TRT-20, TRT-6, TRT-1 e TRT-2, e a reserva TRT-7) não entra antes do
+   simulado nem se cita aqui. Ficam para depois:
    o decreto com os valores da Lei 14.133 para 2027 (sai no fim de dezembro) e, depois de 23/01, perguntar se os pontos que ficaram fora
    (v75 a v77) por causa dos simulados e da prova reserva entram.
    **Pedidos do usuário de 18/12:** (a) os cinzas antigos (contraste de `.lei-nota`, cabeçalho das tabelas, nota dos quadros)
@@ -8531,7 +8668,7 @@ de um acerto, o `innerWidth` fica em 402 por causa da animação do carimbo, tam
      `patch_matriz_v3X.js`, DONO no `gerar_lei_seca.js` quando a linha ligar
      dois tópicos, `aplicar_v3X.js A|B`, `montar.sh`, `aviso.js` com
      `conferir_aviso.js`; o aviso aberto esperado passa a ser o de
-     "23/12/2026 — Office 365: duas leituras novas, em 29/12 e 05/01, e 12 questões novas", com "Avisos anteriores" em 66;
+     "29/12/2026 — Página 04.2: 123 enunciados do TST que a FCC cobrou e que faltavam", com "Avisos anteriores" em 68;
    - **núcleo (regra da v38, Adendo 33):** refazer o levantamento sobre o
      ensaio (`node v36/gerar_aud_nucleo.js` e `node v36/aud_nucleo.js ENSAIO
      --json v3X/aud_nucleo.json`); em `nucleo_v3X.js` (cópia de
@@ -8572,7 +8709,27 @@ de um acerto, o `innerWidth` fica em 402 por causa da animação do carimbo, tam
 
 ## TRABALHO EM ANDAMENTO (atualizar ao fim de cada etapa)
 
-### v77 — Office completo — PRONTA em 23/12/2026, esperando o commit (Adendo 72)
+### v79 — a 04.2 comparada com as provas da FCC — PRONTA em 29/12/2026, esperando o commit (Adendo 74)
+
+- **Estado:** `index.html` e `sw.js` do worktree = `v79/ensaio.html` e `v79/ensaio_sw.js` (`cmp`); cache `autos-do-estudo-v79`. Entrada: `v78/ensaio.html` (a v78 não foi publicada sozinha).
+- **Leitura e corte:** `evid.js`, `trocas.js`, `conta.js` (a regra dos 52 e dos 71), `teses.json`, `dados.json`; textos: `fontes.js` e `_canon.js` (portal = livro).
+- **Conteúdo:** `notas.js`, `notas_b.js`, `sessoes.js` (quem se lê em que dia), `cartoes.js`, `notas_antigas.js`, `revisoes.js`, `codigo.js`, `paginas.js`, `aviso.js`, `data.js`.
+- **Ordem para remontar:** `bash v79/montar.sh`; `bash v79/conferir_tudo.sh` (73 conferidores, 100 s); `bash v79/final.sh teste` (7 partes), `neg` (9 estragos) e `reg`;
+  `node juris_1210/conferir_juris_tst.js INDEX` (portal do TST ao vivo, 40 s).
+
+### v78 — Súmula 340 do TST e OJ 397 da SDI-1 — PRONTA em 28/12/2026, no mesmo commit da v79 (Adendo 73)
+
+- **Estado:** a v78 não foi publicada sozinha: ela está dentro da v79. O arquivo só dela é `v78/ensaio.html` (cache `autos-do-estudo-v78`). Entrada:
+  `bak_2210/index_v77.html` (cópia de trabalho: `v78/entrada_v77.html`).
+- **Conteúdo:** `fontes.js` (portal = livro, letra por letra), `conteudo.js` (a seção e a frase com o link), `provas.js`, `juris_novos.js` (os dois cartões).
+- **Montagem:** `blocos78.js` e `_faz_gera78.js` → `gera78.js` → `rec78.json`; `paginas.js` (horário e datas da 04.2), `revisoes.js` (linha dos enunciados),
+  `aviso.js`, `aplicar_v78.js`, `montar.sh` (10 s).
+- **Conferência:** `conferir78.js`, `conferir_rot78.js` e `conferir_aviso.js`; `_faz_conferir_tudo.js` → `conferir_tudo.sh [ARQ] [N]` (70 conferidores, 2 min);
+  `_gera_teste.js` + `_teste_corpo.js` → `teste_v78.js` (PORTA e PARTE 1..3), `teste.sh` (90 s), `neg_tela.js` (1..7), `final.sh`.
+- **Antes da v78:** `s340/ACHADO.md` (por que faltava, números do portal e do livro, `fora.json` com as 215 que estavam fora).
+- **Ordem para remontar:** `bash v78/montar.sh`; `bash v78/conferir_tudo.sh`; `bash v78/teste.sh`; `bash v78/final.sh`.
+
+### v77 — Office completo — PUBLICADA em 23/12/2026 pelo PR #73 (`39ab8e2`; commit `03fcdc0`) (Adendo 72)
 
 - **Estado:** `index.html` e `sw.js` do worktree = `v77/ensaio.html` e `v77/ensaio_sw.js` (`cmp`); cache `autos-do-estudo-v77`.
   Entrada: `bak_2210/index_v76.html` (cópia de trabalho: `v77/entrada_v76.html`).
